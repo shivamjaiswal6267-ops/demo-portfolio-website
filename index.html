@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Video Editor & Motion Graphics Designer</title>
+  <meta name="description" content="Demo portfolio template for a Video Editor & Motion Graphics Designer — showcase cinematic AI videos, high-impact edits, and motion graphics.">
+  <meta name="theme-color" content="#070709">
+
+  <!-- Favicon (Matches brand logo — instant inline SVG, zero extra request) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709'/%3E%3Cpath d='M32 14L50 48H14L32 14Z' fill='%23ff4500'/%3E%3C/svg%3E">
+
+  <!-- WhatsApp / Instagram / Social Share Preview (Open Graph & Twitter Card) -->
+  <!-- TODO: Replace https://your-demo-domain.com with your live deployed URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://your-demo-domain.com/">
+  <meta property="og:title" content="Your Name — Video Editor & Motion Graphics Designer">
+  <meta property="og:description" content="A clean, reusable portfolio template built for video editors, motion designers, and AI filmmakers to showcase work and win clients.">
+  <meta property="og:image" content="https://your-demo-domain.com/images/gig-showreel.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Name — Video Editor & Motion Graphics Designer">
+  <meta name="twitter:description" content="A clean, reusable portfolio template built for video editors, motion designers, and AI filmmakers to showcase work and win clients.">
+  <meta name="twitter:image" content="https://your-demo-domain.com/images/gig-showreel.webp">
+  
+  <!-- Google Fonts (Non-blocking preload + swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Caveat:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Caveat:wght@600;700&display=swap"></noscript>
+  
+  <!-- Lenis Smooth Scroll CDN (Non-blocking defer) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Preload critical hero images to prevent split-second pop-in -->
+  <link rel="preload" as="image" href="images/hero-bg.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-face.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/gig-showreel.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="style.css?v=8.3">
+</head>
+<body>
+
+  <!-- Preloader Overlay -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="loader-spinner"></div>
+      <h2 class="loader-title">YOUR NAME</h2>
+      <div class="progress-bar-container">
+        <div id="progress-bar"></div>
+      </div>
+      <div class="progress-text" id="progress-text">0%</div>
+      <div class="progress-detail" id="progress-detail">Loading portfolio assets...</div>
+    </div>
+  </div>
+  <script>
+    // Emergency preloader auto-dismiss (faster on mobile, 800ms on desktop)
+    setTimeout(function() {
+      var p = document.getElementById('preloader');
+      if (p) p.classList.add('loaded');
+    }, window.innerWidth < 768 ? 420 : 800);
+  </script>
+
+  <!-- Fullscreen Fixed Parallax Stage (Covers Entire Website Background) -->
+  <div class="hero-parallax-stage fixed-parallax-stage" id="hero-parallax-stage">
+    <!-- Layer 1: Background (images/hero-bg.webp) — Fixed across entire website -->
+    <div class="parallax-layer layer-bg" id="hero-layer-bg">
+      <img id="hero-bg-img" src="images/hero-bg.webp" width="1672" height="941" alt="Hero Background" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <div class="hero-bg-vignette"></div>
+    </div>
+
+    <!-- Layer 2: Face (images/hero-face.webp) — Right Side, Medium Speed, White as Transparent -->
+    <div class="parallax-layer layer-face" id="hero-layer-face">
+      <img src="images/hero-face.webp" width="1311" height="1200" alt="Your Name" class="hero-face-img" id="hero-face-img" fetchpriority="high" decoding="sync">
+    </div>
+
+    <!-- Layer 3: Floating Particles Foreground — Fixed full screen -->
+    <canvas id="hero-particles-canvas" class="parallax-layer layer-particles"></canvas>
+  </div>
+
+  <!-- Navigation Bar (Direct child of body so position: fixed stays rock-solid on mobile scroll) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-icon">▲</span>
+        <span data-setting="brand_first">YOUR</span><span class="text-orange" data-setting="brand_last">BRAND</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">HOME</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#services">SERVICES</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#stats">STATS</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <a href="#contact" class="btn-primary">
+          LET'S TALK
+          <span class="btn-icon">🚀</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Scrollable Content Layer -->
+  <main id="main-content">
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        <!-- Faint Code Background Watermark -->
+        <div class="code-watermark">
+          <pre><code>const creator = {
+  name: 'Your Name',
+  role: 'Video Editor & Creative Filmmaker',
+  tagline: 'Turning raw footage into high-retention edits that grow brands.',
+  subscribers: '50K+',
+  views: '10M+',
+  skills: ['AI Video Ads', 'Motion Graphics', 'Premiere Pro', 'DaVinci Resolve']
+};
+
+function craftHighConvertingAds() {
+  return 'Cinematic Visuals + Retention Hooks + Results';
+}</code></pre>
+        </div>
+
+        <!-- Split Layout: Content Left, Face & Widget Right -->
+        <div class="hero-split-layout">
+          <!-- Left Column: Text Content Box -->
+          <div class="hero-content-box hero-left-col" style="padding-top: 110px;">
+            <div class="greeting-badge">
+              <span data-setting="hero_badge">⚡ VIDEO EDITOR & CREATIVE FILMMAKER</span>
+            </div>
+            <h1 class="hero-name">
+              <span data-setting="hero_first_name">YOUR</span> <span class="text-orange" data-setting="hero_last_name">NAME</span>
+            </h1>
+            <div class="hero-role-bar">
+              <span class="hero-role" data-setting="hero_role">VIDEO EDITOR & CREATIVE FILMMAKER</span>
+              <span class="typing-cursor">|</span>
+            </div>
+            <div class="hero-subrole-badge">
+              <span class="subrole-icon" data-edit-icon="hero_subrole_icon">⚡</span>
+              <span data-setting="hero_agency_line">Founder of <strong class="text-orange">Your Studio / Agency</strong> — Optional Sub-headline</span>
+            </div>
+            <p class="hero-tagline" data-setting="hero_tagline">
+              I craft high-impact video edits that turn viewers into loyal clients.
+            </p>
+            <p class="hero-subtext" data-setting="hero_subtext">
+              Replace this line with your core offer, editing style, and typical turnaround time for brands &amp; creators.
+            </p>
+
+            <div class="hero-actions-row">
+              <div class="hero-cta-group">
+                <button id="hero-view-work-btn" class="btn-primary btn-large hero-alive-cta">
+                  <span data-setting="hero_view_work_btn">▶ SAMPLE VIDEOS ➔</span>
+                </button>
+                <button id="open-faq-btn" class="btn-outline btn-large">
+                  FAQ
+                  <span class="btn-icon">❓</span>
+                </button>
+              </div>
+
+              <!-- Experience Badge -->
+              <div class="experience-badge-hero" id="open-experience-modal-btn" title="Click to view Career Timeline">
+                <div class="badge-number" data-setting="experience_years">3+</div>
+                <div class="badge-text">
+                  <span data-setting="exp_badge_line1">YEARS OF</span>
+                  <span data-setting="exp_badge_line2">EXPERIENCE</span>
+                </div>
+                <span class="badge-code" data-edit-icon="exp_badge_icon">⌛</span>
+              </div>
+            </div>
+
+            <!-- Featured Hero Gig Showcase Card (16:9) -->
+            <div class="hero-gig-showcase" id="hero-gig-showcase" data-youtube-id="ZQwVLIkF0cQ">
+              <div class="hero-gig-media">
+                <img id="hero-gig-thumb" data-edit-img="img_hero_showreel" src="images/gig-showreel.webp" width="1672" height="941" onerror="this.src='https://img.youtube.com/vi/'+(this.closest('[data-youtube-id]')?.getAttribute('data-youtube-id')||'ZQwVLIkF0cQ')+'/hqdefault.jpg'" alt="Your Featured Showreel — Introduce Your Best Work Here" class="hero-gig-thumb" fetchpriority="high" decoding="sync">
+                <div class="hero-gig-overlay">
+                  <button class="hero-neon-watch-btn" type="button" aria-label="Watch Showreel">
+                    <span class="neon-watch-text" data-setting="hero_watch_btn">WATCH SHOWREEL</span>
+                    <span class="neon-play-icon">▶</span>
+                  </button>
+                </div>
+              </div>
+              <div class="hero-gig-info">
+                <div class="hero-gig-tag" id="hero-gig-tag" data-setting="hero_gig_tag">FEATURED SHOWREEL</div>
+                <h3 class="hero-gig-title" id="hero-gig-title" data-setting="hero_gig_title">Your Featured Showreel — Introduce Your Best Work Here</h3>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-bar">
+              <span class="social-label" data-setting="social_bar_label">FIND ME ON</span>
+              <div class="social-icons">
+                <a href="https://youtube.com" data-edit-link="link_youtube" target="_blank" rel="noopener noreferrer" title="YouTube" class="social-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://instagram.com" data-edit-link="link_instagram" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://fiverr.com" data-edit-link="link_fiverr" target="_blank" rel="noopener noreferrer" title="Fiverr" class="social-link">
+                  <img data-edit-img="img_fiverr_logo" src="images/fiverr-logo.png" width="554" height="554" alt="Fiverr" class="fiverr-icon-img" decoding="sync">
+                </a>
+                <a href="https://wa.me/919876543210" data-edit-link="link_whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="social-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.461C6.302 21.843 1.843 17.384 1.843 11.63 1.843 6.883 5.419 2.973 10.12 2.058c.632-.123 1.282-.187 1.933-.187 5.753 0 10.212 4.459 10.212 10.213 0 2.274-.727 4.488-2.096 6.304l1.378 5.034-5.132-1.348c-1.748 1.159-3.805 1.771-5.91 1.771M12.053 0C5.397 0 0 5.397 0 12.053c0 2.126.556 4.197 1.61 6.024L0 24l6.107-1.603c1.767.963 3.766 1.47 5.946 1.47 6.656 0 12.053-5.397 12.053-12.053C24.106 5.397 18.709 0 12.053 0z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Gamified Pricing Widget floating card -->
+          <div class="hero-right-col">
+            <div id="hero-pricing-widget" class="hero-pricing-widget locked" role="button" tabindex="0" title="Click to view pricing & service rates" onclick="if(window.openPricingModal) window.openPricingModal();">
+              <div class="pricing-widget-badge-header">
+                <span class="pricing-widget-lock-icon" id="pricing-widget-icon">🔒</span>
+                <span class="pricing-widget-status-badge" id="pricing-widget-status-badge">Locked</span>
+              </div>
+              <div class="pricing-widget-body">
+                <h3 class="pricing-widget-title" id="pricing-widget-title">🔒 PRICING</h3>
+                <p class="pricing-widget-subtext" id="pricing-widget-subtext">Watch 1 sample video to unlock</p>
+              </div>
+              <div class="pricing-widget-footer">
+                <span class="pricing-widget-counter" id="pricing-widget-counter">0/1 Videos Watched</span>
+                <span class="pricing-widget-arrow">➔</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Selected Work (Projects Infinite Loop Carousel) -->
+    <section class="projects-section" id="projects">
+      <div class="section-container">
+        <div class="section-header space-between">
+          <div>
+            <span class="section-tag" data-setting="projects_tag">SAMPLE VIDEOS</span>
+            <h2 class="section-heading" data-setting="projects_heading">Client Work &amp; Reels</h2>
+          </div>
+          <button id="open-projects-modal-btn" class="link-more open-projects-modal-btn">
+            <span data-setting="projects_view_all_btn">VIEW ALL SAMPLE VIDEOS ➔</span>
+          </button>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow carousel-arrow-left" id="carousel-prev" aria-label="Previous Project">‹</button>
+          
+          <div class="projects-carousel-track-container">
+            <div class="projects-carousel" id="projects-carousel">
+              <!-- Hardcoded Project Cards (Fallback & Instant Render - Curated strictly 5 videos) -->
+              <div class="project-card carousel-card" data-id="1" data-category="ai-video editing" data-youtube-id="H0g3pCASyz4">
+                <div class="project-thumb">
+                  <img src="images/ai-commercial-1.webp" width="1672" height="941" decoding="sync" onerror="this.src='https://img.youtube.com/vi/H0g3pCASyz4/hqdefault.jpg'" alt="AI Product Commercial Reel — Lifestyle Brand">
+                  <div class="play-overlay"><span class="play-btn">▶</span></div>
+                </div>
+                <div class="project-body">
+                  <span class="project-tag">AI COMMERCIAL</span>
+                  <h3 class="project-title">AI Product Commercial Reel — Lifestyle Brand</h3>
+                  <p class="project-desc">High-converting vertical AI commercial reel featuring dynamic product pacing, custom sound design, and retention-focused storytelling.</p>
+                  <div class="project-tech-tags"><span>AI Commercial</span><span>Premiere Pro</span><span>Branding</span><span>Reel</span></div>
+                </div>
+              </div>
+
+              <div class="project-card carousel-card" data-id="2" data-category="ai-video editing" data-youtube-id="cIppQuO4TdE">
+                <div class="project-thumb">
+                  <img src="images/ai-commercial-2.webp" width="1672" height="941" decoding="sync" onerror="this.src='https://img.youtube.com/vi/cIppQuO4TdE/hqdefault.jpg'" alt="Clean Talking-Head Social Media Reel">
+                  <div class="play-overlay"><span class="play-btn">▶</span></div>
+                </div>
+                <div class="project-body">
+                  <span class="project-tag">AI COMMERCIAL</span>
+                  <h3 class="project-title">Clean Talking-Head Social Media Reel</h3>
+                  <p class="project-desc">Polished talking-head reel edit with hook-driven pacing, synchronized kinetic captions, and crisp studio audio enhancement.</p>
+                  <div class="project-tech-tags"><span>Talking Head</span><span>Reels</span><span>Video Editing</span><span>Captions</span></div>
+                </div>
+              </div>
+
+              <div class="project-card carousel-card" data-id="3" data-category="ai-video scripting editing" data-youtube-id="VJKznoS4TIo">
+                <div class="project-thumb">
+                  <img src="https://img.youtube.com/vi/VJKznoS4TIo/maxresdefault.jpg" width="1280" height="720" decoding="sync" onerror="this.src='https://img.youtube.com/vi/VJKznoS4TIo/hqdefault.jpg'" alt="Cinematic AI Brand Short Film">
+                  <div class="play-overlay"><span class="play-btn">▶</span></div>
+                </div>
+                <div class="project-body">
+                  <span class="project-tag">AI SHORT FILM</span>
+                  <h3 class="project-title">Cinematic AI Brand Short Film</h3>
+                  <p class="project-desc">Story-driven short film built with AI visual generation, consistent character direction, atmospheric sound design, and Premiere Pro editing.</p>
+                  <div class="project-tech-tags"><span>AI Film</span><span>Storytelling</span><span>Premiere Pro</span><span>Cinematic</span></div>
+                </div>
+              </div>
+
+              <div class="project-card carousel-card" data-id="4" data-category="motion editing" data-youtube-id="aNH3TN466LU">
+                <div class="project-thumb">
+                  <img src="https://img.youtube.com/vi/aNH3TN466LU/maxresdefault.jpg" width="1280" height="720" decoding="sync" onerror="this.src='https://img.youtube.com/vi/aNH3TN466LU/hqdefault.jpg'" alt="SaaS &amp; Mobile App Walkthrough Video">
+                  <div class="play-overlay"><span class="play-btn">▶</span></div>
+                </div>
+                <div class="project-body">
+                  <span class="project-tag">TUTORIAL &amp; MOTION</span>
+                  <h3 class="project-title">SaaS &amp; Mobile App Walkthrough Video</h3>
+                  <p class="project-desc">Clear, engaging product walkthrough featuring custom scriptwriting, natural AI voiceover, smooth UI callouts, and a strong call to action.</p>
+                  <div class="project-tech-tags"><span>App Tutorial</span><span>ElevenLabs</span><span>Premiere Pro</span><span>Scriptwriting</span></div>
+                </div>
+              </div>
+
+              <div class="project-card carousel-card" data-id="5" data-category="ai-video scripting editing" data-youtube-id="ovGpENKV_Yc">
+                <div class="project-thumb">
+                  <img src="images/scholarship-promotion-ai.webp" width="1024" height="575" decoding="sync" onerror="this.src='https://img.youtube.com/vi/ovGpENKV_Yc/hqdefault.jpg'" alt="Educational Campaign — Promotional Short Film">
+                  <div class="play-overlay"><span class="play-btn">▶</span></div>
+                </div>
+                <div class="project-body">
+                  <span class="project-tag">AI SHORT FILM</span>
+                  <h3 class="project-title">Educational Campaign — Promotional Short Film</h3>
+                  <p class="project-desc">Narrative promotional campaign created for a fictional education institute using custom scripting, AI visuals, voiceover, and sound design.</p>
+                  <div class="project-tech-tags"><span>AI Short Film</span><span>Promotion</span><span>Scriptwriting</span><span>Voiceover</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow carousel-arrow-right" id="carousel-next" aria-label="Next Project">›</button>
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </section>
+
+    <!-- 3. Services Section -->
+    <section class="services-section" id="services">
+      <div class="section-container">
+        <div class="section-header center">
+          <span class="section-tag" data-setting="services_tag">WHAT I DO</span>
+          <h2 class="section-heading" data-setting="services_heading">Services I Offer</h2>
+        </div>
+
+        <div class="services-grid-4">
+          <!-- Service 1 -->
+          <div class="service-card">
+            <div class="service-icon-box" data-edit-icon="svc1_icon">🎬</div>
+            <h3 class="service-name" data-setting="svc1_title">AI Video Production</h3>
+            <p class="service-desc" data-setting="svc1_desc">
+              Showcase how you create realistic AI ads, custom visuals, and voiceovers tailored for modern brands.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card">
+            <div class="service-icon-box" data-edit-icon="svc2_icon">✂️</div>
+            <h3 class="service-name" data-setting="svc2_title">Professional Video Editing</h3>
+            <p class="service-desc" data-setting="svc2_desc">
+              Highlight your editing workflow for YouTube, reels, and promos with sharp hooks, pacing, and sound design.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card">
+            <div class="service-icon-box" data-edit-icon="svc3_icon">🎨</div>
+            <h3 class="service-name" data-setting="svc3_title">Motion Graphics Design</h3>
+            <p class="service-desc" data-setting="svc3_desc">
+              Explain your kinetic typography, animated titles, lower thirds, and logo reveals built in After Effects.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card">
+            <div class="service-icon-box" data-edit-icon="svc4_icon">✍️</div>
+            <h3 class="service-name" data-setting="svc4_title">Color Grading &amp; Scripting</h3>
+            <p class="service-desc" data-setting="svc4_desc">
+              Describe how you polish visuals with cinematic color grading and write high-retention scripts that convert.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tech Stack Section -->
+    <section class="tech-section" id="skills">
+      <div class="section-container">
+        <div class="section-header center">
+          <span class="section-tag" data-setting="tech_tag">TECH STACK</span>
+          <h2 class="section-heading" data-setting="tech_heading">Tools & Software I Master</h2>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-badge pr" data-setting="tech1_badge">Pr</div>
+            <span class="tech-title" data-setting="tech1_name">Premiere Pro</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge ae" data-setting="tech2_badge">Ae</div>
+            <span class="tech-title" data-setting="tech2_name">After Effects</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge au" data-setting="tech3_badge">Au</div>
+            <span class="tech-title" data-setting="tech3_name">Audition</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge veo" data-setting="tech4_badge">Veo</div>
+            <span class="tech-title" data-setting="tech4_name">Google Flow Veo 3</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge dv" data-setting="tech5_badge">DVR</div>
+            <span class="tech-title" data-setting="tech5_name">DaVinci Resolve</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge el" data-setting="tech6_badge">11</div>
+            <span class="tech-title" data-setting="tech6_name">ElevenLabs</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge ps" data-setting="tech7_badge">Ps</div>
+            <span class="tech-title" data-setting="tech7_name">Photoshop</span>
+          </div>
+
+          <div class="tech-card">
+            <div class="tech-badge mj" data-setting="tech8_badge">Mj</div>
+            <span class="tech-title" data-setting="tech8_name">Midjourney</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Key Stats / Achievements Section -->
+    <section class="stats-section" id="stats">
+      <div class="section-container">
+        <div class="section-header center">
+          <span class="section-tag" data-setting="stats_tag">MILESTONES</span>
+          <h2 class="section-heading" data-setting="stats_heading">Achievements &amp; Impact</h2>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-icon" data-edit-icon="stat1_icon">🔴</div>
+            <div class="stat-val" data-setting="subscribers">50K+</div>
+            <div class="stat-lbl" data-setting="stat1_lbl">Subscribers</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon" data-edit-icon="stat2_icon">👁️</div>
+            <div class="stat-val" data-setting="total_views">10M+</div>
+            <div class="stat-lbl" data-setting="stat2_lbl">Total Views</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon" data-edit-icon="stat3_icon">⏳</div>
+            <div class="stat-val" data-setting="experience_years">3+</div>
+            <div class="stat-lbl" data-setting="stat3_lbl">Years Experience</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-icon" data-edit-icon="stat4_icon">⭐</div>
+            <div class="stat-val" data-setting="client_satisfaction">100%</div>
+            <div class="stat-lbl" data-setting="stat4_lbl">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Standalone About Section -->
+    <section class="about-section" id="about" style="padding: 100px 0 60px 0;">
+      <div class="section-container">
+        <div class="hero-about-row">
+          <!-- Left About Narrative -->
+          <div class="about-left">
+            <span class="section-tag" data-setting="about_tag">ABOUT ME</span>
+            <h2 class="section-heading" data-setting="about_heading">
+              A short headline summarizing who you are and the value you bring.
+            </h2>
+            <p class="about-bio" data-setting="about_bio">
+              Use this paragraph to share your story, editing specialty, and past results. Highlight what makes your workflow reliable — strong hooks, clean pacing, fast communication, and edits built to perform across YouTube, Reels, and paid ads.
+            </p>
+            <div class="about-signature" data-setting="about_name_val">
+              Your Name
+            </div>
+          </div>
+
+          <!-- Right 6 Info Cards Grid -->
+          <div class="about-right">
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info1_icon">👤</div>
+                <div class="info-content">
+                  <span class="info-label">Name</span>
+                  <span class="info-val" data-setting="about_name_val">Your Name</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info2_icon">⏳</div>
+                <div class="info-content">
+                  <span class="info-label" data-setting="info2_lbl">Experience</span>
+                  <span class="info-val" data-setting="experience_years_label">3+ Years</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info3_icon">✉️</div>
+                <div class="info-content">
+                  <span class="info-label" data-setting="info3_lbl">Email</span>
+                  <span class="info-val" data-setting="contact_email_val">your.email@example.com</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info4_icon">📍</div>
+                <div class="info-content">
+                  <span class="info-label" data-setting="info4_lbl">Location</span>
+                  <span class="info-val" data-setting="location">India (Available Worldwide)</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info5_icon">🔴</div>
+                <div class="info-content">
+                  <span class="info-label" data-setting="info5_lbl">YouTube</span>
+                  <span class="info-val" data-setting="subscribers_label">50K+ Subscribers</span>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <div class="info-icon" data-edit-icon="info6_icon">🚀</div>
+                <div class="info-content">
+                  <span class="info-label" data-setting="info6_lbl">Availability</span>
+                  <span class="info-val text-orange" data-setting="availability">Open to Work</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section class="contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info">
+            <span class="section-tag" data-setting="contact_tag">LET'S WORK TOGETHER</span>
+            <h2 class="section-heading" data-setting="contact_heading">Get In Touch</h2>
+            <p class="contact-lead" data-setting="contact_lead">
+              Have a video editing project, AI production, or motion graphics inquiry? Feel free to reach out anytime!
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon" data-edit-icon="contact_email_icon">✉️</div>
+                <div>
+                  <span class="contact-lbl" data-setting="contact_email_lbl">Email</span>
+                  <a href="mailto:your.email@example.com" class="contact-link" data-setting="contact_email_val">your.email@example.com</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" data-edit-icon="contact_phone_icon">📞</div>
+                <div>
+                  <span class="contact-lbl" data-setting="contact_phone_lbl">Phone / WhatsApp</span>
+                  <a href="tel:+919876543210" class="contact-link" data-setting="contact_phone_val">+91 98765 43210</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" data-edit-icon="contact_loc_icon">📍</div>
+                <div>
+                  <span class="contact-lbl" data-setting="contact_loc_lbl">Location</span>
+                  <span class="contact-val" data-setting="location_worldwide">Your City / Country (Available Worldwide)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-box">
+            <form id="contact-form" class="contact-form">
+              <div class="form-group">
+                <label for="contact-name" class="form-label" data-setting="contact_name_lbl">Your Name</label>
+                <input type="text" id="contact-name" placeholder="Enter your name" required class="form-input">
+              </div>
+              <div class="form-group">
+                <label for="contact-service" class="form-label" data-setting="contact_service_lbl">What do you need?</label>
+                <select id="contact-service" required class="form-input form-select">
+                  <option value="" disabled selected>Select a service</option>
+                  <option value="AI Video Production">AI Video Production</option>
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Script Writing">Script Writing</option>
+                  <option value="Others">Others</option>
+                </select>
+                <div id="ve-contact-services-editor" class="ve-contact-services-editor ve-edit-only">
+                  <div class="ve-cs-header">✏️ Edit Dropdown Services (Live Mode)</div>
+                  <div id="ve-cs-list" class="ve-cs-list"></div>
+                  <button type="button" id="ve-add-cs-btn" class="ve-add-item-btn ve-edit-only" style="width: 100%; margin-top: 6px; padding: 6px 10px;">+ Add Dropdown Option</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-message" class="form-label" data-setting="contact_msg_lbl">Your Message (Optional)</label>
+                <textarea id="contact-message" placeholder="Type your message here (optional)..." rows="4" class="form-input"></textarea>
+              </div>
+              <button type="submit" class="btn-primary btn-full">
+                <span data-setting="contact_send_btn">SEND MESSAGE 🚀</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="section-container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="brand-logo">
+              <span class="logo-icon">▲</span> <span data-setting="brand_first">YOUR</span><span class="text-orange" data-setting="brand_last">BRAND</span>
+            </a>
+            <p data-setting="footer_tagline">Crafting cinematic AI videos & high-impact edits that convert.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>QUICK LINKS</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-setting="footer_follow_heading">FOLLOW ME</h4>
+            <div class="social-icons">
+              <a href="https://youtube.com" data-edit-link="link_youtube" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube">YT</a>
+              <a href="https://instagram.com" data-edit-link="link_instagram" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">IG</a>
+              <a href="https://fiverr.com" data-edit-link="link_fiverr" target="_blank" rel="noopener noreferrer" class="social-link" title="Fiverr">
+                <img data-edit-img="img_fiverr_logo" src="images/fiverr-logo.png" width="554" height="554" alt="Fiverr" class="footer-fiverr-img" loading="lazy" decoding="async">
+              </a>
+              <a href="https://wa.me/919876543210" data-edit-link="link_whatsapp" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp">WA</a>
+            </div>
+            <p class="text-orange subtext" data-setting="footer_availability">Available for freelance work!</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p id="footer-copyright-trigger" data-setting="copyright_text" style="user-select: none;">© 2026 Your Name. All rights reserved.</p>
+          <p class="footer-creator-credit" id="footer-creator-credit" style="user-select: none;">
+            Website created by <strong class="text-orange">Shivam Jaiswal</strong> • Want a site like this?
+            <a href="https://forms.gle/PXYL1KHZ3kTU4mQo9" id="creator-order-link" class="creator-order-link" target="_blank" rel="noopener noreferrer">Get Yours ↗</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- View All Projects Modal Gallery -->
+    <div id="all-projects-modal" class="modal-overlay">
+      <div class="modal-container glass-panel" data-lenis-prevent>
+        <div class="modal-header-sticky">
+          <div class="modal-header">
+            <div>
+              <span class="section-tag" data-setting="projects_modal_tag">PORTFOLIO SHOWCASE</span>
+              <h2 class="modal-title" data-setting="projects_modal_title">All Featured Projects</h2>
+            </div>
+            <button class="modal-close-btn" id="close-projects-modal-btn" aria-label="Close modal">✕</button>
+          </div>
+
+          <div class="modal-filters">
+            <button class="filter-tab active" data-filter="all" data-setting="filter_all_lbl">All Work</button>
+            <button class="filter-tab" data-filter="ai-video" data-setting="filter_ai_lbl">AI Video</button>
+            <button class="filter-tab" data-filter="editing" data-setting="filter_editing_lbl">Video Editing</button>
+            <button class="filter-tab" data-filter="motion" data-setting="filter_motion_lbl">Motion Graphics</button>
+            <button class="filter-tab" data-filter="scripting" data-setting="filter_scripting_lbl">Script Writing</button>
+          </div>
+        </div>
+
+        <div class="modal-grid" id="modal-projects-grid">
+          <!-- Hardcoded Modal Project Cards (Fallback & Instant Render - All Projects) -->
+          <div class="project-card modal-project-card" data-id="1" data-category="ai-video editing" data-youtube-id="H0g3pCASyz4">
+            <div class="project-thumb">
+              <img src="images/ai-commercial-1.webp" width="1672" height="941" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/H0g3pCASyz4/hqdefault.jpg'" alt="AI Product Commercial Reel — Lifestyle Brand">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI COMMERCIAL</span>
+              <h3 class="project-title">AI Product Commercial Reel — Lifestyle Brand</h3>
+              <p class="project-desc">High-converting vertical AI commercial reel featuring dynamic product pacing, custom sound design, and retention-focused storytelling.</p>
+              <div class="project-tech-tags"><span>AI Commercial</span><span>Premiere Pro</span><span>Branding</span><span>Reel</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="2" data-category="ai-video editing" data-youtube-id="cIppQuO4TdE">
+            <div class="project-thumb">
+              <img src="images/ai-commercial-2.webp" width="1672" height="941" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/cIppQuO4TdE/hqdefault.jpg'" alt="Clean Talking-Head Social Media Reel">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI COMMERCIAL</span>
+              <h3 class="project-title">Clean Talking-Head Social Media Reel</h3>
+              <p class="project-desc">Polished talking-head reel edit with hook-driven pacing, synchronized kinetic captions, and crisp studio audio enhancement.</p>
+              <div class="project-tech-tags"><span>Talking Head</span><span>Reels</span><span>Video Editing</span><span>Captions</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="3" data-category="ai-video scripting editing" data-youtube-id="VJKznoS4TIo">
+            <div class="project-thumb">
+              <img src="https://img.youtube.com/vi/VJKznoS4TIo/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/VJKznoS4TIo/hqdefault.jpg'" alt="Cinematic AI Brand Short Film">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI SHORT FILM</span>
+              <h3 class="project-title">Cinematic AI Brand Short Film</h3>
+              <p class="project-desc">Story-driven short film built with AI visual generation, consistent character direction, atmospheric sound design, and Premiere Pro editing.</p>
+              <div class="project-tech-tags"><span>AI Film</span><span>Storytelling</span><span>Premiere Pro</span><span>Cinematic</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="4" data-category="motion editing" data-youtube-id="aNH3TN466LU">
+            <div class="project-thumb">
+              <img src="https://img.youtube.com/vi/aNH3TN466LU/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/aNH3TN466LU/hqdefault.jpg'" alt="SaaS &amp; Mobile App Walkthrough Video">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">TUTORIAL &amp; MOTION</span>
+              <h3 class="project-title">SaaS &amp; Mobile App Walkthrough Video</h3>
+              <p class="project-desc">Clear, engaging product walkthrough featuring custom scriptwriting, natural AI voiceover, smooth UI callouts, and a strong call to action.</p>
+              <div class="project-tech-tags"><span>App Tutorial</span><span>ElevenLabs</span><span>Premiere Pro</span><span>Scriptwriting</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="5" data-category="ai-video scripting editing" data-youtube-id="ovGpENKV_Yc">
+            <div class="project-thumb">
+              <img src="images/scholarship-promotion-ai.webp" width="1024" height="575" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/ovGpENKV_Yc/hqdefault.jpg'" alt="Educational Campaign — Promotional Short Film">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI SHORT FILM</span>
+              <h3 class="project-title">Educational Campaign — Promotional Short Film</h3>
+              <p class="project-desc">Narrative promotional campaign created for a fictional education institute using custom scripting, AI visuals, voiceover, and sound design.</p>
+              <div class="project-tech-tags"><span>AI Short Film</span><span>Promotion</span><span>Scriptwriting</span><span>Voiceover</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="6" data-category="ai-video editing" data-youtube-id="ZQwVLIkF0cQ">
+            <div class="project-thumb">
+              <img src="images/gig-showreel.webp" width="1672" height="941" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/ZQwVLIkF0cQ/hqdefault.jpg'" alt="Your Featured Showreel — Introduce Your Best Work Here">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">SHOWREEL</span>
+              <h3 class="project-title">Your Featured Showreel — Introduce Your Best Work Here</h3>
+              <p class="project-desc">A showcase reel introducing your signature style, creative workflow, and the results you deliver for brands, creators, and agencies.</p>
+              <div class="project-tech-tags"><span>Showreel</span><span>AI Commercial</span><span>Client Service</span><span>Portfolio</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="7" data-category="motion editing ai-video" data-youtube-id="HRAMQcXxt9I">
+            <div class="project-thumb">
+              <img src="https://img.youtube.com/vi/HRAMQcXxt9I/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/HRAMQcXxt9I/hqdefault.jpg'" alt="Product Demo &amp; Motion Graphics Guide">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">TUTORIAL &amp; MOTION</span>
+              <h3 class="project-title">Product Demo &amp; Motion Graphics Guide</h3>
+              <p class="project-desc">Detailed software tutorial combining crisp screen capture, custom After Effects motion graphics, voiceover narration, and conversion pacing.</p>
+              <div class="project-tech-tags"><span>After Effects</span><span>Motion Graphics</span><span>Voiceover</span><span>Demo Video</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="8" data-category="ai-video editing" data-youtube-id="ckwfOdij-uQ">
+            <div class="project-thumb">
+              <img src="https://img.youtube.com/vi/ckwfOdij-uQ/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/ckwfOdij-uQ/hqdefault.jpg'" alt="AI Commercial Highlights Reel">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI COMMERCIAL</span>
+              <h3 class="project-title">AI Commercial Highlights Reel</h3>
+              <p class="project-desc">Demo montage of AI-generated commercial ads combining scriptwriting, ElevenLabs voiceover, prompt engineering, and Premiere Pro finishing.</p>
+              <div class="project-tech-tags"><span>AI Video</span><span>Premiere Pro</span><span>ElevenLabs</span><span>Commercial</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="9" data-category="ai-video scripting editing" data-youtube-id="RmndE-qelJ8">
+            <div class="project-thumb">
+              <img src="images/kjsst-mobile-finance.webp" width="1024" height="576" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/RmndE-qelJ8/hqdefault.jpg'" alt="Fintech Promo — Story-Driven AI Ad">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI SHORT FILM</span>
+              <h3 class="project-title">Fintech Promo — Story-Driven AI Ad</h3>
+              <p class="project-desc">Concept-to-delivery narrative ad showcasing fintech services through AI scene generation, tight editing, and After Effects sound design.</p>
+              <div class="project-tech-tags"><span>AI Short Film</span><span>Premiere Pro</span><span>After Effects</span><span>Direction</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="10" data-category="motion editing" data-youtube-id="XOiF_tvb0xo">
+            <div class="project-thumb">
+              <img src="images/breaking-bad-montage.webp" width="1024" height="576" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/XOiF_tvb0xo/hqdefault.jpg'" alt="High-Energy Fashion Brand Montage">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">MOTION GRAPHICS</span>
+              <h3 class="project-title">High-Energy Fashion Brand Montage</h3>
+              <p class="project-desc">Fast-paced kinetic intro and fashion brand teaser featuring custom typography, 3D motion graphics, and stylized VFX crafted in After Effects.</p>
+              <div class="project-tech-tags"><span>After Effects</span><span>Motion Graphics</span><span>Typography</span><span>VFX</span></div>
+            </div>
+          </div>
+
+          <div class="project-card modal-project-card" data-id="11" data-category="ai-video editing" data-youtube-id="bACz4j1bdJg">
+            <div class="project-thumb">
+              <img src="images/kmr-wholesale.webp" width="1024" height="576" loading="lazy" decoding="async" onerror="this.src='https://img.youtube.com/vi/bACz4j1bdJg/hqdefault.jpg'" alt="E-Commerce Comparison Ad — Demo Spot">
+              <div class="play-overlay"><span class="play-btn">▶</span></div>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">AI COMMERCIAL</span>
+              <h3 class="project-title">E-Commerce Comparison Ad — Demo Spot</h3>
+              <p class="project-desc">Punchy online-vs-retail commercial spot built with AI product visuals, clean compositing, kinetic typography, and social-ready pacing.</p>
+              <div class="project-tech-tags"><span>AI Commercial</span><span>Premiere Pro</span><span>Compositing</span><span>E-commerce</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion Modal -->
+    <div id="faq-modal" class="modal-overlay">
+      <div class="modal-container glass-panel faq-modal-container" data-lenis-prevent>
+        <div class="modal-header">
+          <div>
+            <span class="section-tag" data-setting="faq_modal_tag">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 class="modal-title" data-setting="faq_modal_title">Quick Questions & Answers</h2>
+          </div>
+          <button class="modal-close-btn" id="close-faq-btn" aria-label="Close FAQ modal">✕</button>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q1">What is your typical turnaround time?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a1">Short-form reels usually take 2–3 days, while full YouTube videos or custom AI commercials take 4–7 days. Express delivery is available on request.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q2">What does your video editing service include?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a2">Every edit includes structured cuts, smooth transitions, sound design, color grading, subtle motion graphics, and clean captions ready for publishing.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q3">How many revisions are included?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a3">Starter packages include 2 rounds of revisions, Standard includes 4, and Premium plans include flexible revisions until you are happy with the final cut.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q4">How are pricing and packages structured?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a4">Pricing depends on video length, complexity, and turnaround time. Check the Pricing section or send a quick message for a custom quote.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q5">Do you work with international clients?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a5">Yes, I collaborate with creators and brands worldwide. Communication is handled smoothly over email, WhatsApp, or freelance platforms.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q6">How do I share my raw footage and brief?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a6">Share your clips, reference videos, and goals via Google Drive, Dropbox, or WeTransfer. Once confirmed, editing begins immediately.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-setting="faq_q7">How do we get started on a project?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p data-setting="faq_a7">Click "Let's Talk" or use the contact form below with your project type, deadline, and reference style to receive a quick reply and timeline.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience Timeline Modal -->
+    <div id="experience-modal" class="modal-overlay">
+      <div class="modal-container glass-panel experience-modal-container" data-lenis-prevent>
+        <div class="modal-header">
+          <div>
+            <span class="section-tag" data-setting="exp_modal_tag">MY JOURNEY & EXPERIENCE</span>
+            <h2 class="modal-title" data-setting="experience_modal_title">3+ Years Career Timeline</h2>
+          </div>
+          <button class="modal-close-btn" id="close-experience-modal-btn" aria-label="Close timeline modal">✕</button>
+        </div>
+
+        <div class="timeline-scroll-area" id="timeline-scroll-area">
+          <div class="timeline-container">
+            <div class="timeline-track-bg">
+              <div class="timeline-track-fill" id="timeline-track-fill"></div>
+            </div>
+
+            <div class="timeline-items">
+              <div class="timeline-item" data-year="2021">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y1">2021</span>
+                  <h4 class="timeline-title" data-setting="exp_t1">Started Editing</h4>
+                  <p data-setting="exp_d1">Began learning video editing fundamentals, storytelling, and visual pacing.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-year="2022">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y2">2022</span>
+                  <h4 class="timeline-title" data-setting="exp_t2">First Creator Channel</h4>
+                  <p data-setting="exp_d2">Launched a content channel to practice daily cuts, thumbnails, and audience retention.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-year="2023">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y3">2023</span>
+                  <h4 class="timeline-title" data-setting="exp_t3">Freelance Client Work</h4>
+                  <p data-setting="exp_d3">Delivered short-form reels, promos, and voiceover ads for growing local businesses.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-year="2024">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y4">2024</span>
+                  <h4 class="timeline-title" data-setting="exp_t4">Channel &amp; Portfolio Growth</h4>
+                  <p data-setting="exp_d4">Expanded into motion graphics and reached 50K+ community followers across platforms.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-year="2025">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y5">2025</span>
+                  <h4 class="timeline-title" data-setting="exp_t5">Agency &amp; Brand Retainers</h4>
+                  <p data-setting="exp_d5">Partnered with startups and online brands on monthly video production packages.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item" data-year="2026">
+                <div class="timeline-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="timeline-content glass-panel">
+                  <span class="timeline-year-tag" data-setting="exp_y6">2026</span>
+                  <h4 class="timeline-title" data-setting="exp_t6">Global Freelance Studio</h4>
+                  <p data-setting="exp_d6">Working with clients worldwide across YouTube, Reels, commercial ads, and AI video.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- Interactive Pricing & Packages Modal (Un-nested Root Modal) -->
+  <div id="pricing-modal" class="modal-overlay">
+    <div class="modal-container glass-panel" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange" data-setting="pricing_tag">TRANSPARENT RATES</span>
+            <h2 class="modal-title" data-setting="pricing_heading">Pricing & Packages</h2>
+            <p class="pricing-modal-subtitle" data-setting="pricing_subtitle" style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">High-ROI Video Ads Tailored for Brands & Creators</p>
+          </div>
+          <button class="modal-close-btn" id="close-pricing-modal-btn" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+
+      <div class="pricing-cards-grid" style="padding: 28px 32px 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        
+        <!-- Package 1: AI Video Ads -->
+        <div class="pricing-card package-card-ai" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div data-edit-icon="ai_pkg_icon" style="font-size: 32px; margin-bottom: 8px;">🤖</div>
+            <h3 data-setting="ai_pkg_title" style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px;">AI Video Ads</h3>
+            <p data-setting="ai_pkg_desc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">Sample starter package — replace with your script, AI visuals &amp; voiceover workflow</p>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <span data-setting="ai_opt1_label" style="font-weight: 600; color: #fff;">Standard (With End Tag)</span>
+                  <span data-setting="ai_opt1_price" style="font-weight: 800; font-size: 16px; color: var(--orange-primary);">₹999</span>
+                </div>
+                <span data-setting="ai_opt1_sub" style="font-size: 12px; color: var(--text-muted);">Up to 30s • 2 revisions • 3-day delivery</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 3px; border-top: 1px dashed rgba(255, 255, 255, 0.08); padding-top: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                  <span data-setting="ai_opt2_label" style="font-weight: 600; color: #fff;">Commercial (Clean Export)</span>
+                  <span data-setting="ai_opt2_price" style="font-weight: 800; font-size: 16px; color: var(--orange-primary);">₹1,999</span>
+                </div>
+                <span data-setting="ai_opt2_sub" style="font-size: 12px; color: var(--text-muted);">Up to 60s • Full rights • 5-day delivery</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary pricing-cta-btn" data-service="AI Video Production" style="margin-top: 24px; width: 100%; justify-content: center;">
+            Custom Offer & More Info →
+          </button>
+        </div>
+
+        <!-- Package 2: Motion Graphics -->
+        <div class="pricing-card package-card-motion" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div data-edit-icon="motion_pkg_icon" style="font-size: 32px; margin-bottom: 8px;">🎨</div>
+            <h3 data-setting="motion_pkg_title" style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px;">Motion Graphics</h3>
+            <p data-setting="motion_pkg_desc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">Custom titles, kinetic typography, VFX &amp; sound design for brands</p>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+              <div style="display: flex; justify-content: space-between;"><span data-setting="motion_30s_lbl" style="color: var(--text-muted);">Up to 30s:</span> <span data-setting="motion_30s_price" style="font-weight: 800; color: var(--orange-primary);">₹1,499</span></div>
+              <div style="display: flex; justify-content: space-between;"><span data-setting="motion_60s_lbl" style="color: var(--text-muted);">Up to 60s:</span> <span data-setting="motion_60s_price" style="font-weight: 800; color: var(--orange-primary);">₹2,999</span></div>
+              <div style="display: flex; justify-content: space-between;"><span data-setting="motion_90s_lbl" style="color: var(--text-muted);">Up to 90s:</span> <span data-setting="motion_90s_price" style="font-weight: 800; color: var(--orange-primary);">₹4,499</span></div>
+            </div>
+          </div>
+          <button class="btn-primary pricing-cta-btn" data-service="Video Editing" style="margin-top: 24px; width: 100%; justify-content: center;">
+            Custom Offer & More Info →
+          </button>
+        </div>
+
+        <!-- Package 3: Footage Editing -->
+        <div class="pricing-card package-card-standard" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div data-edit-icon="footage_pkg_icon" style="font-size: 32px; margin-bottom: 8px;">✂️</div>
+            <h3 data-setting="footage_pkg_title" style="font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px;">Footage Editing</h3>
+            <p data-setting="footage_pkg_desc" style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">YouTube videos, podcasts &amp; short-form reels from your raw clips</p>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px;">
+              <div style="font-size: 26px; font-weight: 900; color: var(--orange-primary);"><span data-setting="footage_rate_price">₹999</span> <span data-setting="footage_rate_unit" style="font-size: 13px; font-weight: 500; color: var(--text-muted);">/ video</span></div>
+              <p data-setting="footage_rate_sub" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Sample rate • Update currency &amp; terms anytime</p>
+            </div>
+          </div>
+          <button class="btn-primary pricing-cta-btn" data-service="Video Editing" style="margin-top: 24px; width: 100%; justify-content: center;">
+            Custom Offer & More Info →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Locked Pricing Toast Notification Overlay -->
+  <div id="pricing-locked-toast" class="pricing-toast-overlay">
+    <div class="pricing-toast-content glass-panel">
+      <div class="pricing-toast-icon-box">🎬</div>
+      <div class="pricing-toast-text">
+        <p class="pricing-toast-hi">Price जानने के लिए कम से कम 1 वीडियो देखिए!</p>
+        <p class="pricing-toast-en">Please watch at least 1 project video below to unlock full pricing.</p>
+      </div>
+      <button id="close-pricing-toast-btn" class="pricing-toast-close" aria-label="Close notification">✕</button>
+    </div>
+  </div>
+
+  <!-- In-Website Cinema Lightbox Video Player Modal (Rendered at body root) -->
+  <div id="cinema-video-modal" class="modal-overlay cinema-modal-overlay">
+    <div class="cinema-modal-container" data-lenis-prevent>
+      <button class="cinema-close-btn" id="close-cinema-modal-btn" aria-label="Close video">✕</button>
+      <div class="cinema-video-wrapper">
+        <iframe id="cinema-iframe" src="" title="YouTube Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Developer / Admin Mode Modal (Prototype) -->
+  <div id="admin-dev-modal" class="modal-overlay">
+    <div class="modal-container glass-panel admin-modal-container" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange">DEVELOPER MODE</span>
+            <h2 class="modal-title">Portfolio Control Panel</h2>
+            <span id="admin-mode-badge" class="admin-mode-badge">Prototype Preview Mode</span>
+          </div>
+          <button class="modal-close-btn" id="close-admin-modal-btn" aria-label="Close Developer Mode">✕</button>
+        </div>
+      </div>
+
+      <!-- Password Unlock Screen -->
+      <div id="admin-login-view" class="admin-login-view">
+        <div class="admin-lock-icon">🔐</div>
+        <h3 class="admin-login-title">Enter Developer Password</h3>
+        <p id="admin-login-hint" class="admin-login-hint">
+          Prototype Preview Mode active. Enter <code>demo1234</code> to test UI, or connect your Google Apps Script URL for live cloud saving.
+        </p>
+        <form id="admin-login-form" class="admin-login-form">
+          <input type="password" id="admin-password-input" class="form-input" placeholder="Enter password..." required autocomplete="current-password">
+          <button type="submit" class="btn-primary btn-full" id="admin-unlock-btn">UNLOCK DEVELOPER MODE 🚀</button>
+        </form>
+        <p id="admin-login-error" class="admin-error-msg"></p>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="admin-dashboard-view" class="admin-dashboard-view" style="display: none;">
+        <div class="admin-toolbar">
+          <div class="admin-tabs">
+            <span class="admin-tab-btn active">🎬 Videos Manager (<span id="admin-video-count">0</span>)</span>
+          </div>
+          <button type="button" id="admin-save-all-btn" class="btn-primary">SAVE &amp; PUBLISH 💾</button>
+        </div>
+        <p id="admin-save-status" class="admin-save-status"></p>
+
+        <!-- Videos Manager -->
+        <div id="admin-tab-videos" class="admin-tab-panel active">
+          <div class="admin-card-box">
+            <h4 class="admin-box-title" id="admin-video-form-title">➕ Add New Video</h4>
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label>YouTube / Shorts Link *</label>
+                <input type="text" id="admin-new-yt" class="form-input" placeholder="https://youtu.be/... or /shorts/...">
+              </div>
+              <div class="admin-field">
+                <label>Title (Blank = Auto from YouTube)</label>
+                <input type="text" id="admin-new-title" class="form-input" placeholder="Optional custom title">
+              </div>
+              <div class="admin-field">
+                <label>Placement</label>
+                <select id="admin-new-placement" class="form-input form-select">
+                  <option value="All Only">All Only (View All Modal)</option>
+                  <option value="Carousel + All">Carousel + All</option>
+                  <option value="Hero Showreel">Hero Showreel (Replaces current)</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label>Badge (Optional)</label>
+                <input type="text" id="admin-new-badge" class="form-input" placeholder="e.g. AI COMMERCIAL">
+              </div>
+              <div class="admin-field admin-field-full">
+                <label>Custom Thumbnail URL (Optional — <span class="ve-size-hint">Recommended: 1280×720 px, 16:9 JPG/WebP</span>)</label>
+                <div class="ve-upload-wrap">
+                  <input type="text" id="admin-new-thumb" class="form-input" placeholder="Leave blank for YouTube thumbnail or upload image...">
+                  <button type="button" class="ve-upload-btn" data-upload-target="admin-new-thumb" data-upload-kind="thumb">📤 Upload</button>
+                </div>
+              </div>
+              <div class="admin-field admin-field-full">
+                <label>Categories (Select 1 or more)</label>
+                <div class="admin-checkbox-group" id="admin-new-categories">
+                  <label><input type="checkbox" value="AI Video" checked> AI Video</label>
+                  <label><input type="checkbox" value="Video Editing" checked> Video Editing</label>
+                  <label><input type="checkbox" value="Motion Graphics"> Motion Graphics</label>
+                  <label><input type="checkbox" value="Script Writing"> Script Writing</label>
+                  <label><input type="checkbox" value="All"> All</label>
+                </div>
+              </div>
+              <div class="admin-field admin-field-full">
+                <label>Description (Blank = Auto-generated)</label>
+                <input type="text" id="admin-new-desc" class="form-input" placeholder="Short description...">
+              </div>
+              <div class="admin-field admin-field-full">
+                <label>Tags (Comma separated)</label>
+                <input type="text" id="admin-new-tags" class="form-input" placeholder="Premiere Pro, ElevenLabs, Reel">
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="admin-add-video-btn" class="btn-outline">+ ADD TO LIST</button>
+              <button type="button" id="admin-cancel-edit-btn" class="ve-btn ve-btn-ghost" style="display: none;">Cancel Edit</button>
+            </div>
+          </div>
+
+          <div class="admin-card-box">
+            <h4 class="admin-box-title">📋 Current Portfolio Videos (Reorder # / Edit / Placement / Delete)</h4>
+            <div id="admin-videos-list" class="admin-videos-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Live-Edit Floating Toolbar (Hidden until unlocked) -->
+  <div id="visual-edit-toolbar" class="visual-edit-toolbar" aria-hidden="true">
+    <div class="visual-toolbar-inner">
+      <div class="visual-toolbar-brand">
+        <span class="visual-live-dot"></span>
+        <span>LIVE EDIT MODE</span>
+        <span id="visual-edit-status-pill" class="visual-status-pill">Click any text or icon to edit</span>
+      </div>
+      <div class="visual-toolbar-actions">
+        <button type="button" id="ve-open-videos-btn" class="ve-btn ve-btn-ghost">🎬 Videos</button>
+        <button type="button" id="ve-open-media-btn" class="ve-btn ve-btn-ghost">🖼 Logos &amp; Links</button>
+        <button type="button" id="ve-open-theme-btn" class="ve-btn ve-btn-ghost" title="Change entire website color tone">🎨 Theme</button>
+        <button type="button" id="ve-open-cv-btn" class="ve-btn ve-btn-ghost" title="Owner Only: Generate PDF &amp; Word Resume/CV">📄 CV</button>
+        <button type="button" id="ve-toggle-lock-btn" class="ve-btn ve-btn-ghost" title="Toggle Watch-to-Unlock Pricing">🔒 Pricing Lock: <strong id="ve-lock-state">Yes</strong></button>
+        <button type="button" id="ve-reset-saved-btn" class="ve-btn ve-btn-ghost" title="Undo unsaved edits and restore last saved layout">↩️ Reset</button>
+        <button type="button" id="ve-save-publish-btn" class="ve-btn ve-btn-primary">💾 SAVE &amp; PUBLISH</button>
+        <button type="button" id="ve-exit-btn" class="ve-btn ve-btn-danger">🚪 Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Theme Color Swatch Picker Popover -->
+  <div id="visual-theme-picker" class="visual-theme-picker" role="dialog" aria-label="Choose Site Theme Color">
+    <div class="vip-header">
+      <span>🎨 Choose Website Theme</span>
+      <button type="button" id="vtp-close-btn" class="vip-close" aria-label="Close theme picker">✕</button>
+    </div>
+    <div class="vtp-grid" id="vtp-grid"></div>
+  </div>
+
+  <!-- Visual Feedback / Limit Toast Notification -->
+  <div id="visual-limit-toast" class="visual-limit-toast" role="alert" aria-live="polite"></div>
+
+  <!-- Visual Icon Picker Popover -->
+  <div id="visual-icon-picker" class="visual-icon-picker" data-lenis-prevent role="dialog" aria-label="Choose Icon">
+    <div class="vip-header">
+      <span>Choose Icon</span>
+      <button type="button" id="vip-close-btn" class="vip-close" aria-label="Close icon picker">✕</button>
+    </div>
+    <div class="vip-grid" id="vip-grid" data-lenis-prevent></div>
+    <div class="vip-custom-row">
+      <input type="text" id="vip-custom-input" class="form-input" placeholder="Paste any emoji or text...">
+      <button type="button" id="vip-apply-custom-btn" class="ve-btn ve-btn-primary">Apply</button>
+    </div>
+  </div>
+
+  <!-- Visual Logos & Links Editor Modal (Categorized by Heading) -->
+  <div id="visual-media-modal" class="modal-overlay" data-lenis-prevent>
+    <div class="modal-container glass-panel admin-modal-container" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange">LOGOS, ICONS &amp; LINKS</span>
+            <h2 class="modal-title">Customize Section Logos &amp; Social Links</h2>
+          </div>
+          <button class="modal-close-btn" id="close-visual-media-btn" aria-label="Close Media Editor">✕</button>
+        </div>
+      </div>
+      <div class="admin-dashboard-view">
+        <div class="admin-locked-banner">
+          🔒 Only the <strong>Footer Credit</strong> stays locked. Name, Brand, Copyright, Videos &amp; Color Theme are all editable! Note: Showreel video thumbnails are edited inside <strong>🎬 Videos</strong>.
+        </div>
+
+        <!-- Category 1: Find Me On & Follow Me On -->
+        <div class="admin-card-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+            <h4 class="admin-box-title" style="margin-bottom: 0;">🔍 Find Me On &amp; 👇 Follow Me (Synced)</h4>
+            <button type="button" id="vm-add-social-btn" class="ve-add-item-btn" style="display: inline-flex; padding: 6px 12px;">+ Add Social Link</button>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Pick any built-in social logo from the dropdown (live preview shown next to it) OR upload/paste custom logo (<span class="ve-size-hint">64–128 px, 1:1 Transparent PNG/SVG</span>). Leave link blank to hide.</p>
+          <div id="vm-social-links-list" class="vm-category-rows"></div>
+        </div>
+
+        <!-- Category 2: Services I Offer -->
+        <div class="admin-card-box">
+          <h4 class="admin-box-title">🎬 Services I Offer — Custom Logo URL (Optional)</h4>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload or paste a logo (<span class="ve-size-hint">Recommended: 128×128 px, 1:1 Transparent PNG/SVG</span>) to replace any Service emoji, or leave blank for emoji picker.</p>
+          <div id="vm-services-logos-list" class="admin-form-grid"></div>
+        </div>
+
+        <!-- Category 3: Tools & Software I Master -->
+        <div class="admin-card-box">
+          <h4 class="admin-box-title">🛠️ Tools &amp; Software I Master — Preset Logo or Image Upload</h4>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Click any dropdown to <strong>search inside 68 built-in logos</strong> (with real icons!) OR upload/paste custom icon (<span class="ve-size-hint">128×128 px PNG/SVG</span>).</p>
+          <div id="vm-tech-logos-list" class="vm-category-rows"></div>
+        </div>
+
+        <!-- Category 4: Achievements & Impact -->
+        <div class="admin-card-box">
+          <h4 class="admin-box-title">🏆 Achievements &amp; Impact — Custom Logo URL (Optional)</h4>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Upload or paste a logo (<span class="ve-size-hint">Recommended: 128×128 px, 1:1 Transparent PNG/SVG</span>) for any Achievement card, or leave blank for emoji.</p>
+          <div id="vm-stats-logos-list" class="admin-form-grid"></div>
+        </div>
+
+        <div style="margin-top: 18px; display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" id="vm-apply-btn" class="btn-primary">APPLY TO LIVE SITE ✅</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner-Only Auto Resume / CV Generator Modal (PDF & Editable Word) -->
+  <div id="visual-cv-modal" class="modal-overlay" data-lenis-prevent>
+    <div class="modal-container glass-panel admin-modal-container cv-modal-container" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange">OWNER ONLY • AUTO CV BUILDER</span>
+            <h2 class="modal-title">Resume / CV Generator</h2>
+          </div>
+          <button class="modal-close-btn" id="close-visual-cv-btn" aria-label="Close CV Generator">✕</button>
+        </div>
+      </div>
+      <div class="admin-dashboard-view">
+        <div class="admin-locked-banner">
+          🔒 Only visible inside <strong>Live Edit Mode</strong> (visitors cannot see or generate this). Auto-fills your live portfolio details into a clean, ATS-friendly A4 Resume.
+        </div>
+
+        <div class="cv-builder-layout">
+          <!-- Left Controls -->
+          <div class="cv-controls-panel">
+            <div class="admin-card-box">
+              <h4 class="admin-box-title">✨ Optional Extra Details</h4>
+              <div class="admin-field" style="margin-bottom: 10px;">
+                <label for="cv-education-input">Education (Optional)</label>
+                <textarea id="cv-education-input" class="form-input" rows="2" placeholder="e.g. B.A. / B.Tech — University Name (2021–2024)"></textarea>
+              </div>
+              <div class="admin-field" style="margin-bottom: 10px;">
+                <label for="cv-languages-input">Languages (Optional)</label>
+                <input type="text" id="cv-languages-input" class="form-input" placeholder="e.g. English, Hindi">
+              </div>
+              <div class="admin-field" style="margin-bottom: 10px;">
+                <label for="cv-custom-role-input">Target Role / Title (Optional Override)</label>
+                <input type="text" id="cv-custom-role-input" class="form-input" placeholder="Blank = uses your website role">
+              </div>
+              <div class="admin-field">
+                <label for="cv-max-projects-select">Selected Projects to Include</label>
+                <select id="cv-max-projects-select" class="form-input">
+                  <option value="0">None</option>
+                  <option value="3">Top 3 Projects</option>
+                  <option value="5" selected>Top 5 Projects</option>
+                  <option value="8">Top 8 Projects</option>
+                  <option value="99">All Projects</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-card-box">
+              <h4 class="admin-box-title">⚙️ Sections &amp; Style</h4>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-stats" checked> <span>Achievements &amp; Stats</span></label>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-skills" checked> <span>Tools &amp; Software</span></label>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-services" checked> <span>Services / Expertise</span></label>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-timeline" checked> <span>Experience Timeline</span></label>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-projects" checked> <span>Portfolio Projects (Clickable Links)</span></label>
+              <label class="cv-check-row"><input type="checkbox" id="cv-inc-socials" checked> <span>Social &amp; Profile Links</span></label>
+              <label class="cv-check-row" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);"><input type="checkbox" id="cv-use-theme" checked> <span>Use Site Theme Accent Color</span></label>
+            </div>
+
+            <div class="cv-export-actions">
+              <button type="button" id="cv-download-pdf-btn" class="btn-primary cv-action-btn">📄 Download PDF (Print-Ready)</button>
+              <button type="button" id="cv-download-docx-btn" class="ve-btn ve-btn-ghost cv-action-btn cv-docx-btn">📝 Download Word (.docx Editable)</button>
+              <p class="cv-export-hint">Tip: PDF dialog me <strong>Destination → Save as PDF</strong> choose karein aur <em>Headers &amp; footers</em> off rakhein.</p>
+            </div>
+          </div>
+
+          <!-- Right Live A4 Preview -->
+          <div class="cv-preview-panel" data-lenis-prevent>
+            <div class="cv-preview-label">Live A4 Resume Preview</div>
+            <div id="cv-live-preview" class="cv-sheet"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Dedicated Print Container (Populated only when owner clicks Download PDF) -->
+  <div id="cv-print-root" class="cv-print-root" aria-hidden="true"></div>
+
+  <script src="script.js?v=11.4"></script>
+</body>
+</html>
