@@ -1,4 +1,4 @@
-// Unified 3D Parallax & Portfolio Renderer Engine — Demo Portfolio Template
+// Unified 3D Parallax & Portfolio Renderer Engine — Shivam Jaiswal Portfolio
 (function () {
   // DOM Elements
   const preloader = document.getElementById('preloader');
@@ -22,11 +22,10 @@
   let scrollY = 0, targetScrollY = 0;
   let lenisInstance = null;
 
-  // Scroll Lock Helpers for Modals (Prevents Background Body Scroll Leak & iPhone Safari Freeze)
+  // Scroll Lock Helpers for Modals (Prevents Background Body Scroll Leak without blocking Android modal scroll)
   function lockBodyScroll() {
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
-    document.body.style.touchAction = 'none';
     if (lenisInstance) lenisInstance.stop();
   }
 
@@ -35,7 +34,6 @@
     if (activeModals.length === 0) {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
-      document.body.style.touchAction = '';
       if (lenisInstance) lenisInstance.start();
     }
   }
@@ -331,12 +329,12 @@
         ? window.portfolioSocialLinks.find(s => s && (s.platform === 'whatsapp' || /wa\.me\//i.test(s.url || '')))
         : null;
       const rawWa = (waSocial && waSocial.url) || (window.portfolioSettings && window.portfolioSettings.link_whatsapp) || '';
-      const rawPhone = (window.portfolioSettings && window.portfolioSettings.contact_phone_val) || '9876543210';
+      const rawPhone = (window.portfolioSettings && window.portfolioSettings.contact_phone_val) || '6267031972';
       const waMatch = rawWa.match(/wa\.me\/(\d+)/i);
       const phoneDigits = rawPhone.replace(/\D+/g, '');
       const targetWaNumber = waMatch
         ? waMatch[1]
-        : (phoneDigits.length === 10 ? `91${phoneDigits}` : (phoneDigits || '919876543210'));
+        : (phoneDigits.length === 10 ? `91${phoneDigits}` : (phoneDigits || '916267031972'));
 
       const formattedText = message
         ? `Hi, my name is ${name}. I need help with: ${service}. Message: ${message}`
@@ -353,14 +351,14 @@
   // CENTRALIZED PROJECTS DATA (GOOGLE SHEET LIVE SYNC + JSON FALLBACK)
   // =========================================================================
   const PORTFOLIO_SHEET_CONFIG = {
-    // Paste your new demo Google Sheet URL or Sheet ID below (Share Sheet as "Anyone with the link -> Viewer")
-    sheetUrlOrId: '',
+    // Paste your Google Sheet URL or Sheet ID below (Share Sheet as "Anyone with the link -> Viewer")
+    sheetUrlOrId: '16kV2ORI8kQnHOfw2lNAN56YMZxXqOtAXmJ5dnv26uFM',
     // Tab 1 (Projects) — leave empty for the first sheet tab
     sheetName: '',
-    // Tab 2 (Settings) — optional second tab for variable stats, bio & pricing
+    // Tab 2 (Settings) — optional second tab for variable stats, bio & pricing (Main Name stays locked!)
     settingsSheetName: 'Settings',
-    // Google Apps Script Web App URL for live saving from Visual Live-Edit Mode (leave empty for Prototype Preview Mode)
-    adminWebAppUrl: 'https://script.google.com/macros/s/AKfycbwlacelSdSrDYqWnE_8_aaCKa-LbwHL2bzy1mpUF1EjmdzOK4iw5hisenNmldCOJhMOkg/exec'
+    // Optional Google Apps Script Web App URL for live saving from Hidden Developer Mode (leave empty for Prototype Preview Mode)
+    adminWebAppUrl: 'https://script.google.com/macros/s/AKfycbyoEFlME_9iTS-w_YaREew7_HjPOuzndZolypKlpE2smdvRMRQh7CMwKeK5KBoZZolSSQ/exec'
   };
 
   window.pricingLockRequired = true;
@@ -369,10 +367,10 @@
   const defaultProjectsData = [
     {
       "id": 1,
-      "title": "AI Product Commercial Reel — Lifestyle Brand",
+      "title": "Ai Commercial Reel For vintage combo brand | info reel.",
       "category": "AI COMMERCIAL",
       "categorySlug": "ai-video editing",
-      "description": "High-converting vertical AI commercial reel featuring dynamic product pacing, custom sound design, and retention-focused storytelling.",
+      "description": "High-converting AI commercial reel crafted for vintage combo brand with dynamic product pacing, custom sound design, and viral retention.",
       "youtubeId": "H0g3pCASyz4",
       "thumbnail": "images/ai-commercial-1.webp",
       "showInCarousel": true,
@@ -380,21 +378,21 @@
     },
     {
       "id": 2,
-      "title": "Clean Talking-Head Social Media Reel",
+      "title": "Talking head simple Reel",
       "category": "AI COMMERCIAL",
       "categorySlug": "ai-video editing",
-      "description": "Polished talking-head reel edit with hook-driven pacing, synchronized kinetic captions, and crisp studio audio enhancement.",
+      "description": "Clean, engaging AI talking head reel with retention-focused editing, synchronized kinetic captions, and seamless audio enhancement.",
       "youtubeId": "cIppQuO4TdE",
       "thumbnail": "images/ai-commercial-2.webp",
       "showInCarousel": true,
-      "tags": ["Talking Head", "Reels", "Video Editing", "Captions"]
+      "tags": ["AI Talking Head", "Reels", "Video Editing", "Content"]
     },
     {
       "id": 3,
-      "title": "Cinematic AI Brand Short Film",
+      "title": "WhatsApp AI Cinematic Short Film",
       "category": "AI SHORT FILM",
       "categorySlug": "ai-video scripting editing",
-      "description": "Story-driven short film built with AI visual generation, consistent character direction, atmospheric sound design, and Premiere Pro editing.",
+      "description": "Story-driven AI short film utilizing full AI workflow generation, custom cinematic narrative, character consistency, and sound design in Premiere Pro.",
       "youtubeId": "VJKznoS4TIo",
       "thumbnail": "https://img.youtube.com/vi/VJKznoS4TIo/maxresdefault.jpg",
       "showInCarousel": true,
@@ -402,10 +400,10 @@
     },
     {
       "id": 4,
-      "title": "SaaS & Mobile App Walkthrough Video",
+      "title": "NEW KMR App Walkthrough & Tutorial",
       "category": "TUTORIAL & MOTION",
       "categorySlug": "motion editing",
-      "description": "Clear, engaging product walkthrough featuring custom scriptwriting, natural AI voiceover, smooth UI callouts, and a strong call to action.",
+      "description": "High-impact compact app tutorial with custom script, ElevenLabs voiceover, engaging pacing, and clear CTA breakdown.",
       "youtubeId": "aNH3TN466LU",
       "thumbnail": "https://img.youtube.com/vi/aNH3TN466LU/maxresdefault.jpg",
       "showInCarousel": true,
@@ -413,10 +411,10 @@
     },
     {
       "id": 5,
-      "title": "Educational Campaign — Promotional Short Film",
+      "title": "Scholarship Promotion — AI Short Film",
       "category": "AI SHORT FILM",
       "categorySlug": "ai-video scripting editing",
-      "description": "Narrative promotional campaign created for a fictional education institute using custom scripting, AI visuals, voiceover, and sound design.",
+      "description": "Full AI-generated promotional short film for Shubh Computer Education. Custom script, AI character synthesis, ElevenLabs voiceover, and sound design.",
       "youtubeId": "ovGpENKV_Yc",
       "thumbnail": "images/scholarship-promotion-ai.webp",
       "showInCarousel": true,
@@ -424,32 +422,32 @@
     },
     {
       "id": 6,
-      "title": "Your Featured Showreel — Introduce Your Best Work Here",
-      "category": "SHOWREEL",
+      "title": "Why Ai commercial is important for you? About my service",
+      "category": "AI COMMERCIAL",
       "categorySlug": "ai-video editing",
-      "description": "A showcase reel introducing your signature style, creative workflow, and the results you deliver for brands, creators, and agencies.",
+      "description": "Comprehensive breakdown of high-converting AI commercial advantages for businesses, brand storytelling, and full-funnel advertisement mastery.",
       "youtubeId": "ZQwVLIkF0cQ",
       "thumbnail": "images/gig-showreel.webp",
       "showInCarousel": false,
-      "tags": ["Showreel", "AI Commercial", "Client Service", "Portfolio"]
+      "tags": ["AI Commercial", "Showreel", "Client Service", "Voiceover"]
     },
     {
       "id": 7,
-      "title": "Product Demo & Motion Graphics Guide",
+      "title": "Complete App Masterclass & Motion Design",
       "category": "TUTORIAL & MOTION",
       "categorySlug": "motion editing ai-video",
-      "description": "Detailed software tutorial combining crisp screen capture, custom After Effects motion graphics, voiceover narration, and conversion pacing.",
+      "description": "Comprehensive app tutorial featuring high-impact screen recording, custom After Effects motion graphics, original voiceover, and engaging CTA pacing.",
       "youtubeId": "HRAMQcXxt9I",
       "thumbnail": "https://img.youtube.com/vi/HRAMQcXxt9I/maxresdefault.jpg",
       "showInCarousel": false,
-      "tags": ["After Effects", "Motion Graphics", "Voiceover", "Demo Video"]
+      "tags": ["After Effects", "Motion Graphics", "Voiceover", "AI Video"]
     },
     {
       "id": 8,
-      "title": "AI Commercial Highlights Reel",
+      "title": "High-Converting AI Commercial Showreel",
       "category": "AI COMMERCIAL",
       "categorySlug": "ai-video editing",
-      "description": "Demo montage of AI-generated commercial ads combining scriptwriting, ElevenLabs voiceover, prompt engineering, and Premiere Pro finishing.",
+      "description": "100% AI-generated commercial video crafted for client gigs. Scriptwriting, ElevenLabs cinematic voiceover, custom prompt engineering, and Premiere Pro mastering.",
       "youtubeId": "ckwfOdij-uQ",
       "thumbnail": "https://img.youtube.com/vi/ckwfOdij-uQ/maxresdefault.jpg",
       "showInCarousel": false,
@@ -457,10 +455,10 @@
     },
     {
       "id": 9,
-      "title": "Fintech Promo — Story-Driven AI Ad",
+      "title": "KJSST Mobile Finance — AI Short Film",
       "category": "AI SHORT FILM",
       "categorySlug": "ai-video scripting editing",
-      "description": "Concept-to-delivery narrative ad showcasing fintech services through AI scene generation, tight editing, and After Effects sound design.",
+      "description": "Full AI-generated narrative commercial. Concept, scriptwriting, AI character synthesis, Premiere Pro editing, and After Effects sound design.",
       "youtubeId": "RmndE-qelJ8",
       "thumbnail": "images/kjsst-mobile-finance.webp",
       "showInCarousel": false,
@@ -468,10 +466,10 @@
     },
     {
       "id": 10,
-      "title": "High-Energy Fashion Brand Montage",
+      "title": "Breaking Bad Inspired Fashion Montage",
       "category": "MOTION GRAPHICS",
       "categorySlug": "motion editing",
-      "description": "Fast-paced kinetic intro and fashion brand teaser featuring custom typography, 3D motion graphics, and stylized VFX crafted in After Effects.",
+      "description": "13-second high-energy kinetic intro & fashion montage for New Kumar Collection. Custom typography, 3D motion graphics, and chemical VFX in After Effects.",
       "youtubeId": "XOiF_tvb0xo",
       "thumbnail": "images/breaking-bad-montage.webp",
       "showInCarousel": false,
@@ -479,10 +477,10 @@
     },
     {
       "id": 11,
-      "title": "E-Commerce Comparison Ad — Demo Spot",
+      "title": "Offline vs Online Shopping — KMR Commercial",
       "category": "AI COMMERCIAL",
       "categorySlug": "ai-video editing",
-      "description": "Punchy online-vs-retail commercial spot built with AI product visuals, clean compositing, kinetic typography, and social-ready pacing.",
+      "description": "High-impact commercial video for KMR Wholesale Electronics. AI image synthesis, product compositing, dynamic typography, and pacing.",
       "youtubeId": "bACz4j1bdJg",
       "thumbnail": "images/kmr-wholesale.webp",
       "showInCarousel": false,
@@ -1875,11 +1873,14 @@
 
     function openPricingModal() {
       if (!pricingModal) return;
-      pricingModal.classList.add('active');
-      pricingModal.style.display = 'flex';
-      pricingModal.style.opacity = '1';
-      pricingModal.style.visibility = 'visible';
-      pricingModal.style.pointerEvents = 'auto';
+      pricingModal.style.display = '';
+      pricingModal.style.opacity = '';
+      pricingModal.style.visibility = '';
+      pricingModal.style.pointerEvents = '';
+      // Trigger smooth CSS fade + slide-up animation cleanly on next frame
+      requestAnimationFrame(() => {
+        pricingModal.classList.add('active');
+      });
       lockBodyScroll();
       if (lenisInstance) lenisInstance.stop();
       if (window.gtag) gtag('event', 'pricing_view', { event_category: 'Engagement' });
@@ -2070,7 +2071,7 @@
         return;
       }
 
-      // 4. Experience Timeline Modal
+      // 4. 4+ Years Experience Modal
       if (e.target.closest('#open-experience-modal-btn')) {
         if (inVisualEdit && clickedEditable) return;
         e.preventDefault();
@@ -2589,31 +2590,31 @@
           {
             icon: '🤖',
             title: 'AI Video Ads',
-            desc: 'Sample starter package — replace with your script, AI visuals & voiceover workflow',
+            desc: 'Original Script + AI Characters + ElevenLabs Voiceover + Sound & Edit',
             service: 'AI Video Production',
             rows: [
-              { label: 'Standard (With End Tag)', price: '₹999', sub: 'Up to 30s • 2 revisions • 3-day delivery' },
-              { label: 'Commercial (Clean Export)', price: '₹1,999', sub: 'Up to 60s • Full rights • 5-day delivery' }
+              { label: 'With Watermark (Last 3s)', price: '₹250', sub: 'Up to 60s • 3-second end tag' },
+              { label: 'Without Watermark', price: '₹300', sub: 'Up to 60s • 100% Clean / Commercial' }
             ]
           },
           {
             icon: '🎨',
             title: 'Motion Graphics',
-            desc: 'Custom titles, kinetic typography, VFX & sound design for brands',
+            desc: '3D Typography + Kinetic VFX + Sound Design + Custom Script',
             service: 'Video Editing',
             rows: [
-              { label: 'Up to 30s:', price: '₹1,499', sub: '' },
-              { label: 'Up to 60s:', price: '₹2,999', sub: '' },
-              { label: 'Up to 90s:', price: '₹4,499', sub: '' }
+              { label: 'Up to 30s:', price: '₹1,000', sub: '' },
+              { label: 'Up to 60s:', price: '₹2,000', sub: '' },
+              { label: 'Up to 90s:', price: '₹3,000', sub: '' }
             ]
           },
           {
             icon: '✂️',
             title: 'Footage Editing',
-            desc: 'YouTube videos, podcasts & short-form reels from your raw clips',
+            desc: 'Pacing, Retention Hooks & Kinetic Subtitles for your raw footage',
             service: 'Video Editing',
             rows: [
-              { label: 'Standard Rate', price: '₹999 / video', sub: 'Sample rate • Update currency & terms anytime' }
+              { label: 'Standard Rate', price: '₹500 / minute', sub: 'High retention style' }
             ]
           }
         ];
@@ -3038,7 +3039,7 @@
         if (settings.footage_pkg_title) p[2].title = settings.footage_pkg_title;
         if (settings.footage_pkg_desc) p[2].desc = settings.footage_pkg_desc;
         if (settings.footage_rate_price || settings.footage_rate_unit) {
-          p[2].rows[0].price = `${settings.footage_rate_price || '₹999'} ${settings.footage_rate_unit || '/ video'}`.trim();
+          p[2].rows[0].price = `${settings.footage_rate_price || '₹500'} ${settings.footage_rate_unit || '/ minute'}`.trim();
         }
         if (settings.footage_rate_sub) p[2].rows[0].sub = settings.footage_rate_sub;
       }
@@ -5371,7 +5372,7 @@
       }, isMobile ? 550 : 950);
     }
 
-    // 2. Smooth One-Time Number Count-Up (works with 50K+, 10M+, 3+, 100%, decimals, etc.)
+    // 2. Smooth One-Time Number Count-Up (works with 321K+, 118M+, 4+, 100%, decimals, etc.)
     function animateStatCounter(el) {
       if (!el || el.dataset.counted || document.body.classList.contains('is-visual-edit-mode')) return;
       const originalText = (el.textContent || '').trim();
@@ -5439,35 +5440,26 @@
         observeEl(el);
       });
 
-      // Pricing card: plays on scroll on mobile (below the fold) and immediately on desktop (above the fold)
+      // Home Pricing card: pure one-time CSS transition (zero keyframe swap, zero end-frame pop/jump!)
       const pricingWidgetEl = document.getElementById('hero-pricing-widget');
       if (pricingWidgetEl && !pricingWidgetEl.dataset.revealTagged) {
         pricingWidgetEl.dataset.revealTagged = '1';
-        pricingWidgetEl.classList.add('hero-anim', 'hero-fx-hud');
-        pricingWidgetEl.style.setProperty('--hero-dur', '980ms');
-        pricingWidgetEl.style.setProperty('--hero-delay', '120ms');
-        const playPricingOnce = () => {
-          if (pricingWidgetEl.classList.contains('is-playing') || pricingWidgetEl.classList.contains('reveal-done')) return;
-          pricingWidgetEl.classList.add('is-playing');
-          setTimeout(() => {
-            pricingWidgetEl.classList.add('reveal-done');
-            pricingWidgetEl.classList.remove('is-playing');
-            pricingWidgetEl.style.removeProperty('--hero-dur');
-            pricingWidgetEl.style.removeProperty('--hero-delay');
-          }, 1200);
+        pricingWidgetEl.classList.add('pw-reveal');
+        const revealPricingSmooth = () => {
+          pricingWidgetEl.classList.add('is-visible');
         };
         if ('IntersectionObserver' in window) {
           runAfterPreloader.push(() => {
             const pwObs = new IntersectionObserver((entries) => {
               if (entries.some(en => en.isIntersecting)) {
                 pwObs.disconnect();
-                playPricingOnce();
+                requestAnimationFrame(revealPricingSmooth);
               }
-            }, { threshold: 0.15 });
+            }, { threshold: 0.12 });
             pwObs.observe(pricingWidgetEl);
           });
         } else {
-          runAfterPreloader.push(playPricingOnce);
+          runAfterPreloader.push(revealPricingSmooth);
         }
       }
 
