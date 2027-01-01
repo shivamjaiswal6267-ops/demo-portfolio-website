@@ -5995,11 +5995,16 @@ html.is-low-end .layer-bg {
 }
 
 html.is-low-end .hero-bg-img,
-html.is-low-end .hero-face-img,
 html.is-low-end .parallax-layer {
   filter: none !important;
   will-change: auto !important;
   transform: none !important;
+}
+
+/* Keep hero portrait perfectly centered — never strip its translate(-50%, -50%)! */
+html.is-low-end .hero-face-img {
+  filter: none !important;
+  will-change: auto !important;
 }
 
 html.is-low-end .navbar,
