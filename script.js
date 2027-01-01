@@ -932,6 +932,9 @@
     if (settings.site_theme && typeof window.applySiteTheme === 'function') {
       window.applySiteTheme(settings.site_theme);
     }
+    if (typeof window.applyDesignStudioSettings === 'function') {
+      window.applyDesignStudioSettings(settings);
+    }
     if (settings.ai_ui_json && typeof window.applyAiUiMap === 'function') {
       try { window.applyAiUiMap(JSON.parse(settings.ai_ui_json)); } catch (e) {}
     }
@@ -1032,6 +1035,10 @@
           : 'ON: Visitors watch 1 video to unlock Pricing (click to turn OFF)';
       }
     }
+
+    if (typeof window.syncCollageHeroContent === 'function') {
+      window.syncCollageHeroContent();
+    }
   }
 
   function loadSettingsFromSheet(sheetId) {
@@ -1125,6 +1132,9 @@
           pre.onload = () => {
             thumbImg.src = nextSrc;
             thumbImg.alt = activeShowreel.title || 'Featured Showreel';
+            if (typeof window.syncCollageHeroContent === 'function') {
+              window.syncCollageHeroContent();
+            }
           };
           pre.src = nextSrc;
         }
@@ -1132,6 +1142,9 @@
     }
     if (titleEl && activeShowreel.title) {
       titleEl.textContent = activeShowreel.title;
+    }
+    if (typeof window.syncCollageHeroContent === 'function') {
+      window.syncCollageHeroContent();
     }
   }
 
@@ -2744,6 +2757,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderServicesGrid() {
@@ -2776,6 +2792,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderStatsBar() {
@@ -2808,6 +2827,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderSocialBars() {
@@ -2881,6 +2903,9 @@
       renderVideoCategoryCheckboxes();
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderVideoCategoryCheckboxes(selectedSlugsStr) {
@@ -2938,6 +2963,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderFaqAccordion() {
@@ -2966,6 +2994,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     function renderTimelineItems() {
@@ -3041,6 +3072,9 @@
 
       syncEditableDomFlags();
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
     }
 
     window.hydrateDynamicSectionsFromSettings = function (settings) {
@@ -3411,6 +3445,9 @@
         window.portfolioSettings[activeIconKey] = cleanIcon;
       }
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
       pushHistorySnapshot();
       setVisualStatus(`Updated icon -> ${cleanIcon} (remember to Save & Publish)`);
       hideIconPicker();
@@ -3812,6 +3849,14 @@
         const langMod = document.getElementById('visual-lang-modal');
         if (langMod && langMod.classList.contains('active')) langMod.classList.remove('active');
       }
+      if (exceptId !== 'visual-studio-modal') {
+        const studioMod = document.getElementById('visual-studio-modal');
+        if (studioMod && studioMod.classList.contains('active')) studioMod.classList.remove('active');
+      }
+      if (exceptId !== 'visual-history-modal') {
+        const histMod = document.getElementById('visual-history-modal');
+        if (histMod && histMod.classList.contains('active')) histMod.classList.remove('active');
+      }
       if (exceptId !== 'visual-theme-picker') {
         const tp = document.getElementById('visual-theme-picker');
         if (tp) tp.classList.remove('active');
@@ -3918,6 +3963,10 @@
       if (aiMod) aiMod.classList.remove('active');
       const langMod = document.getElementById('visual-lang-modal');
       if (langMod) langMod.classList.remove('active');
+      const studioMod = document.getElementById('visual-studio-modal');
+      if (studioMod) studioMod.classList.remove('active');
+      const histMod = document.getElementById('visual-history-modal');
+      if (histMod) histMod.classList.remove('active');
       document.body.classList.remove('is-visual-edit-mode');
       syncEditableDomFlags();
       unlockBodyScroll();
@@ -4060,6 +4109,9 @@
           document.querySelectorAll('a.contact-link[data-setting="contact_phone_val"]').forEach(a => {
             a.href = `tel:${textVal.trim()}`;
           });
+        }
+        if ((key === 'hero_first_name' || key === 'hero_last_name' || key === 'experience_years') && typeof window.syncCollageHeroContent === 'function') {
+          window.syncCollageHeroContent();
         }
       }
 
@@ -4466,6 +4518,9 @@
       renderStatsBar();
 
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
       pushHistorySnapshot();
       if (!silent) {
         mediaModal.classList.remove('active');
@@ -4673,12 +4728,114 @@
       renderAdminVideosList();
     }
 
+    // =========================================================================
+    // SAVED VERSION HISTORY (LAST 5 SAVED STATES WITH DATE & TIME)
+    // Stored safely in localStorage (zero Google Sheet 50K cell bloat!)
+    // =========================================================================
+    const SAVE_HISTORY_KEY = 'portfolio_save_history_v1';
+    const SAVE_HISTORY_MAX = 5;
+    const historyModal = document.getElementById('visual-history-modal');
+    const closeHistoryBtn = document.getElementById('close-visual-history-btn');
+    const histLatestBtn = document.getElementById('ve-hist-restore-latest-btn');
+    const historyListEl = document.getElementById('ve-history-list');
+
+    function loadSaveHistory() {
+      try {
+        const raw = localStorage.getItem(SAVE_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function recordSavedVersion() {
+      try {
+        const snap = buildEditorSnapshot();
+        if (snap && snap.settings) {
+          delete snap.settings.save_history_json;
+        }
+        const now = new Date();
+        const label = now.toLocaleString(undefined, {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        const list = loadSaveHistory();
+        list.unshift({ id: now.getTime(), savedAt: label, snapshot: snap });
+        if (list.length > SAVE_HISTORY_MAX) list.length = SAVE_HISTORY_MAX;
+        localStorage.setItem(SAVE_HISTORY_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderSaveHistoryList() {
+      if (!historyListEl) return;
+      const list = loadSaveHistory();
+      if (list.length === 0) {
+        historyListEl.innerHTML = `<div style="font-size: 12.5px; color: var(--text-dim); padding: 6px 2px;">No saved versions yet. Each time you click SAVE &amp; PUBLISH, it will appear here (last 5 kept).</div>`;
+        return;
+      }
+      historyListEl.innerHTML = list.map((entry, idx) => `
+        <div class="ve-history-row">
+          <div class="ve-history-meta">
+            <span class="ve-history-title">${idx === 0 ? 'Latest Save' : `Saved Version #${list.length - idx}`}</span>
+            <span class="ve-history-time">🕒 ${escapeHtml(entry.savedAt || '')}</span>
+          </div>
+          <button type="button" class="ve-btn ve-btn-ghost" data-restore-hist="${idx}">Restore</button>
+        </div>
+      `).join('');
+    }
+
+    function openHistoryModal() {
+      if (!historyModal) {
+        restoreLastSavedLayout();
+        return;
+      }
+      closeOtherEditPanels('visual-history-modal');
+      renderSaveHistoryList();
+      historyModal.classList.add('active');
+      lockBodyScroll();
+    }
+
+    function closeHistoryModal() {
+      if (historyModal) historyModal.classList.remove('active');
+      unlockBodyScroll();
+    }
+
+    if (closeHistoryBtn) closeHistoryBtn.addEventListener('click', closeHistoryModal);
+    if (histLatestBtn) {
+      histLatestBtn.addEventListener('click', () => {
+        restoreLastSavedLayout();
+        closeHistoryModal();
+      });
+    }
+    if (historyModal) {
+      historyModal.addEventListener('click', (e) => {
+        if (e.target === historyModal) { closeHistoryModal(); return; }
+        const btn = e.target.closest('[data-restore-hist]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-restore-hist'));
+        const list = loadSaveHistory();
+        const entry = list[idx];
+        if (!entry || !entry.snapshot) return;
+        applyEditorSnapshot(entry.snapshot);
+        pushHistorySnapshot();
+        closeHistoryModal();
+        setVisualStatus(`Restored version (${entry.savedAt}) — click SAVE & PUBLISH 💾`);
+        showVisualToast(`🕒 Restored ${entry.savedAt}! (Ctrl+Z to undo)`);
+      });
+    }
+
     function publishPortfolioChanges(projectsToSave, settingsToSave, onStatus) {
       const applyLocally = () => {
         window.projectsData = projectsToSave.map(item => Object.assign({}, item));
         renderAllProjects(window.projectsData);
         applyPortfolioSettings(settingsToSave);
         captureSavedSnapshot();
+        recordSavedVersion();
       };
 
       if (!hasLiveBackend()) {
@@ -4723,7 +4880,7 @@
 
     if (veVideosBtn) veVideosBtn.addEventListener('click', () => { hideThemePicker(); openAdminModal(true); });
     if (veMediaBtn) veMediaBtn.addEventListener('click', () => { hideThemePicker(); openVisualMediaModal(); });
-    if (veResetBtn) veResetBtn.addEventListener('click', restoreLastSavedLayout);
+    if (veResetBtn) veResetBtn.addEventListener('click', openHistoryModal);
     if (veUndoBtn) veUndoBtn.addEventListener('click', performUndo);
     if (veRedoBtn) veRedoBtn.addEventListener('click', performRedo);
 
@@ -6497,6 +6654,9 @@
 
       window.portfolioSettings.site_language = targetLang;
       syncDynamicJsonIntoSettings();
+      if (typeof window.syncCollageHeroContent === 'function') {
+        window.syncCollageHeroContent();
+      }
       pushHistorySnapshot();
     };
 
@@ -6573,6 +6733,586 @@
           : 'Pricing Lock: OFF (direct access) — click SAVE & PUBLISH 💾');
       });
     }
+
+    // =========================================================================
+    // OWNER-ONLY DESIGN STUDIO (TEMPLATES, LAYOUTS, CARDS, BG, FONT, OPENING ANIM)
+    // Pure CSS data-* attributes — zero extra GPU load, 38,400+ combinations!
+    // =========================================================================
+    const veStudioBtn = document.getElementById('ve-open-studio-btn');
+    const studioModal = document.getElementById('visual-studio-modal');
+    const closeStudioBtn = document.getElementById('close-visual-studio-btn');
+    const studioReplayBtn = document.getElementById('ve-studio-replay-btn');
+
+    const syncCollageHeroContent = () => {
+      const ws = window.portfolioSettings || {};
+      const faceSrc = document.getElementById('hero-face-img')?.getAttribute('src') || 'images/hero-face.webp';
+      const tvSrc = document.getElementById('hero-gig-thumb')?.getAttribute('src') || 'images/gig-showreel.webp';
+      const cFace = document.getElementById('collage-portrait-img');
+      const cTv = document.getElementById('collage-tv-thumb');
+      const cFirst = document.getElementById('collage-tape-first');
+      const cLast = document.getElementById('collage-tape-last');
+      const cExp = document.getElementById('collage-exp-val');
+      if (cFace && cFace.getAttribute('src') !== faceSrc) cFace.src = faceSrc;
+      if (cTv && cTv.getAttribute('src') !== tvSrc) cTv.src = tvSrc;
+      if (cFirst) cFirst.textContent = (ws.hero_first_name || document.querySelector('[data-setting="hero_first_name"]')?.textContent || 'YOUR').trim();
+      if (cLast) cLast.textContent = (ws.hero_last_name || document.querySelector('[data-setting="hero_last_name"]')?.textContent || 'NAME').trim();
+      if (cExp) cExp.textContent = (ws.experience_years || document.querySelector('[data-setting="experience_years"]')?.textContent || '3+').trim();
+
+      // Render 1 dangling FULL-COLOR SVG string per software tool in window.portfolioTools!
+      const autoMatchPreset = (tool) => {
+        const key = (tool.presetLogo || '').trim();
+        if (key && key !== 'none' && SOFTWARE_LOGO_PRESETS[key]) return key;
+        const hay = `${tool.name || ''} ${tool.badge || ''}`.toLowerCase();
+        const rules = [
+          [/premiere|\bpr\b/, 'premiere'],
+          [/after\s*effects|\bae\b/, 'aftereffects'],
+          [/davinci|\bdvr\b|resolve/, 'davinci'],
+          [/photoshop|\bps\b/, 'photoshop'],
+          [/illustrator|\bai\b/, 'illustrator'],
+          [/lightroom|\blr\b/, 'lightroom'],
+          [/audition|\bau\b/, 'audition'],
+          [/eleven|\b11\b|elevenlabs/, 'elevenlabs'],
+          [/veo|google\s*flow/, 'veo'],
+          [/midjourney|\bmj\b/, 'midjourney'],
+          [/capcut/, 'capcutpc'],
+          [/filmora/, 'filmora'],
+          [/final\s*cut/, 'finalcut'],
+          [/vegas/, 'vegas'],
+          [/blender/, 'blender'],
+          [/cinema\s*4d|c4d/, 'cinema4d'],
+          [/unreal/, 'unreal'],
+          [/maya/, 'maya'],
+          [/houdini/, 'houdini'],
+          [/figma/, 'figma'],
+          [/canva/, 'canva'],
+          [/fl\s*studio/, 'flstudio'],
+          [/audacity/, 'audacity'],
+          [/ableton/, 'ableton'],
+          [/runway/, 'runway'],
+          [/kling/, 'kling'],
+          [/sora/, 'sora'],
+          [/heygen/, 'heygen'],
+          [/pika/, 'pika'],
+          [/suno/, 'suno']
+        ];
+        for (let r = 0; r < rules.length; r++) {
+          if (rules[r][0].test(hay) && SOFTWARE_LOGO_PRESETS[rules[r][1]]) return rules[r][1];
+        }
+        return 'none';
+      };
+
+      const layer = document.getElementById('collage-strings-layer');
+      if (layer && Array.isArray(window.portfolioTools)) {
+        const sig = JSON.stringify(window.portfolioTools.map(t => [t.name, t.badge, t.presetLogo, t.logoUrl]));
+        if (layer.dataset.renderSig === sig && layer.children.length > 0) return;
+        layer.dataset.renderSig = sig;
+        const count = window.portfolioTools.length;
+        // Staggered viewport-relative lengths so strings scale cleanly at ANY PC size or zoom!
+        const tierLengths = ['19vh', '30vh', '23vh', '35vh', '20vh', '31vh', '25vh', '33vh'];
+        layer.innerHTML = window.portfolioTools.map((tool, i) => {
+          const angle = count > 1 ? ((i / (count - 1)) - 0.5) * 62 : 0;
+          const len = tierLengths[i % tierLengths.length];
+          const delay = (0.18 + i * 0.08).toFixed(2);
+          const customUrl = (tool.logoUrl || '').trim();
+          const matchedKey = autoMatchPreset(tool);
+          const presetObj = SOFTWARE_LOGO_PRESETS[matchedKey];
+          const hasSvg = Boolean(customUrl || (presetObj && presetObj.svg));
+          let inner = escapeHtml((tool.badge || tool.name || 'T').slice(0, 3));
+          if (customUrl) inner = `<img src="${escapeHtml(customUrl)}" alt="${escapeHtml(tool.name)}">`;
+          else if (presetObj && presetObj.svg) inner = presetObj.svg;
+          return `<div class="collage-string-item" data-str-base="${angle.toFixed(1)}" style="--str-ang: ${angle.toFixed(1)}deg; --str-len: ${len}; animation-delay: ${delay}s;" title="${escapeHtml(tool.name)}"><span class="collage-string-line"></span><span class="collage-string-badge${hasSvg ? ' is-svg-logo' : ''}">${inner}</span></div>`;
+        }).join('');
+        // Clear CSS drop-in fill-mode after it finishes so scroll pendulum transform takes over cleanly!
+        layer.querySelectorAll('.collage-string-item').forEach(el => {
+          el.addEventListener('animationend', () => {
+            const base = parseFloat(el.getAttribute('data-str-base') || '0');
+            el.style.animation = 'none';
+            el.style.transform = `rotate(${base.toFixed(1)}deg)`;
+          }, { once: true });
+        });
+      }
+      if (typeof window.syncDetectiveBoardContent === 'function') {
+        window.syncDetectiveBoardContent();
+      }
+    };
+
+    // Real damped scroll-velocity pendulum swing on dangling tool strings (desktop only, 0% GPU cost when idle!)
+    if (!window._collageScrollBound) {
+      let lastColY = window.scrollY || 0;
+      let swingDecayTimer = null;
+      window.addEventListener('scroll', () => {
+        if (document.documentElement.getAttribute('data-template') !== 'collage' || isLowEnd) return;
+        const curY = window.scrollY || 0;
+        const vel = Math.max(-20, Math.min(20, (curY - lastColY) * 0.4));
+        lastColY = curY;
+        const items = document.querySelectorAll('#collage-strings-layer .collage-string-item');
+        items.forEach((el, i) => {
+          const base = parseFloat(el.getAttribute('data-str-base') || '0');
+          const swing = vel * (i % 2 === 0 ? 1 : -0.82);
+          el.style.animation = 'none';
+          el.style.transition = 'none';
+          el.style.transform = `rotate(${(base + swing).toFixed(1)}deg)`;
+        });
+        clearTimeout(swingDecayTimer);
+        swingDecayTimer = setTimeout(() => {
+          items.forEach(el => {
+            const base = parseFloat(el.getAttribute('data-str-base') || '0');
+            el.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+            el.style.transform = `rotate(${base.toFixed(1)}deg)`;
+          });
+        }, 80);
+      }, { passive: true });
+
+      const playCollageShowreel = () => {
+        const ytId = document.getElementById('hero-gig-showcase')?.getAttribute('data-youtube-id') || 'ZQwVLIkF0cQ';
+        if (typeof window.openCinemaPlayer === 'function') window.openCinemaPlayer(ytId);
+        else document.getElementById('hero-gig-showcase')?.click();
+      };
+      const tvPlayEl = document.getElementById('collage-tv-play');
+      tvPlayEl?.addEventListener('click', playCollageShowreel);
+      tvPlayEl?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playCollageShowreel();
+        }
+      });
+      document.getElementById('collage-sample-videos-btn')?.addEventListener('click', () => {
+        const viewBtn = document.getElementById('hero-view-work-btn');
+        if (viewBtn) viewBtn.click();
+        else document.getElementById('all-projects-modal')?.classList.add('active');
+      });
+      document.getElementById('collage-faq-btn')?.addEventListener('click', () => {
+        document.getElementById('open-faq-btn')?.click();
+      });
+      document.getElementById('collage-exp-btn')?.addEventListener('click', () => {
+        document.getElementById('open-experience-modal-btn')?.click();
+      });
+      document.getElementById('collage-pricing-btn')?.addEventListener('click', () => {
+        document.getElementById('hero-pricing-widget')?.click();
+      });
+
+      // Template #2 (Detective Case File) action bindings
+      const playDetShowreel = () => {
+        const ytId = document.getElementById('hero-gig-showcase')?.getAttribute('data-youtube-id') || 'ZQwVLIkF0cQ';
+        if (typeof window.openCinemaPlayer === 'function') window.openCinemaPlayer(ytId);
+        else document.getElementById('hero-gig-showcase')?.click();
+      };
+      const detReelEl = document.getElementById('detective-showreel-play');
+      detReelEl?.addEventListener('click', playDetShowreel);
+      detReelEl?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playDetShowreel(); }
+      });
+      document.getElementById('detective-sample-btn')?.addEventListener('click', () => {
+        const viewBtn = document.getElementById('hero-view-work-btn');
+        if (viewBtn) viewBtn.click();
+        else document.getElementById('all-projects-modal')?.classList.add('active');
+      });
+      document.getElementById('detective-faq-btn')?.addEventListener('click', () => {
+        document.getElementById('open-faq-btn')?.click();
+      });
+      document.getElementById('detective-pricing-btn')?.addEventListener('click', () => {
+        document.getElementById('hero-pricing-widget')?.click();
+      });
+      window.addEventListener('resize', () => {
+        if (document.documentElement.getAttribute('data-template') === 'detective') drawDetectiveYarnLines();
+      }, { passive: true });
+      window._collageScrollBound = true;
+    }
+
+    const syncStudioActiveUI = () => {
+      const html = document.documentElement;
+      const ws = window.portfolioSettings || {};
+      const curTpl = html.getAttribute('data-template') || ws.site_template || 'classic';
+      const curAnim = html.getAttribute('data-anim') || ws.site_opening_anim || 'cinematic';
+      if (studioModal) {
+        studioModal.querySelectorAll('[data-template-pick]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-template-pick') === curTpl);
+        });
+        studioModal.querySelectorAll('[data-studio-group="anim"] .ve-st-pill').forEach(btn => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-val') === curAnim);
+        });
+      }
+      if (typeof window.syncDetectiveBoardContent === 'function') {
+        window.syncDetectiveBoardContent();
+      }
+    };
+
+    const applyDesignStudioState = (cfg, recordUndo) => {
+      if (!cfg || typeof cfg !== 'object') return;
+      const html = document.documentElement;
+      window.portfolioSettings = window.portfolioSettings || {};
+      if (cfg.template) {
+        const tpl = String(cfg.template).trim().toLowerCase();
+        const collageStage = document.getElementById('collage-hero-stage');
+        const detStages = ['detective-hero-stage', 'detective-dossier-stage', 'detective-clapper-top', 'detective-case-closed']
+          .map(id => document.getElementById(id)).filter(Boolean);
+        if (tpl === 'collage') {
+          html.setAttribute('data-template', 'collage');
+          if (collageStage) collageStage.setAttribute('aria-hidden', 'false');
+          detStages.forEach(el => el.setAttribute('aria-hidden', 'true'));
+          syncCollageHeroContent();
+        } else if (tpl === 'detective') {
+          html.setAttribute('data-template', 'detective');
+          if (collageStage) collageStage.setAttribute('aria-hidden', 'true');
+          detStages.forEach(el => el.setAttribute('aria-hidden', 'false'));
+          syncDetectiveBoardContent();
+        } else {
+          html.removeAttribute('data-template');
+          if (collageStage) collageStage.setAttribute('aria-hidden', 'true');
+          detStages.forEach(el => el.setAttribute('aria-hidden', 'true'));
+        }
+        window.portfolioSettings.site_template = tpl;
+      }
+      if (cfg.anim) {
+        const anim = String(cfg.anim).trim().toLowerCase();
+        if (anim === 'cinematic') html.removeAttribute('data-anim');
+        else html.setAttribute('data-anim', anim);
+        window.portfolioSettings.site_opening_anim = anim;
+      }
+      syncStudioActiveUI();
+      if (recordUndo) pushHistorySnapshot();
+    };
+
+    window.applyDesignStudioSettings = (s) => {
+      if (!s || typeof s !== 'object') return;
+      applyDesignStudioState({
+        template: s.site_template || 'classic',
+        anim: s.site_opening_anim || 'cinematic'
+      }, false);
+    };
+
+    const replayOpeningAnimation = () => {
+      const curTpl = document.documentElement.getAttribute('data-template') || 'classic';
+      if (studioModal) studioModal.classList.remove('active');
+      unlockBodyScroll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (curTpl === 'collage') {
+        const layer = document.getElementById('collage-strings-layer');
+        if (layer) delete layer.dataset.renderSig;
+        syncCollageHeroContent();
+        const stage = document.getElementById('collage-hero-stage');
+        if (stage) {
+          stage.style.display = 'none';
+          void stage.offsetHeight;
+          stage.style.display = '';
+        }
+        return;
+      }
+      if (curTpl === 'detective') {
+        const veil = document.getElementById('det-bulb-dark-veil');
+        const bulbRig = document.getElementById('det-bulb-rig');
+        const bulbImg = document.getElementById('det-bulb-photo');
+        [veil, bulbRig, bulbImg].forEach(el => {
+          if (!el) return;
+          el.style.animation = 'none';
+          void el.offsetHeight;
+          el.style.animation = '';
+        });
+        syncDetectiveBoardContent();
+        return;
+      }
+      const heroTargets = document.querySelectorAll('.hero-anim, .hero-anim-soft, .hero-anim-type');
+      if (heroTargets.length === 0) return;
+      const curAnim = document.documentElement.getAttribute('data-anim') || 'cinematic';
+      if (curAnim === 'instant') {
+        showVisualToast('Opening animation is set to None (Instant).');
+        return;
+      }
+      const wasEdit = document.body.classList.contains('is-visual-edit-mode');
+      if (wasEdit) document.body.classList.remove('is-visual-edit-mode');
+
+      heroTargets.forEach((el, i) => {
+        el.classList.remove('reveal-done', 'is-playing');
+        el.style.setProperty('--hero-delay', `${Math.min(i * 65, 500)}ms`);
+        el.style.setProperty('--hero-dur', '760ms');
+      });
+      void document.body.offsetHeight;
+      requestAnimationFrame(() => {
+        heroTargets.forEach(el => el.classList.add('is-playing'));
+      });
+      setTimeout(() => {
+        heroTargets.forEach(el => {
+          el.classList.add('reveal-done');
+          el.classList.remove('is-playing');
+        });
+        if (wasEdit) document.body.classList.add('is-visual-edit-mode');
+      }, 1450);
+    };
+
+    const openStudioModal = () => {
+      if (!document.body.classList.contains('is-visual-edit-mode') || !studioModal) return;
+      closeOtherEditPanels('visual-studio-modal');
+      syncStudioActiveUI();
+      studioModal.classList.add('active');
+      lockBodyScroll();
+    };
+
+    const closeStudioModal = () => {
+      if (studioModal) studioModal.classList.remove('active');
+      unlockBodyScroll();
+    };
+
+    if (veStudioBtn) veStudioBtn.addEventListener('click', openStudioModal);
+    if (closeStudioBtn) closeStudioBtn.addEventListener('click', closeStudioModal);
+    if (studioReplayBtn) studioReplayBtn.addEventListener('click', replayOpeningAnimation);
+    if (studioModal) {
+      studioModal.addEventListener('click', (e) => {
+        if (e.target === studioModal) { closeStudioModal(); return; }
+        const tplBtn = e.target.closest('[data-template-pick]');
+        if (tplBtn) {
+          const picked = tplBtn.getAttribute('data-template-pick');
+          const tplNames = { collage: 'Collage Studio #1', detective: 'Case File #2', classic: 'Classic Dark' };
+          const pickedName = tplNames[picked] || 'Classic Dark';
+          applyDesignStudioState({ template: picked }, true);
+          setVisualStatus(`Template -> ${pickedName} (SAVE & PUBLISH 💾)`);
+          showVisualToast(`🧩 Switched to ${pickedName}!`);
+          return;
+        }
+        const pillBtn = e.target.closest('.ve-st-pill');
+        if (pillBtn) {
+          const val = pillBtn.getAttribute('data-val');
+          if (val) {
+            applyDesignStudioState({ anim: val }, true);
+            setVisualStatus(`Opening Animation -> ${val} (SAVE & PUBLISH 💾)`);
+          }
+        }
+      });
+    }
+    window.syncCollageHeroContent = syncCollageHeroContent;
+
+    const autoMatchToolPreset = (tool) => {
+      const key = (tool.presetLogo || '').trim();
+      if (key && key !== 'none' && SOFTWARE_LOGO_PRESETS[key]) return key;
+      const hay = `${tool.name || ''} ${tool.badge || ''}`.toLowerCase();
+      const rules = [
+        [/premiere|\bpr\b/, 'premiere'], [/after\s*effects|\bae\b/, 'aftereffects'],
+        [/davinci|\bdvr\b|resolve/, 'davinci'], [/photoshop|\bps\b/, 'photoshop'],
+        [/illustrator|\bai\b/, 'illustrator'], [/lightroom|\blr\b/, 'lightroom'],
+        [/audition|\bau\b/, 'audition'], [/eleven|\b11\b|elevenlabs/, 'elevenlabs'],
+        [/veo|google\s*flow/, 'veo'], [/midjourney|\bmj\b/, 'midjourney'],
+        [/capcut/, 'capcutpc'], [/filmora/, 'filmora'], [/final\s*cut/, 'finalcut'],
+        [/vegas/, 'vegas'], [/blender/, 'blender'], [/cinema\s*4d|c4d/, 'cinema4d'],
+        [/unreal/, 'unreal'], [/maya/, 'maya'], [/houdini/, 'houdini'],
+        [/figma/, 'figma'], [/canva/, 'canva'], [/fl\s*studio/, 'flstudio'],
+        [/audacity/, 'audacity'], [/ableton/, 'ableton'], [/runway/, 'runway'],
+        [/kling/, 'kling'], [/sora/, 'sora'], [/heygen/, 'heygen'],
+        [/pika/, 'pika'], [/suno/, 'suno']
+      ];
+      for (let r = 0; r < rules.length; r++) {
+        if (rules[r][0].test(hay) && SOFTWARE_LOGO_PRESETS[rules[r][1]]) return rules[r][1];
+      }
+      return 'none';
+    };
+
+    const buildShadowedRopePath = (x1, y1, x2, y2, sagY) => {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const cx1 = x1 + dx * 0.28;
+      const cy1 = y1 + dy * 0.42 + sagY;
+      const cx2 = x1 + dx * 0.72;
+      const cy2 = y1 + dy * 0.68 + sagY * 0.85;
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      const sd = `M ${(x1 + 4).toFixed(1)} ${(y1 + 9).toFixed(1)} C ${(cx1 + 4).toFixed(1)} ${(cy1 + 9).toFixed(1)}, ${(cx2 + 4).toFixed(1)} ${(cy2 + 9).toFixed(1)}, ${(x2 + 4).toFixed(1)} ${(y2 + 9).toFixed(1)}`;
+      return `<path d="${sd}" stroke="rgba(0,0,0,0.48)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#dc2626" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f87171" stroke-width="0.9" stroke-dasharray="5 7" fill="none" stroke-linecap="round" opacity="0.55"/>`;
+    };
+
+    const drawPinDot = (x, y) => `<circle cx="${(x + 2).toFixed(1)}" cy="${(y + 4).toFixed(1)}" r="7" fill="rgba(0,0,0,0.5)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="${(x - 2).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="2" fill="#fca5a5"/>`;
+
+    const drawDetectiveYarnLines = (sagBoost = 0) => {
+      if (document.documentElement.getAttribute('data-template') !== 'detective' || window.innerWidth <= 768) return;
+      const board = document.querySelector('.det-board-sheet');
+      const svg = document.getElementById('det-hero-yarn');
+      const center = document.getElementById('det-center-anchor');
+      if (!board || !svg || !center) return;
+      const bRect = board.getBoundingClientRect();
+      const cRect = center.getBoundingClientRect();
+      const cx = (cRect.left - bRect.left) + (cRect.width / 2);
+      const cy = (cRect.top - bRect.top) + 4;
+      const targets = board.querySelectorAll('.det-tool-scrap, .det-showreel-card, .det-main-cta');
+      let lines = '';
+      targets.forEach(t => {
+        const tr = t.getBoundingClientRect();
+        const tx = (tr.left - bRect.left) + (tr.width / 2);
+        const ty = (tr.top - bRect.top) + (t.classList.contains('det-tool-scrap') ? tr.height / 2 : 6);
+        const baseSag = 26 + Math.min(28, Math.abs(tx - cx) * 0.08) + sagBoost * 0.5;
+        lines += buildShadowedRopePath(cx, cy, tx, ty, baseSag);
+      });
+      svg.setAttribute('viewBox', `0 0 ${bRect.width.toFixed(0)} ${bRect.height.toFixed(0)}`);
+      svg.innerHTML = lines;
+    };
+
+    const drawDetectiveGlobalRopes = (sagBoost = 0) => {
+      const svg = document.getElementById('det-global-rope-svg');
+      const mainEl = document.getElementById('main-content');
+      if (!svg || !mainEl || document.documentElement.getAttribute('data-template') !== 'detective' || window.innerWidth <= 768) {
+        if (svg) svg.innerHTML = '';
+        return;
+      }
+      const mRect = mainEl.getBoundingClientRect();
+      const mW = mainEl.scrollWidth || mRect.width;
+      const mH = mainEl.scrollHeight || mRect.height;
+
+      const relPoint = (selector, xFrac, yFrac) => {
+        const el = document.querySelector(selector);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return null;
+        return {
+          x: (r.left - mRect.left) + r.width * xFrac,
+          y: (r.top - mRect.top) + r.height * yFrac
+        };
+      };
+
+      // Organic unpredictable detective-board yarn routing across the entire site (NOT repetitive left->right!)
+      const links = [
+        [relPoint('#det-center-anchor', 0.62, 0.96), relPoint('#projects .section-container', 0.22, 0.04), 68],
+        [relPoint('#projects .section-container', 0.08, 0.90), relPoint('#services .section-container', 0.88, 0.06), 74],
+        [relPoint('#services .section-container', 0.46, 0.94), relPoint('#skills .section-container', 0.11, 0.06), 54],
+        [relPoint('#skills .section-container', 0.94, 0.52), relPoint('#stats .section-container', 0.68, 0.05), 48],
+        [relPoint('#stats .section-container', 0.14, 0.92), relPoint('.det-kraft-folder', 0.07, 0.05), 62],
+        [relPoint('.det-kraft-folder', 0.94, 0.52), relPoint('#contact .contact-form-box', 0.84, 0.06), 58],
+        [relPoint('#contact .contact-form-box', 0.20, 0.94), relPoint('.det-closed-folder', 0.82, 0.09), 52]
+      ];
+
+      let html = '';
+      links.forEach(([a, b, baseSag]) => {
+        if (!a || !b) return;
+        html += buildShadowedRopePath(a.x, a.y, b.x, b.y, baseSag + sagBoost);
+        html += drawPinDot(a.x, a.y);
+        html += drawPinDot(b.x, b.y);
+      });
+      svg.setAttribute('viewBox', `0 0 ${mW.toFixed(0)} ${mH.toFixed(0)}`);
+      svg.style.height = `${mH.toFixed(0)}px`;
+      svg.innerHTML = html;
+    };
+
+    const syncDetectiveBoardContent = () => {
+      // Lazy-load hanging Edison bulb ONLY when Case File #2 is active (0 KB for other templates!)
+      const bulbImg = document.getElementById('det-bulb-photo');
+      if (bulbImg && !bulbImg.getAttribute('src') && document.documentElement.getAttribute('data-template') === 'detective') {
+        const lazySrc = bulbImg.getAttribute('data-det-src');
+        if (lazySrc) bulbImg.src = lazySrc;
+      }
+
+      const ws = window.portfolioSettings || {};
+      const faceSrc = document.getElementById('hero-face-img')?.getAttribute('src') || 'images/hero-face.webp';
+      const tvSrc = document.getElementById('hero-gig-thumb')?.getAttribute('src') || 'images/gig-showreel.webp';
+      const first = (ws.hero_first_name || document.querySelector('[data-setting="hero_first_name"]')?.textContent || 'YOUR').trim();
+      const last = (ws.hero_last_name || document.querySelector('[data-setting="hero_last_name"]')?.textContent || 'NAME').trim();
+      const fullName = `${first} ${last}`.trim();
+
+      const dFace = document.getElementById('detective-portrait-img');
+      const dIdFace = document.getElementById('detective-id-photo');
+      const dTv = document.getElementById('detective-tv-thumb');
+      if (dFace && dFace.getAttribute('src') !== faceSrc) dFace.src = faceSrc;
+      if (dIdFace && dIdFace.getAttribute('src') !== faceSrc) dIdFace.src = faceSrc;
+      if (dTv && dTv.getAttribute('src') !== tvSrc) dTv.src = tvSrc;
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val && document.activeElement !== el) el.textContent = val;
+      };
+      setTxt('det-hero-first', first);
+      setTxt('det-hero-last', last);
+      setTxt('det-id-name', (ws.about_name_val || fullName).trim());
+      setTxt('det-hero-role', (ws.hero_role || document.querySelector('[data-setting="hero_role"]')?.textContent || 'VIDEO EDITOR & FILMMAKER').trim());
+      const tagline = (ws.hero_tagline || document.querySelector('[data-setting="hero_tagline"]')?.textContent || 'Known for high-retention edits.').trim();
+      setTxt('det-hero-quote', tagline);
+      setTxt('det-id-loc', (ws.location || document.querySelector('[data-setting="location"]')?.textContent || 'India (Available Worldwide)').trim());
+      setTxt('det-id-phone', (ws.contact_phone_val || document.querySelector('[data-setting="contact_phone_val"]')?.textContent || '+91 98765 43210').trim());
+      setTxt('det-id-email', (ws.contact_email_val || document.querySelector('[data-setting="contact_email_val"]')?.textContent || 'your.email@example.com').trim());
+      setTxt('det-dossier-heading', (ws.about_heading || document.querySelector('[data-setting="about_heading"]')?.textContent || '').trim());
+      setTxt('det-dossier-bio', (ws.about_bio || document.querySelector('[data-setting="about_bio"]')?.textContent || '').trim());
+
+      // Dynamic torn-paper software tool scraps split left & right
+      const leftCol = document.getElementById('detective-tools-left');
+      const rightCol = document.getElementById('detective-tools-right');
+      if (leftCol && rightCol && Array.isArray(window.portfolioTools)) {
+        const sig = JSON.stringify(window.portfolioTools.map(t => [t.name, t.badge, t.presetLogo, t.logoUrl]));
+        if (leftCol.dataset.renderSig !== sig) {
+          leftCol.dataset.renderSig = sig;
+          const variants = ['', 'is-kraft', 'is-yellow'];
+          const rots = [-6, 4.5, -3, 5.5, -4.5, 3, -5, 4];
+          const buildScrap = (tool, i) => {
+            const customUrl = (tool.logoUrl || '').trim();
+            const presetObj = SOFTWARE_LOGO_PRESETS[autoMatchToolPreset(tool)];
+            let iconHtml = '';
+            if (customUrl) iconHtml = `<span class="det-tool-scrap-icon"><img src="${escapeHtml(customUrl)}" alt=""></span>`;
+            else if (presetObj && presetObj.svg) iconHtml = `<span class="det-tool-scrap-icon">${presetObj.svg}</span>`;
+            const vCls = variants[i % variants.length];
+            const rot = rots[i % rots.length];
+            return `<div class="det-tool-scrap ${vCls}" style="transform: rotate(${rot}deg);">${iconHtml}<span>${escapeHtml(tool.name)}</span></div>`;
+          };
+          const half = Math.ceil(window.portfolioTools.length / 2);
+          leftCol.innerHTML = window.portfolioTools.slice(0, half).map((t, i) => buildScrap(t, i)).join('');
+          rightCol.innerHTML = window.portfolioTools.slice(half).map((t, i) => buildScrap(t, i + half)).join('');
+        }
+      }
+
+      // Inline Work Experience (from window.portfolioTimeline — directly editable in Live Edit Mode!)
+      const expEl = document.getElementById('detective-inline-timeline');
+      if (expEl && Array.isArray(window.portfolioTimeline)) {
+        const tSig = JSON.stringify(window.portfolioTimeline);
+        if (expEl.dataset.renderSig !== tSig) {
+          expEl.dataset.renderSig = tSig;
+          expEl.innerHTML = window.portfolioTimeline.map((item, idx) => `
+            <div class="det-exp-row">
+              <div class="det-exp-head">
+                <strong data-setting="dyn_time_title_${idx}" data-dyn-type="time_title" data-dyn-idx="${idx}">${escapeHtml(item.title || '')}</strong>
+                <span>— <em style="font-style: normal;" data-setting="dyn_time_year_${idx}" data-dyn-type="time_year" data-dyn-idx="${idx}">${escapeHtml(item.year || '')}</em></span>
+              </div>
+              <p class="det-exp-desc" data-setting="dyn_time_desc_${idx}" data-dyn-type="time_desc" data-dyn-idx="${idx}">${escapeHtml(item.desc || '')}</p>
+            </div>
+          `).join('');
+          syncEditableDomFlags();
+        }
+      }
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          drawDetectiveYarnLines(0);
+          drawDetectiveGlobalRopes(0);
+        }, 120);
+        setTimeout(() => {
+          drawDetectiveGlobalRopes(0);
+        }, 700);
+      });
+    };
+
+    // Real elastic scroll-velocity sag physics for Detective Board red ropes (desktop only!)
+    if (!window._detRopePhysicsBound) {
+      let lastDetY = window.scrollY || 0;
+      let detRopeTimer = null;
+      let detRafPending = false;
+      window.addEventListener('scroll', () => {
+        if (document.documentElement.getAttribute('data-template') !== 'detective' || isLowEnd || window.innerWidth <= 768) return;
+        const curY = window.scrollY || 0;
+        const vel = Math.max(-28, Math.min(28, (curY - lastDetY) * 0.7));
+        lastDetY = curY;
+        if (!detRafPending) {
+          detRafPending = true;
+          requestAnimationFrame(() => {
+            drawDetectiveYarnLines(vel);
+            drawDetectiveGlobalRopes(vel);
+            detRafPending = false;
+          });
+        }
+        clearTimeout(detRopeTimer);
+        detRopeTimer = setTimeout(() => {
+          drawDetectiveYarnLines(0);
+          drawDetectiveGlobalRopes(0);
+        }, 110);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.documentElement.getAttribute('data-template') === 'detective') {
+          drawDetectiveYarnLines(0);
+          drawDetectiveGlobalRopes(0);
+        }
+      }, { passive: true });
+      window._detRopePhysicsBound = true;
+    }
+
+    window.syncDetectiveBoardContent = syncDetectiveBoardContent;
 
     if (veSaveBtn) {
       veSaveBtn.addEventListener('click', () => {

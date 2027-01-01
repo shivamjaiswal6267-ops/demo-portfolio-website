@@ -36,7 +36,7 @@
   <link rel="preload" as="image" href="images/hero-face.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/gig-showreel.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="style.css?v=9.4">
+  <link rel="stylesheet" href="style.css?v=11.5">
 </head>
 <body>
 
@@ -104,9 +104,135 @@
 
   <!-- Main Scrollable Content Layer -->
   <main id="main-content">
+    <!-- Template #2: Global Full-Page 3D Shadowed Red Yarn Rope Overlay (Desktop only, 0px on other templates) -->
+    <svg id="det-global-rope-svg" class="det-global-rope-svg" aria-hidden="true"></svg>
 
     <!-- 1. Hero Section -->
     <section class="hero-section" id="home">
+      <!-- Template #1: Mixed-Media White Paper Collage Hero Stage (Hidden unless data-template="collage") -->
+      <div class="collage-hero-stage" id="collage-hero-stage" aria-hidden="true">
+        <div class="collage-composition">
+          <div class="collage-sky-circle"></div>
+
+          <!-- Left Hand Cutout (Pointing over top-left of gold frame) -->
+          <img src="images/collage-hand-left.png" alt="" class="collage-hand-left collage-cutout" loading="eager" decoding="async">
+
+          <!-- Tilted Vintage Gold Frame ("PORTFOLIO") -->
+          <div class="collage-gold-frame-wrap collage-tilt-in-left">
+            <div class="collage-frame-inner">
+              <span class="collage-frame-word">PORTFOLIO</span>
+              <span class="collage-frame-sub" data-setting="hero_role">VIDEO EDITOR &amp; CREATIVE FILMMAKER</span>
+            </div>
+            <img src="images/collage-gold-frame.png" alt="Portfolio Frame" class="collage-gold-frame-img collage-cutout" loading="eager" decoding="async">
+          </div>
+
+          <!-- Center Portrait (Synced live to hero-face-img!) -->
+          <div class="collage-portrait-wrap">
+            <img src="images/hero-face.webp" alt="Your Name" class="collage-portrait-img" id="collage-portrait-img" loading="eager" decoding="async">
+            <div class="collage-name-tapes">
+              <span class="collage-tape collage-tape-top" id="collage-tape-first" data-setting="hero_first_name">YOUR</span>
+              <span class="collage-tape collage-tape-bottom" id="collage-tape-last" data-setting="hero_last_name">NAME</span>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Retro CRT TV (Live Showreel Thumbnail + Sample Videos Button) -->
+          <div class="collage-tv-wrap collage-tilt-in-up">
+            <div class="collage-tv-box" id="collage-tv-play" role="button" tabindex="0" title="Watch Showreel">
+              <div class="collage-tv-screen">
+                <img src="images/gig-showreel.webp" alt="Showreel" id="collage-tv-thumb" loading="eager" decoding="async">
+                <span class="collage-tv-play-badge">▶</span>
+              </div>
+              <img src="images/collage-retro-tv.png" alt="Retro TV" class="collage-tv-img collage-cutout" loading="eager" decoding="async">
+            </div>
+            <button type="button" class="collage-sample-btn" id="collage-sample-videos-btn">▶ SAMPLE VIDEOS ➔</button>
+          </div>
+
+          <!-- Right Hand Cutout + Dynamic Full-Color Tool Strings emerging from center of hand -->
+          <div class="collage-right-rig">
+            <div class="collage-strings-layer" id="collage-strings-layer"></div>
+            <img src="images/collage-hand-right.png" alt="" class="collage-hand-right collage-cutout" loading="eager" decoding="async">
+          </div>
+        </div>
+
+        <!-- Clean Collage Action Bar (FAQ / Experience / Pricing) -->
+        <div class="collage-bottom-bar">
+          <button type="button" class="collage-pill-btn" id="collage-faq-btn">❓ FAQ</button>
+          <button type="button" class="collage-pill-btn" id="collage-exp-btn">⌛ <span id="collage-exp-val" data-setting="experience_years">3+</span> Years Exp</button>
+          <button type="button" class="collage-pill-btn collage-pill-accent" id="collage-pricing-btn">💎 Pricing</button>
+        </div>
+      </div>
+
+      <!-- Template #2: Case File Detective Evidence Board Hero (Hidden unless data-template="detective") -->
+      <div class="detective-hero-stage" id="detective-hero-stage" aria-hidden="true">
+        <!-- Bulb-Drop Flicker Opening Veil (Starts dark -> bulb drops -> flickers -> reveals warm spotlight!) -->
+        <div class="det-bulb-dark-veil" id="det-bulb-dark-veil" aria-hidden="true"></div>
+        <!-- Permanent Warm Edison Corner Spotlight (Bright near bulb, dim moody edges everywhere else!) -->
+        <div class="det-room-mood-light" aria-hidden="true"></div>
+
+        <!-- Photorealistic Transparent Hanging Edison Bulb (Lazy-loaded ONLY when Case File #2 is active!) -->
+        <div class="det-bulb-rig" id="det-bulb-rig" aria-hidden="true">
+          <img src="" data-det-src="images/det-edison-bulb-Photoroom.png" alt="" class="det-bulb-photo" id="det-bulb-photo" decoding="async">
+        </div>
+
+        <!-- Real Torn Crumpled Paper Hero Board (background loaded only under data-template="detective") -->
+        <div class="det-board-sheet">
+          <svg class="det-yarn-svg" id="det-hero-yarn" aria-hidden="true"></svg>
+
+          <div class="det-tape-title">
+            <span class="det-portfolio-word">Portfolio</span>
+          </div>
+
+          <div class="det-red-tag">
+            <span>CASE FILE #114:</span>
+            <strong id="det-hero-role" data-setting="hero_role">VIDEO EDITOR &amp; FILMMAKER</strong>
+          </div>
+
+          <!-- Top-Left & Right Hand-Torn Paper Software Tool Cutouts (Synced live to window.portfolioTools!) -->
+          <div class="det-board-grid">
+            <div class="det-tools-col det-tools-left" id="detective-tools-left"></div>
+
+            <!-- Center Polaroid Suspect Portrait -->
+            <div class="det-polaroid-center" id="det-center-anchor">
+              <span class="det-pushpin"></span>
+              <div class="det-polaroid-frame">
+                <img src="images/hero-face.webp" alt="Creator Portrait" id="detective-portrait-img" loading="eager" decoding="async">
+              </div>
+              <p class="det-polaroid-caption" id="det-hero-quote" data-setting="hero_tagline">Known for high-retention edits.</p>
+              <p class="det-polaroid-name" id="det-hero-name"><span id="det-hero-first" data-setting="hero_first_name">YOUR</span> <span id="det-hero-last" data-setting="hero_last_name">NAME</span></p>
+            </div>
+
+            <div class="det-tools-col det-tools-right" id="detective-tools-right"></div>
+          </div>
+
+          <!-- Bottom Row: BIG Showreel Polaroid + Action Notes (Sample Videos / Pricing / FAQ) -->
+          <div class="det-hero-bottom">
+            <div class="det-showreel-card" id="detective-showreel-play" role="button" tabindex="0" title="Watch Featured Showreel">
+              <span class="det-mask-tape det-tape-red"></span>
+              <div class="det-showreel-thumb-wrap">
+                <img src="images/gig-showreel.webp" alt="Showreel" id="detective-tv-thumb" loading="eager" decoding="async">
+                <span class="det-showreel-play-btn">▶</span>
+              </div>
+              <div class="det-showreel-caption">
+                <span class="det-hand-note">this is one of his best works —</span>
+                <strong>FEATURED SHOWREEL</strong>
+              </div>
+            </div>
+
+            <div class="det-action-notes">
+              <p class="det-hand-red">“Ready to inspect his evidence?”</p>
+              <button type="button" class="det-main-cta" id="detective-sample-btn">
+                <span class="det-pushpin det-pin-sm"></span>
+                ▶ SAMPLE VIDEOS ➔
+              </button>
+              <div class="det-mini-notes-row">
+                <button type="button" class="det-mini-note-btn" id="detective-pricing-btn">💎 Pricing</button>
+                <button type="button" class="det-mini-note-btn" id="detective-faq-btn">❓ FAQ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="hero-container">
         <!-- Faint Code Background Watermark -->
         <div class="code-watermark">
@@ -460,6 +586,41 @@ function buildWinningEdits() {
 
     <!-- 6. Standalone About Section -->
     <section class="about-section" id="about" style="padding: 100px 0 60px 0;">
+      <!-- Template #2: Detective Dossier Folder + Inline Work Experience (NO modal needed!) -->
+      <div class="detective-dossier-stage" id="detective-dossier-stage" aria-hidden="true">
+        <div class="det-kraft-folder">
+          <span class="det-rubber-stamp">CONFIDENTIAL</span>
+          <div class="det-dossier-grid">
+            <!-- Left Suspect ID Card -->
+            <div class="det-id-card">
+              <span class="det-pushpin"></span>
+              <div class="det-id-photo">
+                <img src="images/hero-face.webp" alt="Creator" id="detective-id-photo" loading="lazy" decoding="async">
+              </div>
+              <div class="det-id-tape">CREATOR</div>
+              <h3 class="det-id-name" id="det-id-name" data-setting="about_name_val">Your Name</h3>
+              <ul class="det-id-meta">
+                <li>📍 <span id="det-id-loc" data-setting="location">India (Available Worldwide)</span></li>
+                <li>📞 <span id="det-id-phone" data-setting="contact_phone_val">+91 98765 43210</span></li>
+                <li>✉️ <span id="det-id-email" data-setting="contact_email_val">your.email@example.com</span></li>
+              </ul>
+              <p class="det-hand-red det-id-note">“Available for freelance projects worldwide!”</p>
+            </div>
+
+            <!-- Right Burnt-Edge Dossier Sheet: Description + Full Inline Work Experience -->
+            <div class="det-dossier-paper">
+              <span class="det-pushpin"></span>
+              <div class="det-dossier-bar">DESCRIPTION OF CREATOR</div>
+              <h3 class="det-dossier-heading" id="det-dossier-heading" data-setting="about_heading">Creative Editing That Brings Ideas to Life.</h3>
+              <p class="det-dossier-bio" id="det-dossier-bio" data-setting="about_bio">Use this paragraph to share your story, editing specialty, and past results.</p>
+
+              <div class="det-dossier-bar det-bar-gap">WORK EXPERIENCE</div>
+              <div class="det-inline-timeline" id="detective-inline-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="section-container">
         <div class="hero-about-row">
           <!-- Left About Narrative -->
@@ -534,6 +695,12 @@ function buildWinningEdits() {
 
     <!-- Contact & Footer Section -->
     <section class="contact-section" id="contact">
+      <!-- Template #2: Chalk Headline above real Open Rainbow Clapperboard Contact Form -->
+      <div class="detective-clapper-top" id="detective-clapper-top" aria-hidden="true">
+        <p class="det-hand-chalk">Get your next</p>
+        <h2 class="det-cinema-title">Absolute Cinema!</h2>
+      </div>
+
       <div class="section-container">
         <div class="contact-grid">
           <!-- Contact Info -->
@@ -608,6 +775,17 @@ function buildWinningEdits() {
 
     <!-- Footer -->
     <footer class="footer">
+      <!-- Template #2: Manila Kraft "CASE FILE CLOSED" Folder above untouched Footer Credit -->
+      <div class="detective-case-closed" id="detective-case-closed" aria-hidden="true">
+        <div class="det-closed-folder">
+          <span class="det-pushpin det-pin-right"></span>
+          <div class="det-closed-tape">CASE FILE CLOSED.<br>THANK YOU!</div>
+          <p class="det-closed-sub">Ready to start your next film, reel, or campaign?</p>
+          <a href="#contact" class="det-closed-cta">📁 OPEN A NEW CASE ➔</a>
+          <span class="det-rubber-stamp det-stamp-secret">TOP SECRET</span>
+        </div>
+      </div>
+
       <div class="section-container">
         <div class="footer-grid">
           <div class="footer-brand">
@@ -1221,13 +1399,14 @@ function buildWinningEdits() {
         <button type="button" id="ve-open-ai-btn" class="ve-btn ve-btn-ghost ve-ai-btn" title="Auto-fill text with AI">✨ AI Fill</button>
         <button type="button" id="ve-open-videos-btn" class="ve-btn ve-btn-ghost">🎬 Videos</button>
         <button type="button" id="ve-open-media-btn" class="ve-btn ve-btn-ghost">🖼 Logos &amp; Links</button>
+        <button type="button" id="ve-open-studio-btn" class="ve-btn ve-btn-ghost ve-studio-btn" title="Templates &amp; Opening Animation">🧩 Templates</button>
         <button type="button" id="ve-open-theme-btn" class="ve-btn ve-btn-ghost" title="Change entire website color tone">🎨 Theme</button>
         <button type="button" id="ve-open-lang-btn" class="ve-btn ve-btn-ghost" title="Translate entire website language">🌐 Language</button>
         <button type="button" id="ve-open-cv-btn" class="ve-btn ve-btn-ghost" title="Owner Only: Generate PDF &amp; Word Resume/CV">📄 CV</button>
         <button type="button" id="ve-toggle-lock-btn" class="ve-btn ve-btn-ghost" title="ON: Visitors watch 1 video to unlock Pricing">🔒 Pricing Lock: <strong id="ve-lock-state">ON</strong></button>
         <button type="button" id="ve-undo-btn" class="ve-btn ve-btn-ghost ve-hist-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↩</button>
         <button type="button" id="ve-redo-btn" class="ve-btn ve-btn-ghost ve-hist-btn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↪</button>
-        <button type="button" id="ve-reset-saved-btn" class="ve-btn ve-btn-ghost" title="Restore last saved layout">Reset</button>
+        <button type="button" id="ve-reset-saved-btn" class="ve-btn ve-btn-ghost" title="Version History (Last 5 Saved)">History / Reset</button>
         <button type="button" id="ve-save-publish-btn" class="ve-btn ve-btn-primary">💾 SAVE &amp; PUBLISH</button>
         <button type="button" id="ve-exit-btn" class="ve-btn ve-btn-danger">🚪 Exit</button>
       </div>
@@ -1520,9 +1699,80 @@ function buildWinningEdits() {
     </div>
   </div>
 
+  <!-- Owner-Only Templates & Opening Animation Modal -->
+  <div id="visual-studio-modal" class="modal-overlay" data-lenis-prevent>
+    <div class="modal-container glass-panel admin-modal-container ve-lang-modal-container" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange">TEMPLATES</span>
+            <h2 class="modal-title">🧩 Templates &amp; Opening Anim</h2>
+          </div>
+          <button class="modal-close-btn" id="close-visual-studio-btn" aria-label="Close Templates">✕</button>
+        </div>
+      </div>
+      <div class="admin-dashboard-view ve-studio-body">
+        <div class="admin-card-box">
+          <h4 class="admin-box-title">Choose Website Template</h4>
+          <div class="ve-studio-grid" id="ve-template-picker">
+            <button type="button" class="ve-studio-card" data-template-pick="classic">
+              <span class="ve-st-title">Classic Dark</span>
+              <span class="ve-st-sub">Original dark parallax hero</span>
+            </button>
+            <button type="button" class="ve-studio-card" data-template-pick="collage">
+              <span class="ve-st-title">Collage Studio #1</span>
+              <span class="ve-st-sub">Premium white • Gold Frame • Retro TV • Swinging Tools</span>
+            </button>
+            <button type="button" class="ve-studio-card" data-template-pick="detective">
+              <span class="ve-st-title">Case File #2</span>
+              <span class="ve-st-sub">Detective board • Red yarn • Inline Exp • Clapperboard</span>
+            </button>
+          </div>
+        </div>
+        <div class="admin-card-box">
+          <div class="vm-section-head">
+            <h4 class="admin-box-title">🎬 Opening Animation</h4>
+            <button type="button" id="ve-studio-replay-btn" class="ve-ai-mic-btn" title="Preview opening animation">▶ Replay</button>
+          </div>
+          <div class="ve-studio-pills" data-studio-group="anim">
+            <button type="button" class="ve-st-pill" data-val="cinematic">Cinematic Slam</button>
+            <button type="button" class="ve-st-pill" data-val="fade">Soft Fade</button>
+            <button type="button" class="ve-st-pill" data-val="slide">Smooth Slide-Up</button>
+            <button type="button" class="ve-st-pill" data-val="zoom">Dynamic Zoom</button>
+            <button type="button" class="ve-st-pill" data-val="instant">None (Instant)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner-Only Saved Version History Modal (Last 5 Saved States + Date/Time) -->
+  <div id="visual-history-modal" class="modal-overlay" data-lenis-prevent>
+    <div class="modal-container glass-panel admin-modal-container ve-lang-modal-container" data-lenis-prevent>
+      <div class="modal-header-sticky">
+        <div class="modal-header">
+          <div>
+            <span class="section-tag text-orange">VERSION HISTORY</span>
+            <h2 class="modal-title">🕒 Restore Saved Version</h2>
+          </div>
+          <button class="modal-close-btn" id="close-visual-history-btn" aria-label="Close Version History">✕</button>
+        </div>
+      </div>
+      <div class="admin-dashboard-view ve-studio-body">
+        <button type="button" id="ve-hist-restore-latest-btn" class="btn-outline" style="width: 100%; justify-content: center;">
+          ↩ Undo Unsaved Edits (Back to Latest Save)
+        </button>
+        <div class="admin-card-box">
+          <h4 class="admin-box-title">Last 5 Saved Versions</h4>
+          <div id="ve-history-list" class="ve-history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden Dedicated Print Container (Populated only when owner clicks Download PDF) -->
   <div id="cv-print-root" class="cv-print-root" aria-hidden="true"></div>
 
-  <script src="script.js?v=12.8"></script>
+  <script src="script.js?v=14.2"></script>
 </body>
 </html>

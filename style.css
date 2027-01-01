@@ -6395,3 +6395,2401 @@ body.is-visual-edit-mode .hero-anim-type {
     print-color-adjust: exact;
   }
 }
+
+/* ==========================================================================
+   DESIGN STUDIO — ZERO-LAG LEGO TEMPLATES (LAYOUT, CARDS, BG, FONT, OPENING)
+   Pure CSS data-* attributes on <html> — 38,400+ combinations, 0% extra GPU load!
+   ========================================================================== */
+
+/* --- Studio Modal UI --- */
+.ve-studio-btn {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  color: var(--accent-soft);
+}
+
+.ve-studio-modal-container {
+  max-width: 780px;
+}
+
+.ve-studio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ve-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px;
+}
+
+.ve-studio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ve-studio-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.ve-studio-card.is-active {
+  border-color: var(--orange-primary);
+  background: rgba(var(--accent-rgb), 0.22);
+}
+
+.ve-st-title {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ve-st-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.ve-studio-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ve-st-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ve-st-pill:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  color: #fff;
+}
+
+.ve-st-pill.is-active {
+  border-color: var(--orange-primary);
+  background: rgba(var(--accent-rgb), 0.22);
+  color: #fff;
+}
+
+.ve-studio-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ve-studio-saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ve-saved-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ve-saved-preset-apply {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ve-saved-preset-del {
+  background: rgba(239, 68, 68, 0.25);
+  border: none;
+  color: #fecaca;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  #visual-studio-modal.modal-overlay {
+    padding: 0 !important;
+  }
+
+  #visual-studio-modal .modal-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .ve-studio-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- 1. HERO LAYOUTS (data-layout) --- */
+
+/* Faceless Center (No Face — Centered Hero + Big Showreel) */
+html[data-layout="faceless"] .layer-face {
+  display: none !important;
+}
+
+html[data-layout="faceless"] .hero-split-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+html[data-layout="faceless"] .hero-left-col {
+  max-width: 820px;
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  padding-top: 118px !important;
+}
+
+html[data-layout="faceless"] .hero-role-bar,
+html[data-layout="faceless"] .hero-actions-row,
+html[data-layout="faceless"] .hero-cta-group,
+html[data-layout="faceless"] .social-bar,
+html[data-layout="faceless"] .social-icons {
+  justify-content: center;
+}
+
+html[data-layout="faceless"] .hero-subtext,
+html[data-layout="faceless"] .hero-tagline {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html[data-layout="faceless"] .hero-gig-showcase {
+  max-width: 680px;
+  margin: 18px auto 0 auto;
+}
+
+html[data-layout="faceless"] .hero-right-col {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Split Agency (No Face — Left Pitch, Right Showreel/Pricing) */
+html[data-layout="split"] .layer-face {
+  display: none !important;
+}
+
+html[data-layout="split"] .hero-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+
+html[data-layout="split"] .hero-right-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+html[data-layout="split"] .hero-pricing-widget {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* Minimal Editorial (No Face — Ultra Clean Typographic Focus) */
+html[data-layout="minimal"] .layer-face {
+  display: none !important;
+}
+
+html[data-layout="minimal"] .code-watermark {
+  display: none !important;
+}
+
+html[data-layout="minimal"] .hero-split-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 880px;
+}
+
+html[data-layout="minimal"] .hero-name {
+  font-size: clamp(46px, 8vw, 88px);
+  letter-spacing: -2.5px;
+}
+
+html[data-layout="minimal"] .hero-gig-showcase {
+  max-width: 600px;
+}
+
+/* Bento Grid Hero (No Face — Structured Modern Grid) */
+html[data-layout="bento"] .layer-face {
+  display: none !important;
+}
+
+html[data-layout="bento"] .hero-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: 20px;
+  align-items: stretch;
+  padding-top: 96px;
+}
+
+html[data-layout="bento"] .hero-left-col {
+  padding: 32px !important;
+  border-radius: 22px;
+  background: rgba(16, 16, 22, 0.86);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+}
+
+html[data-layout="bento"] .hero-right-col {
+  display: flex;
+  align-items: stretch;
+}
+
+html[data-layout="bento"] .hero-pricing-widget {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 900px) {
+  html[data-layout="split"] .hero-split-layout,
+  html[data-layout="bento"] .hero-split-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  html[data-layout="bento"] .hero-left-col {
+    padding: 22px 18px !important;
+  }
+}
+
+/* --- 2. CARD SHAPES (data-card) --- */
+html[data-card="sharp"] .service-card,
+html[data-card="sharp"] .tech-card,
+html[data-card="sharp"] .stat-item,
+html[data-card="sharp"] .info-card,
+html[data-card="sharp"] .project-card,
+html[data-card="sharp"] .hero-pricing-widget,
+html[data-card="sharp"] .hero-gig-showcase,
+html[data-card="sharp"] .pricing-card,
+html[data-card="sharp"] .contact-form-box {
+  border-radius: 2px !important;
+  border-width: 1.5px !important;
+}
+
+html[data-card="soft"] .service-card,
+html[data-card="soft"] .tech-card,
+html[data-card="soft"] .stat-item,
+html[data-card="soft"] .info-card,
+html[data-card="soft"] .project-card,
+html[data-card="soft"] .hero-pricing-widget,
+html[data-card="soft"] .hero-gig-showcase,
+html[data-card="soft"] .pricing-card,
+html[data-card="soft"] .contact-form-box {
+  border-radius: 28px !important;
+}
+
+html[data-card="line"] .service-card,
+html[data-card="line"] .tech-card,
+html[data-card="line"] .stat-item,
+html[data-card="line"] .info-card,
+html[data-card="line"] .project-card,
+html[data-card="line"] .hero-pricing-widget,
+html[data-card="line"] .pricing-card {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+html[data-card="neon"] .service-card,
+html[data-card="neon"] .tech-card,
+html[data-card="neon"] .stat-item,
+html[data-card="neon"] .info-card,
+html[data-card="neon"] .project-card,
+html[data-card="neon"] .hero-pricing-widget,
+html[data-card="neon"] .hero-gig-showcase,
+html[data-card="neon"] .pricing-card,
+html[data-card="neon"] .contact-form-box {
+  background: rgba(8, 8, 13, 0.94) !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.72) !important;
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.18) !important;
+}
+
+/* --- 3. BACKGROUND STYLES (data-bg) --- */
+html[data-bg="solid"] .layer-bg .hero-bg-img {
+  display: none !important;
+}
+
+html[data-bg="solid"] .fixed-parallax-stage {
+  background: #070709 !important;
+}
+
+html[data-bg="grid"] .layer-bg .hero-bg-img {
+  display: none !important;
+}
+
+html[data-bg="grid"] .fixed-parallax-stage {
+  background-color: #07070b !important;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.09) 1px, transparent 1px) !important;
+  background-size: 46px 46px !important;
+}
+
+html[data-bg="gradient"] .layer-bg .hero-bg-img {
+  display: none !important;
+}
+
+html[data-bg="gradient"] .fixed-parallax-stage {
+  background:
+    radial-gradient(circle at 18% 22%, var(--bg-ambient-1) 0%, transparent 45%),
+    radial-gradient(circle at 82% 74%, var(--bg-ambient-2) 0%, transparent 50%),
+    #07070a !important;
+}
+
+/* --- 4. FONT VIBES (data-font — zero extra font downloads!) --- */
+html[data-font="system"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[data-font="serif"] {
+  --font-sans: Georgia, 'Times New Roman', Times, serif;
+}
+
+html[data-font="mono"] {
+  --font-sans: 'JetBrains Mono', monospace;
+}
+
+/* --- 5. OPENING ANIMATION STYLES (data-anim) --- */
+@keyframes openFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes openSlideUp {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes openZoomPop {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+html[data-anim="fade"] .hero-anim.is-playing,
+html[data-anim="fade"] .hero-anim-soft.is-playing,
+html[data-anim="fade"] .hero-anim-type.is-playing {
+  animation-name: openFadeIn !important;
+  clip-path: none !important;
+}
+
+html[data-anim="slide"] .hero-anim.is-playing,
+html[data-anim="slide"] .hero-anim-soft.is-playing,
+html[data-anim="slide"] .hero-anim-type.is-playing {
+  animation-name: openSlideUp !important;
+  clip-path: none !important;
+}
+
+html[data-anim="zoom"] .hero-anim.is-playing,
+html[data-anim="zoom"] .hero-anim-soft.is-playing,
+html[data-anim="zoom"] .hero-anim-type.is-playing {
+  animation-name: openZoomPop !important;
+  clip-path: none !important;
+}
+
+html[data-anim="instant"] .hero-anim,
+html[data-anim="instant"] .hero-anim-soft,
+html[data-anim="instant"] .hero-anim-type {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Version History (Last 5 Saved States) */
+.ve-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ve-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ve-history-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ve-history-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.ve-history-time {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 768px) {
+  #visual-history-modal.modal-overlay {
+    padding: 0 !important;
+  }
+
+  #visual-history-modal .modal-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   TEMPLATE #1: COLLAGE STUDIO (PREMIUM WHITE MIXED-MEDIA PAPER COLLAGE)
+   Hidden completely in Classic Dark; zero extra GPU load!
+   ========================================================================== */
+.collage-hero-stage {
+  display: none;
+}
+
+html[data-template="collage"] {
+  --bg-dark: #f7f5f0;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --panel-border: #18181b;
+  --text-white: #141418;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+  background-color: #f7f5f0 !important;
+  color: #141418 !important;
+}
+
+html[data-template="collage"] body {
+  background-color: #f7f5f0 !important;
+  background-image:
+    radial-gradient(rgba(20, 20, 24, 0.045) 1px, transparent 0) !important;
+  background-size: 22px 22px !important;
+  color: #141418 !important;
+}
+
+html[data-template="collage"] .fixed-parallax-stage {
+  display: none !important;
+}
+
+html[data-template="collage"] .hero-container {
+  display: none !important;
+}
+
+html[data-template="collage"] .hero-section {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  display: block !important;
+  overflow: hidden;
+}
+
+html[data-template="collage"] .collage-hero-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  max-height: none;
+  margin: 0;
+  padding: 74px 0 18px 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Subtle editorial print grid lines on wide screens so margins look intentional & premium */
+html[data-template="collage"] .collage-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 24, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 24, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Height-Fit Poster Canvas — scales smoothly with viewport height, zero cropping on ANY PC width! */
+.collage-composition {
+  position: relative;
+  width: min(98vw, calc((100vh - 132px) * 1.68));
+  width: min(98vw, calc((100dvh - 132px) * 1.68));
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Transparent PNG Cutouts — zero white boxes, zero color darkening! */
+.collage-cutout {
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+/* Blue Sky Paper Cutout Circle — scales purely off live viewport height! */
+.collage-sky-circle {
+  position: absolute;
+  left: 52.5%;
+  top: 52%;
+  width: min(82vh, 52vw);
+  height: min(82vh, 52vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.72) 0%, transparent 32%),
+    radial-gradient(circle at 72% 24%, rgba(255, 255, 255, 0.6) 0%, transparent 26%),
+    radial-gradient(circle at 46% 52%, rgba(255, 255, 255, 0.45) 0%, transparent 36%),
+    linear-gradient(180deg, #1d7ae0 0%, #3b9eff 62%, #7cc4ff 100%);
+  border: 3px solid rgba(20, 20, 24, 0.08);
+  box-shadow: 0 24px 70px rgba(29, 122, 224, 0.22);
+  z-index: 1;
+}
+
+/* Left Hand overlapping top-left of the gold frame, pointing at PORTFOLIO */
+.collage-hand-left {
+  position: absolute;
+  left: -3%;
+  top: 7%;
+  width: 31%;
+  z-index: 6;
+  transform-origin: left center;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 12px 22px rgba(20, 20, 24, 0.16));
+  animation: collageHandLeftIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes collageHandLeftIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-90px, 22px, 0) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+}
+
+/* Tilted Ornate Gold Frame overlapping the blue circle & tucked behind portrait */
+.collage-gold-frame-wrap {
+  position: absolute;
+  left: 10%;
+  top: 8%;
+  width: 38.5%;
+  aspect-ratio: 812 / 639;
+  z-index: 4;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 18px 34px rgba(20, 20, 24, 0.2));
+  animation: collageFrameSlide 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes collageFrameSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(-90px, -14px, 0) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-9deg);
+  }
+}
+
+.collage-gold-frame-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 3;
+}
+
+.collage-frame-inner {
+  position: absolute;
+  inset: 16.5% 12.5%;
+  z-index: 2;
+  background: linear-gradient(180deg, #3291f8 0%, #7ec9ff 66%, #d5efff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.collage-frame-word {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 5.4vh, 66px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  text-shadow: 0 4px 0 rgba(20, 20, 24, 0.24);
+  line-height: 1;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.collage-frame-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(7.5px, 1.35vh, 15px);
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #141418;
+  background: #facc15;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1.5px solid #141418;
+  box-shadow: 2px 2px 0 #141418;
+  transform: rotate(1.5deg);
+  max-width: 92%;
+  line-height: 1.25;
+}
+
+/* Center Portrait — tall & commanding, filling the blue sky circle proportionally! */
+.collage-portrait-wrap {
+  position: absolute;
+  left: 50.5%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 95%;
+  width: 48%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  animation: collagePortraitIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+@keyframes collagePortraitIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 36px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.collage-portrait-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: contrast(1.06) drop-shadow(0 14px 28px rgba(20, 20, 24, 0.22));
+}
+
+.collage-name-tapes {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.collage-tape {
+  display: inline-block;
+  padding: 0.12em 0.52em;
+  font-size: clamp(26px, 5.6vh, 66px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.02;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 rgba(20, 20, 24, 0.92);
+  border: 2.5px solid #141418;
+  white-space: nowrap;
+}
+
+.collage-tape-top {
+  background: #facc15;
+  color: #141418;
+  transform: rotate(-2.5deg);
+}
+
+.collage-tape-bottom {
+  background: var(--orange-primary, #e11d6b);
+  color: #ffffff;
+  transform: rotate(2deg);
+}
+
+/* Bottom-Left Retro CRT TV overlapping lower-left of blue circle! */
+.collage-tv-wrap {
+  position: absolute;
+  left: 12%;
+  bottom: 2%;
+  width: 22.5%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(2deg);
+  filter: drop-shadow(0 16px 28px rgba(20, 20, 24, 0.2));
+  animation: collageTvIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+@keyframes collageTvIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50px, 40px, 0) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+}
+
+.collage-tv-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 702 / 722;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.collage-tv-box:hover {
+  transform: scale(1.04) rotate(-2deg);
+}
+
+.collage-tv-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.collage-tv-screen {
+  position: absolute;
+  left: 9.8%;
+  top: 9.6%;
+  width: 80.1%;
+  height: 60.1%;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0d0d12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collage-tv-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collage-tv-play-badge {
+  position: absolute;
+  width: clamp(38px, 5.2vh, 58px);
+  height: clamp(38px, 5.2vh, 58px);
+  border-radius: 50%;
+  background: rgba(20, 20, 24, 0.86);
+  color: #fff;
+  font-size: clamp(14px, 2vh, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #facc15;
+  padding-left: 3px;
+}
+
+.collage-sample-btn {
+  padding: 0.7em 1.4em;
+  background: #141418;
+  color: #facc15;
+  border: 2px solid #141418;
+  box-shadow: 4px 4px 0 var(--orange-primary, #ff4500);
+  font-size: clamp(11px, 1.45vh, 16px);
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.collage-sample-btn:hover {
+  transform: translate(-2px, -2px) rotate(0deg);
+  box-shadow: 6px 6px 0 var(--orange-primary, #ff4500);
+}
+
+/* Right Hand overlapping top-right of blue circle; strings come from behind hand center! */
+.collage-right-rig {
+  position: absolute;
+  right: -3%;
+  top: 9%;
+  width: 32%;
+  z-index: 7;
+  pointer-events: none;
+  transform-origin: right center;
+  filter: drop-shadow(0 12px 22px rgba(20, 20, 24, 0.16));
+  animation: collageHandRightIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes collageHandRightIn {
+  from {
+    opacity: 0;
+    transform: translate3d(90px, -14px, 0) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.collage-hand-right {
+  position: relative;
+  width: 100%;
+  display: block;
+  z-index: 4;
+}
+
+/* Strings emerge smoothly from behind the CENTER of the hand! */
+.collage-strings-layer {
+  position: absolute;
+  left: 44%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.collage-string-item {
+  position: absolute;
+  top: 0;
+  left: -30px;
+  width: 60px;
+  transform-origin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  animation: collageStringDrop 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes collageStringDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(calc(var(--str-ang, 0deg) + 18deg));
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) rotate(calc(var(--str-ang, 0deg) - 7deg));
+  }
+  78% {
+    transform: translateY(0) rotate(calc(var(--str-ang, 0deg) + 3deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--str-ang, 0deg));
+  }
+}
+
+.collage-string-line {
+  width: 2px;
+  height: var(--str-len, 24vh);
+  background: linear-gradient(180deg, #141418 0%, #27272a 100%);
+  border-radius: 2px;
+}
+
+.collage-string-badge {
+  width: clamp(46px, 6.2vh, 68px);
+  height: clamp(46px, 6.2vh, 68px);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid #141418;
+  box-shadow: 3px 3px 0 #141418;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  margin-top: -1px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #141418;
+  transform: rotate(calc(var(--str-ang, 0deg) * -0.78));
+}
+
+.collage-string-badge.is-svg-logo {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  filter: drop-shadow(0 6px 10px rgba(20, 20, 24, 0.28));
+}
+
+.collage-string-badge svg,
+.collage-string-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Bottom Collage Action Pills — always cleanly visible inside first viewport! */
+.collage-bottom-bar {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  flex: 0 0 auto;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+body.is-visual-edit-mode .collage-name-tapes {
+  pointer-events: auto !important;
+}
+
+body.is-visual-edit-mode .collage-portrait-wrap {
+  pointer-events: auto !important;
+}
+
+/* Keep navbar cleanly visible below Live Edit Mode toolbar */
+@media (min-width: 769px) {
+  body.is-visual-edit-mode html[data-template="collage"] .navbar,
+  html[data-template="collage"] body.is-visual-edit-mode .navbar {
+    top: 82px !important;
+  }
+
+  html[data-template="collage"] body.is-visual-edit-mode .collage-hero-stage {
+    padding-top: 108px;
+  }
+}
+
+.collage-pill-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #141418;
+  background: #ffffff;
+  color: #141418;
+  box-shadow: 3px 3px 0 #141418;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.collage-pill-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #141418;
+}
+
+.collage-pill-accent {
+  background: var(--orange-primary, #ff4500);
+  color: #ffffff;
+}
+
+/* --- Restyle ENTIRE Website to Match Premium White Collage Theme --- */
+html[data-template="collage"] .navbar {
+  background: rgba(247, 245, 240, 0.96) !important;
+  border-bottom: 2px solid #141418 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-template="collage"] .brand-logo,
+html[data-template="collage"] .nav-links a {
+  color: #141418 !important;
+}
+
+html[data-template="collage"] .nav-links a.active,
+html[data-template="collage"] .nav-links a:hover {
+  color: var(--orange-primary) !important;
+}
+
+html[data-template="collage"] .btn-primary {
+  border: 2px solid #141418 !important;
+  box-shadow: 4px 4px 0 #141418 !important;
+}
+
+html[data-template="collage"] .section-tag {
+  display: inline-block;
+  background: #facc15 !important;
+  color: #141418 !important;
+  border: 2px solid #141418;
+  box-shadow: 3px 3px 0 #141418;
+  padding: 4px 12px !important;
+  transform: rotate(-1.5deg);
+}
+
+html[data-template="collage"] .section-heading,
+html[data-template="collage"] .service-name,
+html[data-template="collage"] .tech-title,
+html[data-template="collage"] .stat-val,
+html[data-template="collage"] .info-val,
+html[data-template="collage"] .project-title,
+html[data-template="collage"] .contact-link,
+html[data-template="collage"] .contact-val,
+html[data-template="collage"] .footer-col h4 {
+  color: #141418 !important;
+}
+
+html[data-template="collage"] .project-card,
+html[data-template="collage"] .service-card,
+html[data-template="collage"] .tech-card,
+html[data-template="collage"] .stat-item,
+html[data-template="collage"] .info-card,
+html[data-template="collage"] .contact-form-box,
+html[data-template="collage"] .pricing-card {
+  background: #ffffff !important;
+  border: 2px solid #141418 !important;
+  box-shadow: 5px 5px 0 #141418 !important;
+  color: #141418 !important;
+  backdrop-filter: none !important;
+}
+
+html[data-template="collage"] .service-card:nth-child(odd),
+html[data-template="collage"] .stat-item:nth-child(even) {
+  transform: rotate(-0.8deg);
+}
+
+html[data-template="collage"] .service-card:nth-child(even),
+html[data-template="collage"] .stat-item:nth-child(odd) {
+  transform: rotate(0.8deg);
+}
+
+html[data-template="collage"] .service-card:hover,
+html[data-template="collage"] .stat-item:hover,
+html[data-template="collage"] .tech-card:hover,
+html[data-template="collage"] .info-card:hover {
+  transform: translate(-2px, -2px) rotate(0deg) !important;
+  box-shadow: 8px 8px 0 var(--orange-primary) !important;
+}
+
+html[data-template="collage"] .service-desc,
+html[data-template="collage"] .project-desc,
+html[data-template="collage"] .stat-lbl,
+html[data-template="collage"] .info-label,
+html[data-template="collage"] .about-bio,
+html[data-template="collage"] .contact-lead,
+html[data-template="collage"] .form-label,
+html[data-template="collage"] .footer-brand p,
+html[data-template="collage"] .footer-col a,
+html[data-template="collage"] .footer-bottom,
+html[data-template="collage"] .footer-creator-credit {
+  color: #374151 !important;
+}
+
+html[data-template="collage"] .project-tech-tags span {
+  background: #f3f4f6 !important;
+  color: #141418 !important;
+  border: 1.5px solid #141418 !important;
+}
+
+html[data-template="collage"] .form-input {
+  background: #ffffff !important;
+  color: #141418 !important;
+  border: 2px solid #141418 !important;
+}
+
+html[data-template="collage"] .social-link {
+  background: #ffffff !important;
+  border: 2px solid #141418 !important;
+  color: #141418 !important;
+  box-shadow: 3px 3px 0 #141418;
+}
+
+html[data-template="collage"] .social-link svg {
+  color: #141418 !important;
+}
+
+html[data-template="collage"] .footer {
+  background: #edeae2 !important;
+  border-top: 2px solid #141418 !important;
+}
+
+html[data-template="collage"] .carousel-arrow {
+  background: #ffffff !important;
+  color: #141418 !important;
+  border: 2px solid #141418 !important;
+  box-shadow: 3px 3px 0 #141418 !important;
+}
+
+/* Keep ALL modals dark & razor-sharp high-contrast on White Collage template */
+html[data-template="collage"] .modal-container {
+  --text-white: #ffffff;
+  --text-muted: #c2c6d6;
+  --text-dim: #9aa0b4;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-solid: #16161f;
+  --panel-border: rgba(255, 255, 255, 0.14);
+  background: #111118 !important;
+  color: #f8fafc !important;
+  border: 2px solid #141418 !important;
+}
+
+html[data-template="collage"] .modal-container .modal-title,
+html[data-template="collage"] .modal-container .modal-close-btn,
+html[data-template="collage"] .modal-container .faq-question,
+html[data-template="collage"] .modal-container .faq-question span,
+html[data-template="collage"] .modal-container .timeline-title,
+html[data-template="collage"] .modal-container .timeline-year,
+html[data-template="collage"] .modal-container .admin-box-title,
+html[data-template="collage"] .modal-container .admin-login-title,
+html[data-template="collage"] .modal-container .pricing-package-title {
+  color: #f8fafc !important;
+}
+
+html[data-template="collage"] .modal-container .faq-answer p,
+html[data-template="collage"] .modal-container .timeline-desc,
+html[data-template="collage"] .modal-container .timeline-subtitle,
+html[data-template="collage"] .modal-container .modal-subtitle,
+html[data-template="collage"] .modal-container .admin-login-hint {
+  color: #cbd5e1 !important;
+}
+
+html[data-template="collage"] .modal-container .modal-close-btn {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html[data-template="collage"] .modal-container .pricing-card,
+html[data-template="collage"] .modal-container .pricing-card h3,
+html[data-template="collage"] .modal-container .pricing-card .pricing-title,
+html[data-template="collage"] .modal-container .pricing-card .pricing-row-label,
+html[data-template="collage"] .modal-container .pricing-card .pricing-amount {
+  color: #141418 !important;
+}
+
+html[data-template="collage"] .modal-container .pricing-card p,
+html[data-template="collage"] .modal-container .pricing-card .pricing-desc,
+html[data-template="collage"] .modal-container .pricing-card .pricing-row-sub,
+html[data-template="collage"] .modal-container .pricing-card span {
+  color: #374151 !important;
+}
+
+html[data-template="collage"] .modal-container .pricing-card span[data-setting$="_price"],
+html[data-template="collage"] .modal-container .pricing-card span[data-dyn-type="pkg_row_price"] {
+  color: var(--orange-primary) !important;
+}
+
+html[data-template="collage"] .modal-container .pricing-card .pricing-cta-btn {
+  color: #ffffff !important;
+}
+
+html[data-template="collage"] #all-projects-modal .project-card {
+  background: #ffffff !important;
+  color: #141418 !important;
+}
+
+html[data-template="collage"] #all-projects-modal .project-card .project-title {
+  color: #141418 !important;
+}
+
+html[data-template="collage"] #all-projects-modal .project-card .project-desc {
+  color: #374151 !important;
+}
+
+.collage-tv-box:focus-visible {
+  outline: 3px solid var(--orange-primary, #ff4500);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* --- Mobile Responsive Collage Hero (Clean Stacked Poster!) --- */
+@media (max-width: 768px) {
+  html[data-template="collage"] .collage-hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    padding: 86px 14px 28px 14px;
+    gap: 16px;
+  }
+
+  html[data-template="collage"] .collage-composition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+  }
+
+  html[data-template="collage"] .collage-sky-circle {
+    width: 300px;
+    height: 300px;
+    top: 290px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  html[data-template="collage"] .collage-hand-left,
+  html[data-template="collage"] .collage-hand-right,
+  html[data-template="collage"] .collage-hero-stage::before {
+    display: none;
+  }
+
+  html[data-template="collage"] .collage-gold-frame-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(320px, 92vw);
+    transform: rotate(-4deg);
+  }
+
+  html[data-template="collage"] .collage-portrait-wrap {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    height: auto;
+    width: min(280px, 82vw);
+    animation: none;
+  }
+
+  html[data-template="collage"] .collage-portrait-img {
+    height: auto;
+    width: 100%;
+  }
+
+  html[data-template="collage"] .collage-tv-wrap {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: rotate(2deg);
+    width: min(250px, 80vw);
+  }
+
+  html[data-template="collage"] .collage-right-rig {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    animation: none;
+  }
+
+  html[data-template="collage"] .collage-strings-layer {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  html[data-template="collage"] .collage-string-item {
+    position: relative;
+    left: auto;
+    width: auto;
+    margin-left: 0 !important;
+    animation: none;
+    transform: none !important;
+  }
+
+  html[data-template="collage"] .collage-string-badge {
+    transform: none !important;
+  }
+
+  html[data-template="collage"] .collage-string-line {
+    height: 22px;
+  }
+
+  html[data-template="collage"] .collage-bottom-bar {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin-top: 4px;
+  }
+}
+
+/* ==========================================================================
+   TEMPLATE #2: "CASE FILE" — PHOTOREALISTIC DETECTIVE EVIDENCE BOARD
+   Real Chalkboard Wall • Torn Paper • Burnt Kraft Dossier • Rainbow Clapperboard
+   3D Shadowed Zig-Zag Red Yarn Ropes • Edison Bulb Flicker Intro
+   ========================================================================== */
+.detective-hero-stage,
+.detective-dossier-stage,
+.detective-clapper-top,
+.detective-case-closed,
+.det-global-rope-svg {
+  display: none;
+}
+
+html[data-template="detective"] {
+  --bg-dark: #161819;
+  --bg-card: #222526;
+  --bg-card-solid: #222526;
+  --panel-border: rgba(255, 248, 225, 0.16);
+  --text-white: #f5efe0;
+  --text-muted: #c9bfa9;
+  --text-dim: #9e937d;
+  background-color: #161819 !important;
+  color: #f5efe0 !important;
+}
+
+html[data-template="detective"] body {
+  background-color: #161819 !important;
+  background-image: url('images/det-chalk-wall.jpg') !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  color: #f5efe0 !important;
+  position: relative;
+}
+
+html[data-template="detective"] main#main-content {
+  position: relative;
+}
+
+/* Global Full-Page 3D Shadowed Red Yarn Overlay (Desktop Zig-Zag Connecting Ropes!) */
+html[data-template="detective"] .det-global-rope-svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+html[data-template="detective"] .fixed-parallax-stage,
+html[data-template="detective"] .hero-container,
+html[data-template="detective"] .collage-hero-stage,
+html[data-template="detective"] #about > .section-container {
+  display: none !important;
+}
+
+html[data-template="detective"] .navbar {
+  background: rgba(18, 20, 21, 0.94) !important;
+  border-bottom: 1.5px solid rgba(255, 242, 204, 0.14) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-template="detective"] .hero-section {
+  padding: 96px 16px 40px 16px !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  min-height: auto !important;
+  display: block !important;
+  position: relative;
+}
+
+html[data-template="detective"] section:not(#home) {
+  position: relative;
+  z-index: 7;
+}
+
+html[data-template="detective"] section:not(#home) .section-container {
+  position: relative;
+  z-index: 8;
+}
+
+/* Shared 3D Red Pushpin */
+.det-pushpin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ff8787 0%, #dc2626 55%, #7f1d1d 100%);
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.62);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.det-pin-sm {
+  width: 12px;
+  height: 12px;
+  top: -6px;
+}
+
+.det-pin-right {
+  left: auto;
+  right: 24px;
+  top: 16px;
+  transform: none;
+}
+
+/* --- HERO EVIDENCE BOARD + EDISON BULB FLICKER OPENING --- */
+html[data-template="detective"] .detective-hero-stage {
+  display: block;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 36px;
+  z-index: 8;
+}
+
+/* Dark Opening Veil: pitch dark -> flickers on -> dissolves cleanly */
+.det-bulb-dark-veil {
+  position: fixed;
+  inset: 0;
+  background: #070708;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  animation: detVeilReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes detVeilReveal {
+  0% { opacity: 0.96; }
+  28% { opacity: 0.94; }
+  36% { opacity: 0.32; }
+  43% { opacity: 0.88; }
+  52% { opacity: 0.16; }
+  61% { opacity: 0.62; }
+  74% { opacity: 0.08; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Permanent moody room lighting: bright warm spotlight near Edison bulb, shadowy dark elsewhere */
+.det-room-mood-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 52% 46% at 86% 12%, rgba(255, 198, 92, 0.24) 0%, rgba(255, 168, 48, 0.08) 38%, transparent 72%),
+    radial-gradient(ellipse 95% 88% at 62% 28%, transparent 32%, rgba(5, 6, 7, 0.56) 100%);
+}
+
+/* Real Transparent Hanging Edison Bulb PNG + Warm Filament Glow Halo */
+.det-bulb-rig {
+  position: absolute;
+  top: -118px;
+  right: -4px;
+  width: clamp(135px, 16.5vw, 225px);
+  z-index: 18;
+  pointer-events: none;
+  transform-origin: top center;
+  animation:
+    detBulbDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+    detBulbSwing 6s ease-in-out 1s infinite alternate;
+}
+
+.det-bulb-rig::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 240%;
+  height: 180%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 208, 102, 0.48) 0%, rgba(255, 174, 52, 0.16) 36%, transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+  animation: detFilamentFlicker 2s ease-out both;
+}
+
+@keyframes detBulbDrop {
+  from { transform: translateY(-140px) rotate(-6deg); opacity: 0; }
+  to { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes detBulbSwing {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
+.det-bulb-photo {
+  position: relative;
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(255, 198, 86, 0.55));
+  animation: detFilamentFlicker 2s ease-out both;
+}
+
+@keyframes detFilamentFlicker {
+  0%, 24% { opacity: 0.1; }
+  32% { opacity: 1; }
+  40% { opacity: 0.25; }
+  50% { opacity: 1; }
+  58% { opacity: 0.55; }
+  70%, 100% { opacity: 1; }
+}
+
+/* REAL TORN CRUMPLED PAPER HERO BOARD (aged creases + subtle vintage paper grit!) */
+.det-board-sheet {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 90% 85% at 50% 50%, transparent 56%, rgba(92, 66, 36, 0.22) 100%),
+    url('images/det-torn-paper.png');
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat;
+  background-color: transparent;
+  color: #1f1b16;
+  padding: 58px 56px 68px 56px;
+  filter: sepia(0.14) contrast(1.05) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.74));
+  overflow: visible;
+}
+
+.det-yarn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+.det-tape-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 12px auto;
+  padding: 10px 48px;
+  background: rgba(232, 217, 138, 0.92);
+  clip-path: polygon(0% 8%, 3% 0%, 97% 4%, 100% 14%, 98% 92%, 94% 100%, 4% 96%, 1% 86%);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+  transform: rotate(-1.4deg);
+  z-index: 8;
+}
+
+.det-portfolio-word {
+  font-family: 'Caveat', 'Plus Jakarta Sans', cursive;
+  font-size: clamp(50px, 6.8vw, 86px);
+  font-weight: 700;
+  line-height: 0.9;
+  color: #1e1c18;
+  letter-spacing: 1px;
+}
+
+.det-year-stamp {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  color: #b91c1c;
+  margin-left: 10px;
+  transform: rotate(-10deg) translateY(8px);
+}
+
+.det-red-tag {
+  position: relative;
+  width: fit-content;
+  margin: -10px auto 26px 2%;
+  padding: 7px 18px;
+  background: #dc2626;
+  color: #fff8e7;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  clip-path: polygon(2% 0%, 98% 6%, 100% 94%, 0% 98%);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+  z-index: 8;
+}
+
+.det-board-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(250px, 320px) 1fr;
+  align-items: center;
+  gap: 36px;
+  z-index: 7;
+  padding: 12px 0;
+}
+
+.det-tools-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.det-tools-left { align-items: flex-start; padding-left: 4%; }
+.det-tools-right { align-items: flex-end; padding-right: 4%; }
+
+.det-tools-left .det-tool-scrap:nth-child(even) { margin-left: 28%; }
+.det-tools-right .det-tool-scrap:nth-child(even) { margin-right: 28%; }
+
+/* Hand-Torn Paper Tool Scraps (aged textured paper, every tool on its own scrap!) */
+.det-tool-scrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  background:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 250, 232, 0.5), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(122, 86, 44, 0.28), transparent 60%),
+    #e9dcc0;
+  color: #261e16;
+  clip-path: polygon(0% 10%, 6% 0%, 19% 7%, 34% 0%, 52% 6%, 72% 0%, 91% 6%, 100% 2%, 97% 48%, 100% 94%, 83% 100%, 62% 93%, 40% 100%, 18% 92%, 2% 98%, 1% 52%);
+  filter: sepia(0.12) contrast(1.06) drop-shadow(3px 8px 10px rgba(0, 0, 0, 0.38));
+  font-family: 'Caveat', 'Plus Jakarta Sans', cursive;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.det-tool-scrap.is-kraft {
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(65, 42, 18, 0.28), transparent 60%),
+    radial-gradient(ellipse at 20% 85%, rgba(255, 224, 178, 0.25), transparent 55%),
+    #b68c5a;
+  color: #1c130a;
+  clip-path: polygon(2% 4%, 14% 0%, 28% 8%, 48% 0%, 68% 7%, 88% 0%, 98% 8%, 100% 42%, 96% 88%, 85% 100%, 64% 92%, 44% 100%, 22% 94%, 4% 99%, 0% 60%);
+}
+
+.det-tool-scrap.is-yellow {
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(255, 250, 200, 0.45), transparent 55%),
+    radial-gradient(ellipse at 82% 85%, rgba(138, 102, 34, 0.26), transparent 60%),
+    #e2cd74;
+  color: #231d14;
+  clip-path: polygon(0% 6%, 12% 0%, 30% 6%, 55% 0%, 78% 6%, 98% 1%, 100% 52%, 97% 96%, 76% 100%, 50% 93%, 24% 100%, 3% 94%, 1% 45%);
+}
+
+.det-tool-scrap:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  z-index: 10;
+}
+
+.det-tool-scrap-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.det-tool-scrap-icon svg,
+.det-tool-scrap-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.det-polaroid-center {
+  position: relative;
+  background: #faf8f2;
+  padding: 12px 12px 20px 12px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  transform: rotate(-1.6deg);
+  text-align: center;
+  z-index: 9;
+}
+
+.det-polaroid-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  background: #232425;
+  overflow: hidden;
+}
+
+.det-polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.det-polaroid-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 600;
+  color: #292524;
+  margin-top: 8px;
+  line-height: 1.15;
+}
+
+/* BIGGER YOUR NAME stamp! */
+.det-polaroid-name {
+  font-family: 'Caveat', 'Plus Jakarta Sans', cursive;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #b91c1c;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  line-height: 1;
+}
+
+/* Bottom Row: BIG Showreel Polaroid + Action Notes */
+.det-hero-bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, 1.4fr) minmax(240px, 1fr);
+  align-items: center;
+  gap: 32px;
+  margin-top: 34px;
+  z-index: 8;
+}
+
+.det-showreel-card {
+  position: relative;
+  background: #faf8f2;
+  padding: 12px 12px 16px 12px;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.44);
+  transform: rotate(-1.8deg);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.det-showreel-card:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.det-mask-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 98px;
+  height: 24px;
+  clip-path: polygon(2% 8%, 98% 0%, 100% 90%, 0% 100%);
+  z-index: 10;
+}
+
+.det-tape-red { background: rgba(205, 36, 36, 0.86); }
+
+.det-showreel-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+.det-showreel-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.det-showreel-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.94);
+  color: #fff;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  border: 3px solid #fff8e7;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+}
+
+.det-showreel-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.det-hand-note {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #3f362c;
+}
+
+.det-showreel-caption strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #b91c1c;
+  letter-spacing: 0.6px;
+}
+
+.det-action-notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.det-hand-red {
+  font-family: 'Caveat', cursive;
+  font-size: 27px;
+  font-weight: 700;
+  color: #991b1b;
+  line-height: 1.15;
+  transform: rotate(-2deg);
+}
+
+.det-main-cta {
+  position: relative;
+  padding: 16px 34px;
+  background: #dc2626;
+  color: #fff8e7;
+  border: 2.5px solid #1e1812;
+  box-shadow: 6px 6px 0 #1e1812;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.det-main-cta:hover {
+  transform: translate(-2px, -2px) rotate(0deg);
+  box-shadow: 8px 8px 0 #1e1812;
+}
+
+.det-mini-notes-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.det-mini-note-btn {
+  padding: 9px 18px;
+  background: #f1e6c2;
+  color: #1f1912;
+  border: 2px solid #1e1812;
+  box-shadow: 3px 3px 0 #1e1812;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transform: rotate(1.5deg);
+  transition: transform 0.15s ease;
+}
+
+.det-mini-note-btn:hover { transform: rotate(0deg) translateY(-2px); }
+
+/* --- EVERY SECTION SITS ON ITS OWN AGED TORN PAPER SHEET (ZERO bare wall!) --- */
+html[data-template="detective"] #projects .section-container,
+html[data-template="detective"] #skills .section-container {
+  background-image:
+    radial-gradient(ellipse 92% 85% at 50% 50%, transparent 52%, rgba(88, 60, 28, 0.28) 100%),
+    url('images/det-torn-paper.png') !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat, no-repeat !important;
+  padding: 58px 52px 68px 52px !important;
+  filter: sepia(0.16) contrast(1.06) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.74));
+  color: #1c1917 !important;
+}
+
+html[data-template="detective"] #services .section-container,
+html[data-template="detective"] #stats .section-container {
+  background-image:
+    radial-gradient(ellipse 92% 85% at 50% 50%, transparent 50%, rgba(62, 38, 16, 0.30) 100%),
+    url('images/det-kraft-paper.png') !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat, no-repeat !important;
+  padding: 56px 52px 66px 52px !important;
+  filter: contrast(1.06) drop-shadow(0 28px 46px rgba(0, 0, 0, 0.74));
+  color: #1c1917 !important;
+}
+
+html[data-template="detective"] #projects .section-heading,
+html[data-template="detective"] #services .section-heading,
+html[data-template="detective"] #skills .section-heading,
+html[data-template="detective"] #stats .section-heading {
+  color: #1e1913 !important;
+  text-shadow: none !important;
+  font-family: var(--font-sans) !important;
+  font-size: clamp(28px, 3.4vw, 40px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.4px !important;
+}
+
+html[data-template="detective"] #projects .btn-text-link {
+  color: #991b1b !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* --- NORMAL SILKY PROJECTS LOOP ON TOP OF AGED TORN PAPER (exact original sizes & arrows!) --- */
+html[data-template="detective"] #projects .carousel-arrow {
+  background: #1e1913 !important;
+  color: #f5efe0 !important;
+  border: 2px solid #f5efe0 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-template="detective"] #projects .project-card {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255, 250, 232, 0.45), transparent 55%),
+    radial-gradient(ellipse at 85% 92%, rgba(120, 84, 42, 0.16), transparent 55%),
+    #f5edd7 !important;
+  color: #1c1917 !important;
+  border: 1.5px solid rgba(30, 22, 14, 0.25) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34) !important;
+}
+
+html[data-template="detective"] .project-title { color: #1c1917 !important; font-family: var(--font-sans) !important; font-size: 17px !important; font-weight: 800 !important; line-height: 1.25 !important; }
+html[data-template="detective"] .project-desc { color: #3f3830 !important; font-family: var(--font-mono) !important; font-size: 12.5px !important; line-height: 1.5 !important; }
+html[data-template="detective"] .project-tech-tags span { font-family: var(--font-mono) !important; font-size: 11px !important; font-weight: 700 !important; background: #e8dcc0 !important; color: #1c1917 !important; border: 1px solid rgba(28, 25, 23, 0.24) !important; }
+
+/* --- TORN PAPER DOSSIER-STYLE SERVICES / SKILLS / STATS (aged paper stains + creases!) --- */
+html[data-template="detective"] .section-tag {
+  background: #e5d896 !important;
+  color: #1c1917 !important;
+  padding: 5px 14px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px !important;
+  clip-path: polygon(2% 8%, 98% 0%, 100% 92%, 0% 100%);
+  transform: rotate(-1.5deg);
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+html[data-template="detective"] .service-card,
+html[data-template="detective"] .tech-card,
+html[data-template="detective"] .stat-item {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 18%, rgba(255, 250, 232, 0.45), transparent 55%),
+    radial-gradient(ellipse at 85% 86%, rgba(112, 76, 36, 0.26), transparent 62%),
+    linear-gradient(128deg, rgba(0, 0, 0, 0.04) 0%, transparent 45%, rgba(0, 0, 0, 0.05) 100%),
+    #efe3c8 !important;
+  color: #1c1917 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0% 5%, 5% 0%, 16% 4%, 30% 0%, 48% 4%, 64% 0%, 82% 4%, 98% 1%, 100% 24%, 97% 50%, 100% 78%, 98% 98%, 82% 95%, 64% 100%, 44% 95%, 24% 100%, 6% 96%, 0% 98%, 2% 62%, 0% 30%);
+  filter: sepia(0.14) contrast(1.06) drop-shadow(3px 8px 12px rgba(0, 0, 0, 0.36));
+  padding: 26px 24px !important;
+}
+
+html[data-template="detective"] .service-card:nth-child(even) { background-color: #e4cf86 !important; transform: rotate(2deg); }
+html[data-template="detective"] .service-card:nth-child(odd)  { background-color: #eee2c6 !important; transform: rotate(-2deg); }
+html[data-template="detective"] .tech-card:nth-child(3n+1)    { background-color: #eee2c6 !important; transform: rotate(-2.5deg); }
+html[data-template="detective"] .tech-card:nth-child(3n+2)    { background-color: #e4cf86 !important; transform: rotate(2.2deg); }
+html[data-template="detective"] .tech-card:nth-child(3n)      { background-color: #be9562 !important; transform: rotate(-1.4deg); }
+html[data-template="detective"] .stat-item:nth-child(even)    { background-color: #eee2c6 !important; transform: rotate(1.8deg); }
+html[data-template="detective"] .stat-item:nth-child(odd)     { background-color: #e4cf86 !important; transform: rotate(-1.8deg); }
+
+html[data-template="detective"] .service-name {
+  color: #1c1917 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+html[data-template="detective"] .service-desc {
+  color: #2f271e !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+
+html[data-template="detective"] .tech-title {
+  color: #1c1917 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html[data-template="detective"] .stat-val {
+  color: #991b1b !important;
+  font-family: var(--font-sans) !important;
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+}
+
+html[data-template="detective"] .stat-lbl {
+  color: #261e16 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Long stretched layout for Tools & Software I Master */
+html[data-template="detective"] #skills .tech-grid {
+  gap: 24px !important;
+  padding: 12px 4px !important;
+}
+
+/* --- REAL BURNT-EDGE KRAFT DOSSIER (#about — Inline Work Experience!) --- */
+html[data-template="detective"] .detective-dossier-stage {
+  display: block;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 26px 18px 10px 18px;
+}
+
+.det-kraft-folder {
+  position: relative;
+  background: linear-gradient(135deg, #c19a6b 0%, #9b7345 100%);
+  padding: 38px 28px;
+  border-radius: 5px;
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72);
+}
+
+.det-rubber-stamp {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  padding: 5px 14px;
+  border: 3px solid rgba(153, 27, 27, 0.8);
+  color: rgba(153, 27, 27, 0.85);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transform: rotate(11deg);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.det-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.det-id-card {
+  position: relative;
+  background: #f3f1ec;
+  color: #1f1b16;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+  transform: rotate(-1.8deg);
+}
+
+.det-id-photo { width: 100%; aspect-ratio: 4 / 4.2; background: #242628; border-radius: 6px; overflow: hidden; }
+.det-id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.det-id-tape {
+  width: fit-content;
+  margin: -18px auto 10px auto;
+  position: relative;
+  z-index: 2;
+  padding: 4px 26px;
+  background: #e9d684;
+  color: #991b1b;
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.det-id-name { font-family: 'Caveat', cursive; font-size: 34px; color: #991b1b; text-align: center; margin-bottom: 10px; }
+.det-id-meta { list-style: none; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: #292524; word-break: break-word; }
+.det-id-note { margin-top: 12px; font-size: 21px; text-align: center; }
+
+.det-dossier-paper {
+  position: relative;
+  background-image: url('images/det-kraft-paper.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  color: #1f1b16;
+  padding: 44px 48px 50px 48px;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.52));
+  transform: rotate(0.7deg);
+}
+
+.det-dossier-bar {
+  background: #1c1917;
+  color: #f5efe0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 7px 14px;
+  margin-bottom: 14px;
+}
+
+.det-bar-gap { margin-top: 22px; }
+.det-dossier-heading { font-size: 19px; font-weight: 800; color: #1c1917; margin-bottom: 8px; }
+.det-dossier-bio { font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: #241d14; }
+.det-inline-timeline { display: flex; flex-direction: column; gap: 12px; }
+.det-exp-row { border-left: 3px solid #b91c1c; padding-left: 12px; }
+.det-exp-head { font-size: 14px; font-weight: 800; color: #1c1917; }
+.det-exp-head span { color: #b91c1c; font-family: var(--font-mono); margin-left: 6px; }
+.det-exp-desc { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: #2e261d; margin-top: 2px; }
+
+/* --- REAL OPEN RAINBOW CLAPPERBOARD CONTACT ("Get your next Absolute Cinema!") --- */
+html[data-template="detective"] .detective-clapper-top {
+  display: block;
+  max-width: 980px;
+  margin: 0 auto 14px auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.det-hand-chalk { font-family: 'Caveat', cursive; font-size: 32px; color: #e5d896; margin-bottom: -8px; }
+.det-cinema-title { font-family: 'Caveat', cursive; font-size: clamp(46px, 6.4vw, 76px); font-weight: 700; color: #f5efe0; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); margin-bottom: 10px; }
+
+html[data-template="detective"] .contact-form-box {
+  position: relative;
+  background-color: #141516 !important;
+  background-image: url('images/det-clapperboard.jpg') !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 36% 7.5% 7% 7.5% !important;
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72) !important;
+  color: #1c1917 !important;
+}
+
+html[data-template="detective"] .contact-form-box .form-label {
+  color: #1c1917 !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+}
+
+html[data-template="detective"] .contact-form-box .form-input {
+  background: rgba(255, 255, 252, 0.88) !important;
+  color: #141414 !important;
+  border: 2px solid #292524 !important;
+}
+
+/* --- Manila Kraft "CASE FILE CLOSED" Folder (BIG Reference Proportions + Tabs!) --- */
+html[data-template="detective"] .detective-case-closed {
+  display: flex;
+  justify-content: center;
+  padding: 46px 16px 72px 16px;
+}
+
+.det-closed-folder {
+  position: relative;
+  width: min(820px, 94vw);
+  min-height: 480px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 224, 178, 0.28), transparent 55%),
+    radial-gradient(ellipse at 85% 88%, rgba(65, 42, 18, 0.34), transparent 60%),
+    linear-gradient(145deg, #c7a070 0%, #987041 100%);
+  border-radius: 10px;
+  padding: 76px 48px 64px 48px;
+  text-align: center;
+  box-shadow: 0 32px 76px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 232, 198, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Manila left folder tab */
+.det-closed-folder::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 40%;
+  width: 26px;
+  height: 118px;
+  background: linear-gradient(180deg, #b88f5e 0%, #8e673b 100%);
+  border-radius: 8px 0 0 8px;
+  box-shadow: -6px 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Stacked white file papers peeking slightly out the right side */
+.det-closed-folder::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 32px;
+  bottom: 42px;
+  width: 22px;
+  background: #e9e4d9;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+.det-closed-tape {
+  background: #e9debf;
+  color: #1c1917;
+  padding: 20px 54px;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 3.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+  clip-path: polygon(1% 6%, 98% 0%, 100% 93%, 0% 100%);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.det-closed-sub { font-family: 'Caveat', cursive; font-size: clamp(28px, 3.2vw, 36px); color: #24190e; }
+
+.det-closed-cta {
+  display: inline-block;
+  padding: 15px 34px;
+  background: #dc2626;
+  color: #fff8e7;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.9px;
+  border: 2.5px solid #1c1917;
+  box-shadow: 5px 5px 0 #1c1917;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.det-closed-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #1c1917;
+}
+
+.det-stamp-secret {
+  top: auto;
+  right: auto;
+  bottom: 18px;
+  left: 24px;
+  transform: rotate(-14deg);
+  color: rgba(120, 22, 22, 0.74);
+  border-color: rgba(120, 22, 22, 0.68);
+  font-size: 13px;
+}
+
+/* Mobile Responsive Detective Board (zero lag on 2GB RAM!) */
+@media (max-width: 768px) {
+  html[data-template="detective"] .det-global-rope-svg,
+  html[data-template="detective"] .det-bulb-dark-veil,
+  html[data-template="detective"] .det-yarn-svg,
+  html[data-template="detective"] .det-bulb-rig {
+    display: none !important;
+  }
+
+  html[data-template="detective"] body {
+    background-attachment: scroll !important;
+  }
+
+  .det-board-sheet {
+    padding: 36px 24px 42px 24px;
+  }
+
+  .det-dossier-paper {
+    padding: 28px 22px 32px 22px;
+  }
+
+  .det-board-grid,
+  .det-hero-bottom,
+  .det-dossier-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .det-tools-left,
+  .det-tools-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .det-tool-scrap { font-size: 20px; padding: 8px 16px; }
+  .det-tools-left .det-tool-scrap:nth-child(even),
+  .det-tools-right .det-tool-scrap:nth-child(even) { margin: 0 !important; }
+  html[data-template="detective"] #projects .section-container,
+  html[data-template="detective"] #services .section-container,
+  html[data-template="detective"] #skills .section-container,
+  html[data-template="detective"] #stats .section-container {
+    padding: 36px 22px 44px 22px !important;
+  }
+  .det-polaroid-center { order: -1; max-width: 280px; margin: 0 auto; }
+  html[data-template="detective"] .contact-form-box { padding: 40% 6% 8% 6% !important; }
+  html[data-template="detective"] #projects .project-card { transform: none !important; }
+}
