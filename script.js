@@ -12,8 +12,14 @@
   const faceImg = document.getElementById('hero-face-img');
   const particlesCanvas = document.getElementById('hero-particles-canvas');
 
-  // Mobile Device Detection
+  // Mobile & Low-RAM Device Detection (2GB RAM phones & weak laptops get zero-blur ultra-light mode)
   const isMobile = window.innerWidth < 768 || ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  const lowMem = (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 3);
+  const lowCpu = (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
+  const isLowEnd = isMobile || lowMem || lowCpu;
+  if (isLowEnd) {
+    document.documentElement.classList.add('is-low-end');
+  }
 
   // State Variables
   let isLoaded = false;
@@ -22,11 +28,12 @@
   let scrollY = 0, targetScrollY = 0;
   let lenisInstance = null;
 
-  // Scroll Lock Helpers for Modals (Prevents Background Body Scroll Leak & iPhone Safari Freeze)
+  // Scroll Lock Helpers for Modals (Blocks Background Leak WITHOUT breaking Mobile Modal/Chat Scroll!)
   function lockBodyScroll() {
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
-    document.body.style.touchAction = 'none';
+    document.body.style.overscrollBehavior = 'none';
+    document.documentElement.style.overscrollBehavior = 'none';
     if (lenisInstance) lenisInstance.stop();
   }
 
@@ -35,7 +42,8 @@
     if (activeModals.length === 0) {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
-      document.body.style.touchAction = '';
+      document.body.style.overscrollBehavior = '';
+      document.documentElement.style.overscrollBehavior = '';
       if (lenisInstance) lenisInstance.start();
     }
   }
@@ -104,7 +112,7 @@
   // Layer 3 (Particles): Scroll-velocity reactive depth particles
   // =========================================================================
   function init3DParallax() {
-    if (isMobile) return;
+    if (isLowEnd) return;
 
     // Mousemove listener (Desktop)
     window.addEventListener('mousemove', (e) => {
@@ -117,37 +125,43 @@
       targetScrollY = window.scrollY || window.pageYOffset || 0;
     }, { passive: true });
 
-    // Main 3D Parallax Animation Loop
+    let parallaxActive = true;
+    document.addEventListener('visibilitychange', () => {
+      parallaxActive = !document.hidden;
+      if (parallaxActive) requestAnimationFrame(renderParallax);
+    });
+
+    // Main 3D Parallax Animation Loop (transform-only — pauses while editing or hidden!)
     function renderParallax() {
+      if (!parallaxActive) return;
+      if (document.body.classList.contains('is-visual-edit-mode')) {
+        setTimeout(() => requestAnimationFrame(renderParallax), 350);
+        return;
+      }
       const lerp = 0.08;
       mouseX += (targetMouseX - mouseX) * lerp;
       mouseY += (targetMouseY - mouseY) * lerp;
       scrollY += (targetScrollY - scrollY) * lerp;
 
       // 1. Background layer: Moves SLOWEST (Fixed full page)
-      const bgX = mouseX * -12;
-      const bgY = mouseY * -8;
+      const bgX = mouseX * -10;
+      const bgY = mouseY * -6;
 
       if (layerBg) {
         layerBg.style.transform = `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0)`;
       }
 
-      // 2. Face layer: STRICTLY FIXED IN CENTER (top: 50%, left: 50%, translate(-50%, -50%))
-      // On scroll, applies a subtle 3D depth/glow breathing pulse effect without moving position
+      // 2. Face layer: Pure GPU transform breathing scale (no per-frame drop-shadow repaint!)
       const scrollPhase = scrollY * 0.005;
-      const breathScale = 1 + Math.sin(scrollPhase) * 0.02 + Math.abs(mouseX) * 0.008;
-      const glowSpread = 25 + Math.abs(Math.sin(scrollPhase)) * 15;
-      const glowOpacity = 0.35 + Math.abs(Math.sin(scrollPhase)) * 0.15;
+      const breathScale = 1 + Math.sin(scrollPhase) * 0.015 + Math.abs(mouseX) * 0.006;
 
       if (faceImg) {
         faceImg.style.transform = `translate(-50%, -50%) scale(${breathScale.toFixed(4)}) translateZ(0)`;
-        const ac = window._activeThemeRgb || '255, 69, 0';
-        faceImg.style.filter = `contrast(1.08) brightness(1.03) drop-shadow(0 0 ${glowSpread.toFixed(1)}px rgba(${ac}, ${glowOpacity.toFixed(2)}))`;
       }
 
       // 3. Particles canvas subtle background shift
-      const particleX = mouseX * 25;
-      const particleY = mouseY * 15;
+      const particleX = mouseX * 18;
+      const particleY = mouseY * 12;
 
       if (particlesCanvas) {
         particlesCanvas.style.transform = `translate3d(${particleX.toFixed(2)}px, ${particleY.toFixed(2)}px, 0)`;
@@ -166,14 +180,14 @@
   function initFloatingParticles() {
     if (!particlesCanvas) return;
 
-    if (isMobile) {
+    if (isLowEnd) {
       particlesCanvas.style.display = 'none';
       return;
     }
 
     const ctx = particlesCanvas.getContext('2d');
     let particles = [];
-    const particleCount = isMobile ? 30 : 60;
+    const particleCount = 32;
 
     let prevScrollPos = window.scrollY || 0;
     let currentScrollVel = 0;
@@ -265,23 +279,35 @@
       }
 
       draw() {
+        const rgb = window._activeThemeRgb || '255, 69, 0';
+        // Lightweight soft halo (replaces expensive per-frame Canvas shadowBlur!)
+        if (!this.isWhiteParticle) {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${(this.alpha * 0.22).toFixed(2)})`;
+          ctx.fill();
+        }
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        const rgb = window._activeThemeRgb || '255, 69, 0';
         ctx.fillStyle = this.isWhiteParticle
           ? `rgba(255, 255, 255, ${this.alpha.toFixed(2)})`
           : `rgba(${rgb}, ${this.alpha.toFixed(2)})`;
-        ctx.shadowBlur = this.radius * 3.5;
-        ctx.shadowColor = `rgba(${rgb}, 0.7)`;
         ctx.fill();
       }
     }
 
     particles = Array.from({ length: particleCount }, () => new Particle());
 
+    let particlesActive = true;
+    document.addEventListener('visibilitychange', () => {
+      particlesActive = !document.hidden;
+      if (particlesActive) requestAnimationFrame(animateParticles);
+    });
+
     function animateParticles() {
-      if (isMobile && isMobileScrolling) {
-        requestAnimationFrame(animateParticles);
+      if (!particlesActive) return;
+      if (document.body.classList.contains('is-visual-edit-mode')) {
+        setTimeout(() => requestAnimationFrame(animateParticles), 350);
         return;
       }
 
@@ -919,7 +945,7 @@
     if (typeof window.hydrateDynamicSectionsFromSettings === 'function') {
       window.hydrateDynamicSectionsFromSettings(window.portfolioSettings);
       if (typeof window.refreshRevealTargets === 'function') {
-        window.refreshRevealTargets();
+        window.refreshRevealTargets(true);
       }
     }
 
@@ -2009,7 +2035,7 @@
   // LENIS SMOOTH SCROLL ENGINE (DESKTOP ONLY — DISABLED ON MOBILE TOUCH)
   // =========================================================================
   function initLenisScroll() {
-    if (!isMobile && typeof Lenis !== 'undefined') {
+    if (!isLowEnd && typeof Lenis !== 'undefined') {
       if (!lenisInstance) {
         lenisInstance = new Lenis({
           duration: 0.8,
@@ -2034,7 +2060,11 @@
     }
   }
 
-  window.addEventListener('resize', initLenisScroll, { passive: true });
+  let lenisResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(lenisResizeTimer);
+    lenisResizeTimer = setTimeout(initLenisScroll, 180);
+  }, { passive: true });
   window.addEventListener('DOMContentLoaded', initLenisScroll, { once: true });
   window.addEventListener('load', initLenisScroll, { once: true });
 
@@ -2720,6 +2750,10 @@
       const grid = document.querySelector('#services .services-grid-4');
       if (!grid || !Array.isArray(window.portfolioServices)) return;
 
+      const sig = JSON.stringify(window.portfolioServices);
+      if (grid.dataset.renderSig === sig && grid.children.length > 0) return;
+      grid.dataset.renderSig = sig;
+
       grid.innerHTML = window.portfolioServices.map((svc, idx) => {
         const hasLogo = Boolean(svc.logoUrl && svc.logoUrl.trim());
         const iconEl = hasLogo
@@ -2747,6 +2781,10 @@
     function renderStatsBar() {
       const bar = document.querySelector('#stats .stats-bar');
       if (!bar || !Array.isArray(window.portfolioStats)) return;
+
+      const sig = JSON.stringify(window.portfolioStats);
+      if (bar.dataset.renderSig === sig && bar.children.length > 0) return;
+      bar.dataset.renderSig = sig;
 
       bar.innerHTML = window.portfolioStats.map((st, idx) => {
         const hasLogo = Boolean(st.logoUrl && st.logoUrl.trim());
@@ -2865,6 +2903,10 @@
     function renderTechGrid() {
       const grid = document.querySelector('#skills .tech-grid');
       if (!grid || !Array.isArray(window.portfolioTools)) return;
+
+      const sig = JSON.stringify(window.portfolioTools);
+      if (grid.dataset.renderSig === sig && grid.children.length > 0) return;
+      grid.dataset.renderSig = sig;
 
       grid.innerHTML = window.portfolioTools.map((tool, idx) => {
         const customUrl = (tool.logoUrl || '').trim();
@@ -5880,6 +5922,11 @@
           sendAiInterviewMessage();
         }
       });
+      aiInput.addEventListener('focus', () => {
+        if (aiChatEl) {
+          setTimeout(() => { aiChatEl.scrollTop = aiChatEl.scrollHeight; }, 220);
+        }
+      });
     }
     if (aiModal) {
       aiModal.addEventListener('click', (e) => {
@@ -6880,7 +6927,7 @@
       }
     }
 
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && !isLowEnd) {
       revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -6892,13 +6939,30 @@
             if (valEl) animateStatCounter(valEl);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
     }
 
-    function collectAndObserveTargets() {
-      document.querySelectorAll('#main-content .section-header').forEach(el => {
-        tagReveal(el, 'reveal-up', 0);
+    let initialRevealBootDone = false;
+
+    function collectAndObserveTargets(instantReveal) {
+      const forceShowNow = Boolean(instantReveal || initialRevealBootDone || isLowEnd);
+      const applyReveal = (el, dirClass, delayMs) => {
+        if (!el) return;
+        if (forceShowNow) {
+          el.dataset.revealTagged = '1';
+          el.classList.add('is-revealed', 'reveal-done');
+          if (el.classList.contains('stat-item')) {
+            const valEl = el.querySelector('.stat-val');
+            if (valEl && !isLowEnd) animateStatCounter(valEl);
+          }
+          return;
+        }
+        tagReveal(el, dirClass, delayMs);
         observeEl(el);
+      };
+
+      document.querySelectorAll('#main-content .section-header').forEach(el => {
+        applyReveal(el, 'reveal-up', 0);
       });
 
       // Pricing card: plays on scroll on mobile (below the fold) and immediately on desktop (above the fold)
@@ -6936,54 +7000,56 @@
       // Animate outer carousel wrapper once on scroll — leaves .carousel-card & loop JS 100% untouched!
       const carouselWrapEl = document.querySelector('#projects .carousel-wrapper');
       if (carouselWrapEl) {
-        tagReveal(carouselWrapEl, 'reveal-up', 80);
-        observeEl(carouselWrapEl);
+        applyReveal(carouselWrapEl, 'reveal-up', 80);
       }
 
       document.querySelectorAll('#services .service-card').forEach((el, i) => {
-        tagReveal(el, 'reveal-up', Math.min(i, 5) * 65);
-        observeEl(el);
+        applyReveal(el, 'reveal-up', Math.min(i, 5) * 65);
       });
 
       document.querySelectorAll('#skills .tech-card').forEach((el, i) => {
-        tagReveal(el, 'reveal-up', Math.min(i, 7) * 45);
-        observeEl(el);
+        applyReveal(el, 'reveal-up', Math.min(i, 7) * 45);
       });
 
       document.querySelectorAll('#stats .stat-item').forEach((el, i) => {
-        tagReveal(el, 'reveal-up', Math.min(i, 5) * 65);
-        observeEl(el);
+        applyReveal(el, 'reveal-up', Math.min(i, 5) * 65);
       });
 
       const aboutLeft = document.querySelector('#about .about-left');
       if (aboutLeft) {
-        tagReveal(aboutLeft, 'reveal-left', 0);
-        observeEl(aboutLeft);
+        applyReveal(aboutLeft, 'reveal-left', 0);
       }
       document.querySelectorAll('#about .info-card').forEach((el, i) => {
-        tagReveal(el, 'reveal-right', Math.min(i, 5) * 55);
-        observeEl(el);
+        applyReveal(el, 'reveal-right', Math.min(i, 5) * 55);
       });
 
       const contactInfo = document.querySelector('#contact .contact-info');
       if (contactInfo) {
-        tagReveal(contactInfo, 'reveal-left', 0);
-        observeEl(contactInfo);
+        applyReveal(contactInfo, 'reveal-left', 0);
       }
       const contactFormBox = document.querySelector('#contact .contact-form-box');
       if (contactFormBox) {
-        tagReveal(contactFormBox, 'reveal-right', 90);
-        observeEl(contactFormBox);
+        applyReveal(contactFormBox, 'reveal-right', 90);
       }
 
       document.querySelectorAll('.footer-grid > *').forEach((el, i) => {
-        tagReveal(el, 'reveal-up', i * 70);
-        observeEl(el);
+        applyReveal(el, 'reveal-up', i * 70);
       });
     }
 
     window.refreshRevealTargets = collectAndObserveTargets;
-    collectAndObserveTargets();
+    collectAndObserveTargets(false);
+    initialRevealBootDone = true;
+
+    // Failsafe: guarantee zero elements ever stay stuck at opacity: 0 on slow devices
+    setTimeout(() => {
+      document.querySelectorAll('.reveal-item:not(.is-revealed), .reveal-soft:not(.is-revealed)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.35) {
+          markRevealed(el);
+        }
+      });
+    }, 1200);
   }
 
   let setupExecuted = false;

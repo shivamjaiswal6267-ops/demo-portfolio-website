@@ -3878,9 +3878,14 @@ body {
     box-shadow: none !important;
   }
 
+  .hero-pricing-widget.locked {
+    animation: none !important;
+  }
+
   .hero-pricing-widget.unlocked {
     border: 1.5px solid rgba(16, 185, 129, 0.7) !important;
     box-shadow: none !important;
+    animation: none !important;
   }
 
   /* Eliminate ALL remaining GPU filters/drop-shadows/backdrop-filters on mobile */
@@ -3912,17 +3917,29 @@ body {
   }
 
   .navbar,
+  .greeting-badge,
   .hero-subrole-badge,
   .experience-badge-hero,
   .carousel-arrow,
   .project-card,
   .service-card,
   .tech-card,
+  .stat-item,
   .info-card,
+  .faq-item,
+  .timeline-content,
+  .admin-card-box,
   .hero-pricing-widget,
   .hero-gig-showcase,
   .contact-form-box,
   .footer,
+  .glass-panel,
+  .modal-container,
+  .modal-overlay,
+  .cinema-modal-overlay,
+  #pricing-modal.modal-overlay,
+  .visual-edit-toolbar,
+  .visual-theme-picker,
   .pricing-toast-content {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -3931,10 +3948,27 @@ body {
   .project-card,
   .service-card,
   .tech-card,
+  .stat-item,
   .info-card,
+  .faq-item,
+  .greeting-badge,
+  .timeline-content,
   .hero-pricing-widget,
   .hero-gig-showcase {
     background: #121216 !important;
+  }
+
+  .cinema-modal-overlay,
+  #pricing-modal.modal-overlay {
+    background: rgba(5, 5, 8, 0.96) !important;
+  }
+
+  /* Guarantee zero invisible/flickering cards on low-RAM mobile browsers */
+  .reveal-item,
+  .reveal-soft {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .footer {
@@ -4286,12 +4320,13 @@ body.is-visual-edit-mode .navbar {
   top: 54px;
 }
 
+/* Remove expensive per-element transitions while in Live Edit Mode */
 body.is-visual-edit-mode [data-setting] {
   outline: 1.5px dashed rgba(var(--accent-rgb), 0.45);
   outline-offset: 3px;
   border-radius: 6px;
   cursor: text;
-  transition: outline-color 0.15s ease, background 0.15s ease;
+  transition: none;
 }
 
 body.is-visual-edit-mode [data-setting]:hover {
@@ -4572,6 +4607,201 @@ body.is-visual-edit-mode .visual-edit-toolbar {
   min-height: 68px;
   line-height: 1.5;
   font-size: 13.5px;
+}
+
+/* Smooth independent scrolling inside modals & AI chat (prevents background scroll leak!) */
+.modal-overlay {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.modal-container,
+.ve-ai-chat,
+.timeline-scroll-area,
+.cv-preview-panel,
+.vtp-grid,
+.vip-grid {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Ensure AI chat modal uses flexible column scroll properly on both desktop & mobile */
+#visual-ai-modal .ve-ai-modal-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+}
+
+#visual-ai-modal .ve-ai-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px 20px 18px 20px;
+}
+
+#visual-ai-modal .ve-ai-chat {
+  flex: 1;
+  min-height: 140px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* Mobile-First Convenient Live Edit Toolbar & Full-Screen AI / Admin Sheets */
+@media (max-width: 768px) {
+  .visual-edit-toolbar {
+    padding: 8px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .visual-edit-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .visual-toolbar-inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .visual-toolbar-brand {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .visual-toolbar-brand > span:nth-child(2),
+  .visual-status-pill {
+    display: none;
+  }
+
+  .visual-toolbar-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ve-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  body.is-visual-edit-mode {
+    padding-top: 52px;
+  }
+
+  /* Compact, zero-outline lag mode on small touch screens while editing */
+  body.is-visual-edit-mode [data-setting] {
+    outline: 1px dashed rgba(var(--accent-rgb), 0.35);
+    outline-offset: 2px;
+  }
+
+  #admin-dev-modal .modal-container,
+  #visual-media-modal .modal-container,
+  #visual-ai-modal .modal-container,
+  #visual-lang-modal .modal-container,
+  #visual-cv-modal .modal-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    margin: 0 !important;
+  }
+
+  #admin-dev-modal.modal-overlay,
+  #visual-media-modal.modal-overlay,
+  #visual-ai-modal.modal-overlay,
+  #visual-lang-modal.modal-overlay,
+  #visual-cv-modal.modal-overlay {
+    padding: 0 !important;
+  }
+
+  #visual-ai-modal .modal-header-sticky {
+    padding: 12px 14px 10px 14px;
+  }
+
+  #visual-ai-modal .modal-title {
+    font-size: 17px;
+  }
+
+  #visual-ai-modal .ve-ai-progress-wrap {
+    margin-top: 8px;
+    padding: 8px 10px;
+  }
+
+  #visual-ai-modal .ve-ai-checklist {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  #visual-ai-modal .ve-ai-checklist::-webkit-scrollbar {
+    display: none;
+  }
+
+  #visual-ai-modal .ve-ai-pill {
+    flex-shrink: 0;
+  }
+
+  #visual-ai-modal .ve-ai-body {
+    padding: 10px 12px 12px 12px;
+    gap: 8px;
+  }
+
+  #visual-ai-modal .ve-ai-chat {
+    max-height: none;
+    min-height: 90px;
+    padding: 10px;
+  }
+
+  #visual-ai-modal .ve-ai-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: 0;
+    padding-bottom: 2px;
+  }
+
+  #visual-ai-modal .ve-ai-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  #visual-ai-modal .ve-ai-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  #visual-ai-modal .ve-ai-textarea {
+    min-height: 48px;
+    max-height: 96px;
+    padding: 9px 12px;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus! */
+  }
+
+  #visual-ai-modal .ve-ai-footer {
+    margin-top: 2px;
+    gap: 8px;
+  }
+
+  #visual-ai-modal .ve-ai-gen-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 14px;
+    font-size: 13.5px;
+  }
 }
 
 .ve-ai-chips {
@@ -5754,6 +5984,54 @@ body.is-visual-edit-mode .ve-contact-services-editor.ve-edit-only {
   transform: none;
   clip-path: none;
   animation: none;
+}
+
+/* Low-RAM / Low-Core Tablet & Desktop Ultra-Light Mode (applied by JS) */
+html.is-low-end .layer-bg {
+  filter: none !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.is-low-end .hero-bg-img,
+html.is-low-end .hero-face-img,
+html.is-low-end .parallax-layer {
+  filter: none !important;
+  will-change: auto !important;
+  transform: none !important;
+}
+
+html.is-low-end .navbar,
+html.is-low-end .project-card,
+html.is-low-end .service-card,
+html.is-low-end .tech-card,
+html.is-low-end .stat-item,
+html.is-low-end .info-card,
+html.is-low-end .faq-item,
+html.is-low-end .glass-panel,
+html.is-low-end .modal-container,
+html.is-low-end .cinema-modal-overlay,
+html.is-low-end #pricing-modal.modal-overlay,
+html.is-low-end .pricing-toast-content,
+html.is-low-end .hero-pricing-widget,
+html.is-low-end .hero-gig-showcase {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.is-low-end .hero-pricing-widget.locked,
+html.is-low-end .hero-pricing-widget.unlocked,
+html.is-low-end .hero-neon-watch-btn,
+html.is-low-end #hero-view-work-btn.hero-alive-cta::after {
+  animation: none !important;
+}
+
+html.is-low-end .reveal-item,
+html.is-low-end .reveal-soft {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* Keep Visual Live-Edit Mode elements always visible */
