@@ -5717,10 +5717,87 @@
     const aiProgressPct = document.getElementById('ve-ai-progress-pct');
     const aiChecklist = document.getElementById('ve-ai-checklist');
 
-    const AI_REQUIRED_PILLS = ['name', 'role', 'services', 'tools', 'experience', 'achievements', 'pricing', 'contact'];
+    const AI_REQUIRED_PILLS = ['name', 'role', 'services', 'tools', 'experience', 'achievements', 'pricing', 'location', 'contact'];
+    const AI_PILL_LABELS = {
+      name: 'Name', role: 'Role', services: 'Services', tools: 'Tools',
+      experience: 'Experience', achievements: 'Achievements', pricing: 'Pricing',
+      location: 'Location', contact: 'Contact'
+    };
     let aiConversation = [];
     let aiCollected = {};
     let aiProgress = 0;
+
+    // Clean spoken email dictation ("john doe at gmail dot com" -> "johndoe@gmail.com")
+    const sanitizeEmailStr = (raw) => {
+      if (!raw) return '';
+      let s = String(raw).trim()
+        .replace(/\s+at\s+the\s+rate\s+/gi, '@')
+        .replace(/\s+at\s+(?=[a-z0-9.-]+\s*(?:dot|\.)\s*(?:com|in|co\.in|org|net|io|me|ai|co))/gi, '@')
+        .replace(/\s+dot\s+/gi, '.')
+        .replace(/\s+underscore\s+/gi, '_')
+        .replace(/\s+(?:dash|hyphen)\s+/gi, '-')
+        .replace(/\s*@\s*/g, '@')
+        .replace(/\s*\.\s*/g, '.');
+      // Collapse any remaining spaces inside email local-part or domain
+      const m = s.match(/([a-zA-Z0-9._%+\- ]{1,45}@[a-zA-Z0-9.\- ]+\.(?:co\.in|com|in|org|net|io|me|ai|co|edu|gov|biz|info))/i);
+      if (m) return m[1].replace(/\s+/g, '').toLowerCase();
+      if (s.includes('@')) return s.replace(/\s+/g, '').toLowerCase();
+      return s;
+    };
+
+    const normalizeSpokenText = (txt) => {
+      let s = String(txt || '').trim();
+      s = s
+        .replace(/\s+at\s+the\s+rate\s+/gi, '@')
+        .replace(/\s+at\s+(?=g\s*mail|yahoo|outlook|hotmail|icloud|proton)/gi, '@')
+        .replace(/\s*@\s*/g, '@')
+        .replace(/\s+dot\s+(?=com|in|co|org|net|io|me)/gi, '.')
+        .replace(/(g\s*mail|yahoo|outlook|hotmail|icloud|protonmail)\s*\.\s*(com|co\.in|in|org|net)/gi, (_, dom, tld) => `${dom.replace(/\s+/g, '')}.${tld}`);
+      // Collapse spaces inside words immediately before "@domain" (e.g. "my name 123@gmail.com" -> "myname123@gmail.com")
+      s = s.replace(/([a-zA-Z0-9._%+-]+(?:\s+[a-zA-Z0-9._%+-]+){0,3})@([a-zA-Z0-9.-]+\.(?:co\.in|com|in|org|net|io|me|ai|co))/gi, (_, local, dom) => {
+        const parts = local.trim().split(/\s+/);
+        // Only merge trailing short tokens/numbers or common email pattern words (never swallow whole sentence!)
+        const stopWords = new Set(['is', 'my', 'email', 'gmail', 'mail', 'id', 'contact', 'at', 'hai', 'mera', 'meri', 'and', 'or', 'on', 'to', 'for']);
+        let keepPrefix = [];
+        let emailLocal = [];
+        for (let i = parts.length - 1; i >= 0; i--) {
+          if (stopWords.has(parts[i].toLowerCase())) {
+            keepPrefix = parts.slice(0, i + 1);
+            break;
+          }
+          emailLocal.unshift(parts[i]);
+        }
+        const prefixStr = keepPrefix.length ? `${keepPrefix.join(' ')} ` : '';
+        return `${prefixStr}${emailLocal.join('').toLowerCase()}@${dom.toLowerCase()}`;
+      });
+      return s;
+    };
+
+    const isPlaceholderAiVal = (v) => {
+      const s = String(v || '').trim().toLowerCase();
+      return !s || /^(none|n\/a|na|null|nil|unknown|not\s+provided|not\s+specified|not\s+mentioned|tbd|-|—|\?)$/i.test(s);
+    };
+
+    // Backup local extractor so email / phone / years / location never get dropped 10% of the time!
+    const quickExtractFromUserText = (cleanMsg, col) => {
+      const next = col || {};
+      const emailMatch = cleanMsg.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      if (emailMatch && isPlaceholderAiVal(next.contactEmail)) {
+        next.contactEmail = emailMatch[0].toLowerCase();
+      }
+      const phoneMatch = cleanMsg.match(/(?:\+?\d[\d\s\-]{8,14}\d)/);
+      if (phoneMatch && isPlaceholderAiVal(next.contactPhone)) {
+        next.contactPhone = phoneMatch[0].replace(/\s+/g, ' ').trim();
+      }
+      const expMatch = cleanMsg.match(/\b(\d+\+?)\s*(?:years?|yrs?|saal)\b/i);
+      if (expMatch && isPlaceholderAiVal(next.experienceYears)) {
+        next.experienceYears = `${expMatch[1].replace(/\+$/, '')}+`;
+      }
+      const locMatch = cleanMsg.match(/(?:i(?:'m| am)?\s+(?:from|in|based in|living in)|live in|location(?:\s+is|:)?)\s+([A-Za-z][A-Za-z ,]{2,34}?)(?=[.,;\n]|$|\s+(?:and|my|email|phone|i|available))/i);
+      if (locMatch && isPlaceholderAiVal(next.location)) {
+        next.location = locMatch[1].trim();
+      }
+    };
 
     const matchSoftwarePreset = (toolName) => {
       const q = String(toolName || '').toLowerCase();
@@ -5780,7 +5857,7 @@
 
     const computeDoneMap = (c) => {
       const col = c || {};
-      const has = (v) => Boolean(v && String(v).trim().length >= 2);
+      const has = (v) => !isPlaceholderAiVal(v) && String(v).trim().length >= 2;
       return {
         name: has(col.name),
         role: has(col.role),
@@ -5789,7 +5866,8 @@
         experience: has(col.experienceYears) || has(col.timelineNotes),
         achievements: has(col.achievements),
         pricing: has(col.pricing),
-        contact: has(col.contactEmail) || has(col.contactPhone) || has(col.location)
+        location: has(col.location),
+        contact: has(col.contactEmail) || has(col.contactPhone)
       };
     };
 
@@ -5840,9 +5918,10 @@
           setTextKey('copyright_text', `© 2026 ${String(id.fullName).trim()}. All rights reserved.`);
         }
         if (id.email) {
-          setTextKey('contact_email_val', id.email);
+          const cleanMail = sanitizeEmailStr(id.email);
+          setTextKey('contact_email_val', cleanMail);
           document.querySelectorAll('a.contact-link[data-setting="contact_email_val"]').forEach(a => {
-            a.href = `mailto:${String(id.email).trim()}`;
+            a.href = `mailto:${cleanMail}`;
           });
         }
         if (id.phone) {
@@ -5976,12 +6055,16 @@
 
     const sendAiInterviewMessage = () => {
       stopAiMic();
-      const userMsg = aiInput ? aiInput.value.trim() : '';
-      if (!userMsg) return;
+      const rawUserMsg = aiInput ? aiInput.value.trim() : '';
+      if (!rawUserMsg) return;
       if (!hasLiveBackend() || !sessionPassword) {
         setAiStatus('Connect Apps Script backend & unlock first.', true);
         return;
       }
+
+      // Clean spoken Gmail spaces automatically ("name 123 at gmail dot com" -> "name123@gmail.com")
+      const userMsg = normalizeSpokenText(rawUserMsg);
+      quickExtractFromUserText(userMsg, aiCollected);
 
       appendAiMsg(userMsg, 'user');
       aiConversation.push({ role: 'user', text: userMsg });
@@ -5996,76 +6079,116 @@
       if (aiInput) aiInput.disabled = true;
       setAiStatus('Analyzing your details...');
 
+      const preDone = computeDoneMap(aiCollected);
+      const missingNow = AI_REQUIRED_PILLS.filter(k => !preDone[k]);
       const language = (window.portfolioSettings && window.portfolioSettings.site_language) || 'English';
-      const abortCtrl = typeof AbortController === 'function' ? new AbortController() : null;
-      const timeoutId = abortCtrl ? setTimeout(() => abortCtrl.abort(), 30000) : null;
 
-      fetch(PORTFOLIO_SHEET_CONFIG.adminWebAppUrl.trim(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        signal: abortCtrl ? abortCtrl.signal : undefined,
-        body: JSON.stringify({
-          action: 'aiInterview',
-          password: sessionPassword,
-          language,
-          collected: aiCollected,
-          conversation: aiConversation.slice(-10)
+      const finishUi = () => {
+        if (aiSendBtn) {
+          aiSendBtn.disabled = false;
+          aiSendBtn.innerHTML = prevSend;
+        }
+        if (aiInput) {
+          aiInput.disabled = false;
+          aiInput.focus();
+        }
+      };
+
+      const runAttempt = (attempt) => {
+        const abortCtrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timeoutId = abortCtrl ? setTimeout(() => abortCtrl.abort(), 38000) : null;
+
+        fetch(PORTFOLIO_SHEET_CONFIG.adminWebAppUrl.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          signal: abortCtrl ? abortCtrl.signal : undefined,
+          body: JSON.stringify({
+            action: 'aiInterview',
+            password: sessionPassword,
+            language,
+            collected: aiCollected,
+            missingFields: missingNow,
+            conversation: aiConversation.slice(-10)
+          })
         })
-      })
-        .then(res => res.text())
-        .then(rawText => {
-          let data = null;
-          try { data = JSON.parse(rawText); } catch (e) {}
-          if (!data) {
-            setAiStatus('Invalid response from Apps Script. Check deployment.', true);
-            return;
-          }
-          if (data.ok && data.result) {
-            const r = data.result;
-            if (r.offTopic) {
-              appendAiMsg(r.reply || 'Please share details about your freelance work, skills, experience, pricing, or contact info.', 'ai');
-              setAiStatus('');
+          .then(res => res.text())
+          .then(rawText => {
+            if (timeoutId) clearTimeout(timeoutId);
+            let data = null;
+            try { data = JSON.parse(rawText); } catch (e) {}
+            if (!data) {
+              if (attempt === 0) {
+                setAiStatus('One moment, retrying...');
+                setTimeout(() => runAttempt(1), 900);
+                return;
+              }
+              setAiStatus('Temporary response issue. Please press Send again.', true);
+              finishUi();
               return;
             }
-            if (r.collected && typeof r.collected === 'object') {
-              Object.keys(r.collected).forEach(k => {
-                const v = r.collected[k];
-                if (v !== undefined && v !== null && String(v).trim()) {
-                  aiCollected[k] = String(v).trim();
-                }
-              });
-            }
-            const doneMap = computeDoneMap(aiCollected);
-            const doneCount = Object.values(doneMap).filter(Boolean).length;
-            const computedPct = Math.round((doneCount / AI_REQUIRED_PILLS.length) * 100);
-            updateAiProgressUI(computedPct, doneMap);
+            if (data.ok && data.result) {
+              const r = data.result;
+              if (r.offTopic) {
+                appendAiMsg(r.reply || 'Please share details about your freelance work, skills, experience, pricing, location, or contact info.', 'ai');
+                setAiStatus('');
+                finishUi();
+                return;
+              }
+              // Strict monotonic merge: NEVER overwrite already-collected fields with blanks/placeholders!
+              if (r.collected && typeof r.collected === 'object') {
+                Object.keys(r.collected).forEach(k => {
+                  const rawV = r.collected[k];
+                  if (isPlaceholderAiVal(rawV)) return;
+                  let cleanV = String(rawV).trim();
+                  if (k === 'contactEmail') cleanV = sanitizeEmailStr(cleanV);
+                  if (cleanV && (isPlaceholderAiVal(aiCollected[k]) || cleanV.length >= String(aiCollected[k]).length || k === 'contactEmail')) {
+                    aiCollected[k] = cleanV;
+                  }
+                });
+              }
+              // Ensure email always stays space-free
+              if (aiCollected.contactEmail) {
+                aiCollected.contactEmail = sanitizeEmailStr(aiCollected.contactEmail);
+              }
+              const doneMap = computeDoneMap(aiCollected);
+              const missingKeys = AI_REQUIRED_PILLS.filter(k => !doneMap[k]);
+              const doneCount = AI_REQUIRED_PILLS.length - missingKeys.length;
+              const computedPct = Math.round((doneCount / AI_REQUIRED_PILLS.length) * 100);
+              updateAiProgressUI(computedPct, doneMap);
 
-            const replyText = r.reply || (computedPct >= 100
-              ? '100% complete! Click "Auto-Fill Entire Site" below to build your full portfolio.'
-              : 'Got it! Please share the remaining highlighted details.');
-            appendAiMsg(replyText, 'ai');
-            aiConversation.push({ role: 'ai', text: replyText });
-            setAiStatus(computedPct >= 100 ? 'Ready! Click Auto-Fill Entire Site 🚀' : `${computedPct}% collected — answer the follow-up above.`);
-          } else {
-            setAiStatus((data && data.error) || 'Update Code.gs with aiInterview handler.', true);
-          }
-        })
-        .catch((err) => {
-          setAiStatus(err && err.name === 'AbortError'
-            ? 'Timed out after 30s. Please try sending again.'
-            : 'Network error calling Apps Script.', true);
-        })
-        .finally(() => {
-          if (timeoutId) clearTimeout(timeoutId);
-          if (aiSendBtn) {
-            aiSendBtn.disabled = false;
-            aiSendBtn.innerHTML = prevSend;
-          }
-          if (aiInput) {
-            aiInput.disabled = false;
-            aiInput.focus();
-          }
-        });
+              const missingNames = missingKeys.map(k => AI_PILL_LABELS[k] || k).join(', ');
+              const replyText = computedPct >= 100
+                ? (r.reply || '100% complete! Click "Auto-Fill Entire Site" below to build your full portfolio.')
+                : (r.reply || `Got it! Please also share your: ${missingNames}.`);
+              appendAiMsg(replyText, 'ai');
+              aiConversation.push({ role: 'ai', text: replyText });
+              setAiStatus(computedPct >= 100 ? 'Ready! Click Auto-Fill Entire Site 🚀' : `${computedPct}% done — Missing: ${missingNames}`);
+              finishUi();
+            } else {
+              if (attempt === 0 && /timeout|busy|quota|temporary|internal|50\d/i.test(String(data.error || ''))) {
+                setAiStatus('One moment, retrying...');
+                setTimeout(() => runAttempt(1), 900);
+                return;
+              }
+              setAiStatus((data && data.error) || 'Could not process reply. Please try again.', true);
+              finishUi();
+            }
+          })
+          .catch((err) => {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (attempt === 0) {
+              setAiStatus('Connection hiccup — retrying once...');
+              setTimeout(() => runAttempt(1), 900);
+              return;
+            }
+            setAiStatus(err && err.name === 'AbortError'
+              ? 'Timed out — please try sending again.'
+              : 'Network error calling Apps Script.', true);
+            finishUi();
+          });
+      };
+
+      runAttempt(0);
     };
 
     if (veAiBtn) veAiBtn.addEventListener('click', openAiModal);
@@ -6116,52 +6239,69 @@
         aiGenBtn.innerHTML = '<span class="btn-inline-spinner"></span>Building Site...';
         setAiStatus(`Building your complete portfolio in ${language}...`);
 
-        const abortCtrl = typeof AbortController === 'function' ? new AbortController() : null;
-        const timeoutId = abortCtrl ? setTimeout(() => abortCtrl.abort(), 45000) : null;
+        const runGenerate = (attempt) => {
+          const abortCtrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const timeoutId = abortCtrl ? setTimeout(() => abortCtrl.abort(), 48000) : null;
 
-        fetch(PORTFOLIO_SHEET_CONFIG.adminWebAppUrl.trim(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          signal: abortCtrl ? abortCtrl.signal : undefined,
-          body: JSON.stringify({
-            action: 'aiGenerate',
-            password: sessionPassword,
-            collected: aiCollected,
-            roughText: aiConversation.filter(m => m.role === 'user').map(m => m.text).join(' | '),
-            language
+          fetch(PORTFOLIO_SHEET_CONFIG.adminWebAppUrl.trim(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            signal: abortCtrl ? abortCtrl.signal : undefined,
+            body: JSON.stringify({
+              action: 'aiGenerate',
+              password: sessionPassword,
+              collected: aiCollected,
+              roughText: aiConversation.filter(m => m.role === 'user').map(m => m.text).join(' | '),
+              language
+            })
           })
-        })
-          .then(res => res.text())
-          .then(rawText => {
-            let data = null;
-            try { data = JSON.parse(rawText); } catch (e) {}
-            if (!data) {
-              setAiStatus('Invalid response from Apps Script. Check deployment.', true);
-              return;
-            }
-            if (data.ok && data.copy) {
-              const count = applyAiGeneratedCopy(data.copy);
-              if (count > 0) {
-                closeAiModal();
-                setVisualStatus(`Entire website auto-filled! Ctrl+Z to undo or SAVE & PUBLISH 💾`);
-                showVisualToast(`🎉 Entire portfolio auto-filled! (Ctrl+Z to undo)`);
-              } else {
-                setAiStatus('AI returned empty text — try again.', true);
+            .then(res => res.text())
+            .then(rawText => {
+              if (timeoutId) clearTimeout(timeoutId);
+              let data = null;
+              try { data = JSON.parse(rawText); } catch (e) {}
+              if (!data) {
+                if (attempt === 0) {
+                  setAiStatus('One moment, retrying build...');
+                  setTimeout(() => runGenerate(1), 1000);
+                  return;
+                }
+                setAiStatus('Temporary response issue. Please click Auto-Fill again.', true);
+                aiGenBtn.disabled = aiProgress < 100;
+                aiGenBtn.innerHTML = prevHtml;
+                return;
               }
-            } else {
-              setAiStatus(data.error || 'Could not generate portfolio copy.', true);
-            }
-          })
-          .catch((err) => {
-            setAiStatus(err && err.name === 'AbortError'
-              ? 'Timed out after 45s. Please try again.'
-              : 'Network error calling Apps Script.', true);
-          })
-          .finally(() => {
-            if (timeoutId) clearTimeout(timeoutId);
-            aiGenBtn.disabled = aiProgress < 100;
-            aiGenBtn.innerHTML = prevHtml;
-          });
+              if (data.ok && data.copy) {
+                const count = applyAiGeneratedCopy(data.copy);
+                if (count > 0) {
+                  closeAiModal();
+                  setVisualStatus(`Entire website auto-filled! Ctrl+Z to undo or SAVE & PUBLISH 💾`);
+                  showVisualToast(`🎉 Entire portfolio auto-filled! (Ctrl+Z to undo)`);
+                } else {
+                  setAiStatus('AI returned empty text — try again.', true);
+                }
+              } else {
+                setAiStatus(data.error || 'Could not generate portfolio copy.', true);
+              }
+              aiGenBtn.disabled = aiProgress < 100;
+              aiGenBtn.innerHTML = prevHtml;
+            })
+            .catch((err) => {
+              if (timeoutId) clearTimeout(timeoutId);
+              if (attempt === 0) {
+                setAiStatus('Connection hiccup — retrying build...');
+                setTimeout(() => runGenerate(1), 1000);
+                return;
+              }
+              setAiStatus(err && err.name === 'AbortError'
+                ? 'Timed out after 48s. Please try again.'
+                : 'Network error calling Apps Script.', true);
+              aiGenBtn.disabled = aiProgress < 100;
+              aiGenBtn.innerHTML = prevHtml;
+            });
+        };
+
+        runGenerate(0);
       });
     }
 
