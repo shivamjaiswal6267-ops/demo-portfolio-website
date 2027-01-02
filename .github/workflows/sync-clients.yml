@@ -1,0 +1,62 @@
+name: Sync Master Template to Client Sites
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Master Template
+        uses: actions/checkout@v4
+        with:
+          path: master
+
+      - name: Push updates to every client repo (protecting client.js)
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          CLIENT_REPOS=(
+            # Add client repos below (remove the # sign):
+            # "shivamjaiswal6267-ops/rahul-portfolio"
+            # "shivamjaiswal6267-ops/amit-portfolio"
+          )
+
+          if [ ${#CLIENT_REPOS[@]} -eq 0 ]; then
+            echo "No client repos configured yet. Skipping sync safely!"
+            exit 0
+          fi
+
+          git config --global user.name "Template Sync Bot"
+          git config --global user.email "bot@example.com"
+
+          for REPO in "${CLIENT_REPOS[@]}"; do
+            echo "Syncing $REPO ..."
+            rm -rf target
+            git clone "https://x-access-token:${SYNC_TOKEN}@github.com/${REPO}.git" target
+
+            # Copy ONLY template files — client.js is STRICTLY excluded!
+            cp -f master/index.html target/index.html
+            cp -f master/style.css target/style.css
+            cp -f master/script.js target/script.js
+            if [ -f master/projects.json ]; then cp -f master/projects.json target/projects.json; fi
+            if [ -d master/data ]; then cp -rf master/data target/; fi
+            if [ -d master/images ]; then cp -rf master/images target/; fi
+
+            cd target
+            git add index.html style.css script.js
+            if [ -f projects.json ]; then git add projects.json; fi
+            if [ -d data ]; then git add data; fi
+            if [ -d images ]; then git add images; fi
+
+            if git diff --cached --quiet; then
+              echo "No changes for $REPO"
+            else
+              git commit -m "Sync latest master template update"
+              git push origin main
+              echo "Updated $REPO!"
+            fi
+            cd ..
+          done
