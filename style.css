@@ -7672,16 +7672,25 @@ html[data-template="collage"] #all-projects-modal .project-card .project-desc {
 
 /* --- Universal Portrait Phone & Compact Tablet Poster (keeps BOTH hands, zero clipping!) --- */
 @media (max-width: 768px) {
+  html[data-template="collage"] .hero-section {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
   html[data-template="collage"] .collage-hero-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     height: auto;
     max-height: none;
     min-height: 0;
     padding: 82px 6px 26px 6px;
     gap: 14px;
+  }
+
+  html[data-template="collage"] #projects {
+    padding-top: 28px !important;
   }
 
   /* Same exact self-scaling poster on Tablet & Phone — hands VISIBLE, face CLEAR, PORTFOLIO full! */
