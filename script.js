@@ -378,15 +378,15 @@
   // =========================================================================
   // CENTRALIZED PROJECTS DATA (GOOGLE SHEET LIVE SYNC + JSON FALLBACK)
   // =========================================================================
+  const _clientCfg = (window.CLIENT_CONFIG && typeof window.CLIENT_CONFIG === 'object') ? window.CLIENT_CONFIG : null;
   const PORTFOLIO_SHEET_CONFIG = {
-    // Paste your new demo Google Sheet URL or Sheet ID below (Share Sheet as "Anyone with the link -> Viewer")
-    sheetUrlOrId: '',
-    // Tab 1 (Projects) — leave empty for the first sheet tab
-    sheetName: '',
-    // Tab 2 (Settings) — optional second tab for variable stats, bio & pricing
-    settingsSheetName: 'Settings',
-    // Google Apps Script Web App URL for live saving from Visual Live-Edit Mode (leave empty for Prototype Preview Mode)
-    adminWebAppUrl: 'https://script.google.com/macros/s/AKfycbwlacelSdSrDYqWnE_8_aaCKa-LbwHL2bzy1mpUF1EjmdzOK4iw5hisenNmldCOJhMOkg/exec'
+    // Values come automatically from client.js (fallback applies ONLY if client.js is missing)
+    sheetUrlOrId: _clientCfg ? String(_clientCfg.sheetUrlOrId || '').trim() : '',
+    sheetName: _clientCfg ? String(_clientCfg.sheetName || '').trim() : '',
+    settingsSheetName: _clientCfg ? (String(_clientCfg.settingsSheetName || 'Settings').trim() || 'Settings') : 'Settings',
+    adminWebAppUrl: _clientCfg
+      ? String(_clientCfg.adminWebAppUrl || '').trim()
+      : 'https://script.google.com/macros/s/AKfycbwlacelSdSrDYqWnE_8_aaCKa-LbwHL2bzy1mpUF1EjmdzOK4iw5hisenNmldCOJhMOkg/exec'
   };
 
   window.pricingLockRequired = true;
