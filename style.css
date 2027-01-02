@@ -6972,14 +6972,16 @@ html[data-template="collage"] .collage-hero-stage::before {
   z-index: 0;
 }
 
-/* Height-Fit Poster Canvas — scales smoothly with viewport height, zero cropping on ANY PC width! */
+/* Universal Self-Scaling Poster Canvas (cqw = % of poster width, identical on PC, Tablet & Phone!) */
 .collage-composition {
+  container-type: inline-size;
   position: relative;
   width: min(98vw, calc((100vh - 132px) * 1.68));
   width: min(98vw, calc((100dvh - 132px) * 1.68));
-  flex: 1 1 auto;
+  aspect-ratio: 16 / 9.5;
+  flex: 0 1 auto;
   min-height: 0;
-  margin: 0 auto;
+  margin: auto auto 0 auto;
   z-index: 1;
 }
 
@@ -6990,13 +6992,13 @@ html[data-template="collage"] .collage-hero-stage::before {
   display: block;
 }
 
-/* Blue Sky Paper Cutout Circle — scales purely off live viewport height! */
+/* Blue Sky Paper Cutout Circle — scales cleanly with poster width (cqw)! */
 .collage-sky-circle {
   position: absolute;
   left: 52.5%;
   top: 52%;
-  width: min(82vh, 52vw);
-  height: min(82vh, 52vw);
+  width: 49cqw;
+  height: 49cqw;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
@@ -7004,8 +7006,8 @@ html[data-template="collage"] .collage-hero-stage::before {
     radial-gradient(circle at 72% 24%, rgba(255, 255, 255, 0.6) 0%, transparent 26%),
     radial-gradient(circle at 46% 52%, rgba(255, 255, 255, 0.45) 0%, transparent 36%),
     linear-gradient(180deg, #1d7ae0 0%, #3b9eff 62%, #7cc4ff 100%);
-  border: 3px solid rgba(20, 20, 24, 0.08);
-  box-shadow: 0 24px 70px rgba(29, 122, 224, 0.22);
+  border: max(1.5px, 0.22cqw) solid rgba(20, 20, 24, 0.08);
+  box-shadow: 0 1.8cqw 5cqw rgba(29, 122, 224, 0.22);
   z-index: 1;
 }
 
@@ -7083,11 +7085,11 @@ html[data-template="collage"] .collage-hero-stage::before {
 
 .collage-frame-word {
   font-family: var(--font-sans);
-  font-size: clamp(24px, 5.4vh, 66px);
+  font-size: 4.15cqw;
   font-weight: 900;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.04em;
   color: #ffffff;
-  text-shadow: 0 4px 0 rgba(20, 20, 24, 0.24);
+  text-shadow: 0 0.3cqw 0 rgba(20, 20, 24, 0.24);
   line-height: 1;
   max-width: 100%;
   white-space: nowrap;
@@ -7095,15 +7097,15 @@ html[data-template="collage"] .collage-hero-stage::before {
 
 .collage-frame-sub {
   font-family: var(--font-mono);
-  font-size: clamp(7.5px, 1.35vh, 15px);
+  font-size: 0.92cqw;
   font-weight: 800;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.06em;
   color: #141418;
   background: #facc15;
-  padding: 4px 10px;
-  border-radius: 3px;
-  border: 1.5px solid #141418;
-  box-shadow: 2px 2px 0 #141418;
+  padding: 0.36cqw 0.8cqw;
+  border-radius: 0.25cqw;
+  border: max(1px, 0.12cqw) solid #141418;
+  box-shadow: 0.16cqw 0.16cqw 0 #141418;
   transform: rotate(1.5deg);
   max-width: 92%;
   line-height: 1.25;
@@ -7163,13 +7165,13 @@ html[data-template="collage"] .collage-hero-stage::before {
 .collage-tape {
   display: inline-block;
   padding: 0.12em 0.52em;
-  font-size: clamp(26px, 5.6vh, 66px);
+  font-size: 3.9cqw;
   font-weight: 900;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
   line-height: 1.02;
   text-transform: uppercase;
-  box-shadow: 5px 5px 0 rgba(20, 20, 24, 0.92);
-  border: 2.5px solid #141418;
+  box-shadow: 0.38cqw 0.38cqw 0 rgba(20, 20, 24, 0.92);
+  border: max(1.2px, 0.2cqw) solid #141418;
   white-space: nowrap;
 }
 
@@ -7256,28 +7258,28 @@ html[data-template="collage"] .collage-hero-stage::before {
 
 .collage-tv-play-badge {
   position: absolute;
-  width: clamp(38px, 5.2vh, 58px);
-  height: clamp(38px, 5.2vh, 58px);
+  width: 3.8cqw;
+  height: 3.8cqw;
   border-radius: 50%;
   background: rgba(20, 20, 24, 0.86);
   color: #fff;
-  font-size: clamp(14px, 2vh, 22px);
+  font-size: 1.45cqw;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2.5px solid #facc15;
-  padding-left: 3px;
+  border: max(1.5px, 0.2cqw) solid #facc15;
+  padding-left: 0.2cqw;
 }
 
 .collage-sample-btn {
   padding: 0.7em 1.4em;
   background: #141418;
   color: #facc15;
-  border: 2px solid #141418;
-  box-shadow: 4px 4px 0 var(--orange-primary, #ff4500);
-  font-size: clamp(11px, 1.45vh, 16px);
+  border: max(1.2px, 0.16cqw) solid #141418;
+  box-shadow: 0.3cqw 0.3cqw 0 var(--orange-primary, #ff4500);
+  font-size: 1.05cqw;
   font-weight: 900;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.06em;
   cursor: pointer;
   transform: rotate(-2deg);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -7370,18 +7372,18 @@ html[data-template="collage"] .collage-hero-stage::before {
 }
 
 .collage-string-badge {
-  width: clamp(46px, 6.2vh, 68px);
-  height: clamp(46px, 6.2vh, 68px);
-  border-radius: 14px;
+  width: 4.1cqw;
+  height: 4.1cqw;
+  border-radius: 1cqw;
   background: #ffffff;
-  border: 2px solid #141418;
-  box-shadow: 3px 3px 0 #141418;
+  border: max(1.2px, 0.15cqw) solid #141418;
+  box-shadow: 0.25cqw 0.25cqw 0 #141418;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
+  padding: 0.35cqw;
   margin-top: -1px;
-  font-size: 12px;
+  font-size: 0.9cqw;
   font-weight: 900;
   color: #141418;
   transform: rotate(calc(var(--str-ang, 0deg) * -0.78));
@@ -7668,110 +7670,142 @@ html[data-template="collage"] #all-projects-modal .project-card .project-desc {
   border-radius: 10px;
 }
 
-/* --- Mobile Responsive Collage Hero (Clean Stacked Poster!) --- */
+/* --- Universal Portrait Phone & Compact Tablet Poster (keeps BOTH hands, zero clipping!) --- */
 @media (max-width: 768px) {
   html[data-template="collage"] .collage-hero-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     height: auto;
     max-height: none;
-    min-height: auto;
-    padding: 86px 14px 28px 14px;
-    gap: 16px;
+    min-height: 0;
+    padding: 82px 6px 26px 6px;
+    gap: 14px;
   }
 
+  /* Same exact self-scaling poster on Tablet & Phone — hands VISIBLE, face CLEAR, PORTFOLIO full! */
   html[data-template="collage"] .collage-composition {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: block;
     width: 100%;
-    height: auto;
-    gap: 16px;
+    max-width: 720px;
+    aspect-ratio: 10 / 9.2;
+    margin: 0 auto;
   }
 
   html[data-template="collage"] .collage-sky-circle {
-    width: 300px;
-    height: 300px;
-    top: 290px;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    width: 62cqw;
+    height: 62cqw;
+    left: 51%;
+    top: 52%;
   }
 
-  html[data-template="collage"] .collage-hand-left,
-  html[data-template="collage"] .collage-hand-right,
-  html[data-template="collage"] .collage-hero-stage::before {
-    display: none;
+  html[data-template="collage"] .collage-hand-left {
+    display: block;
+    left: -5%;
+    top: 5%;
+    width: 34%;
+    animation: none;
   }
 
   html[data-template="collage"] .collage-gold-frame-wrap {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: min(320px, 92vw);
-    transform: rotate(-4deg);
+    left: 3%;
+    top: 10%;
+    width: 48%;
+    animation: none;
+  }
+
+  html[data-template="collage"] .collage-frame-word {
+    font-size: 5cqw;
+  }
+
+  html[data-template="collage"] .collage-frame-sub {
+    font-size: 1.25cqw;
+    padding: 0.45cqw 0.9cqw;
   }
 
   html[data-template="collage"] .collage-portrait-wrap {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    height: auto;
-    width: min(280px, 82vw);
+    left: 52%;
+    bottom: 0;
+    height: 66%;
+    width: 58%;
+    transform: translateX(-50%);
     animation: none;
   }
 
   html[data-template="collage"] .collage-portrait-img {
-    height: auto;
-    width: 100%;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+
+  html[data-template="collage"] .collage-name-tapes {
+    bottom: 4%;
+    gap: 0.7cqw;
+  }
+
+  html[data-template="collage"] .collage-tape {
+    font-size: 5.2cqw;
+    padding: 0.4cqw 2cqw;
   }
 
   html[data-template="collage"] .collage-tv-wrap {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: rotate(2deg);
-    width: min(250px, 80vw);
+    left: 2%;
+    bottom: 3%;
+    width: 30%;
+    gap: 1.2cqw;
+    animation: none;
+  }
+
+  html[data-template="collage"] .collage-tv-play-badge {
+    width: 5.5cqw;
+    height: 5.5cqw;
+    font-size: 2.2cqw;
+  }
+
+  html[data-template="collage"] .collage-sample-btn {
+    font-size: 2.1cqw;
+    padding: 1cqw 2cqw;
+    box-shadow: 0.6cqw 0.6cqw 0 var(--orange-primary, #ff4500);
   }
 
   html[data-template="collage"] .collage-right-rig {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: 100%;
+    display: block;
+    right: -5%;
+    top: 9%;
+    width: 36%;
     animation: none;
   }
 
   html[data-template="collage"] .collage-strings-layer {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: 6px 0;
+    left: 44%;
+    top: 46%;
   }
 
   html[data-template="collage"] .collage-string-item {
-    position: relative;
-    left: auto;
-    width: auto;
-    margin-left: 0 !important;
+    left: -2.6cqw;
+    width: 5.2cqw;
+    transform-origin: 2.6cqw 0;
     animation: none;
-    transform: none !important;
-  }
-
-  html[data-template="collage"] .collage-string-badge {
-    transform: none !important;
+    transform: rotate(calc(var(--str-ang, 0deg) * 0.72));
   }
 
   html[data-template="collage"] .collage-string-line {
-    height: 22px;
+    height: 16cqw;
+  }
+
+  html[data-template="collage"] .collage-string-item:nth-child(even) .collage-string-line {
+    height: 27cqw;
+  }
+
+  html[data-template="collage"] .collage-string-badge {
+    width: 5.2cqw;
+    height: 5.2cqw;
+    border-radius: 1.2cqw;
+  }
+
+  html[data-template="collage"] .collage-hero-stage::before {
+    display: none;
   }
 
   html[data-template="collage"] .collage-bottom-bar {
@@ -7779,7 +7813,13 @@ html[data-template="collage"] #all-projects-modal .project-card .project-desc {
     bottom: auto;
     left: auto;
     transform: none;
-    margin-top: 4px;
+    margin-top: 2px;
+    gap: 8px;
+  }
+
+  html[data-template="collage"] .collage-pill-btn {
+    font-size: 12px;
+    padding: 8px 14px;
   }
 }
 
@@ -8743,12 +8783,11 @@ html[data-template="detective"] .detective-case-closed {
   font-size: 13px;
 }
 
-/* Mobile Responsive Detective Board (zero lag on 2GB RAM!) */
+/* Mobile Responsive Detective Board (LOW-EFFECT Ropes + Bulb + ZERO Black Scroll Flash!) */
 @media (max-width: 768px) {
-  html[data-template="detective"] .det-global-rope-svg,
+  /* Disable heavy fixed overlays & drop-shadow/sepia filters that cause Android Chrome black tile flashes! */
   html[data-template="detective"] .det-bulb-dark-veil,
-  html[data-template="detective"] .det-yarn-svg,
-  html[data-template="detective"] .det-bulb-rig {
+  html[data-template="detective"] .det-room-mood-light {
     display: none !important;
   }
 
@@ -8756,8 +8795,59 @@ html[data-template="detective"] .detective-case-closed {
     background-attachment: scroll !important;
   }
 
+  /* Clear spacing so fixed navbar & Live Edit bar never cover "Portfolio" or "CASE FILE #114" */
+  html[data-template="detective"] .hero-section {
+    padding: 102px 10px 28px 10px !important;
+  }
+
+  html[data-template="detective"] body.is-visual-edit-mode .hero-section {
+    padding-top: 128px !important;
+  }
+
+  /* Keep Hanging Edison Bulb visible on mobile with lightweight static glow (0 animation cost!) */
+  html[data-template="detective"] .det-bulb-rig {
+    display: block !important;
+    top: -48px;
+    right: 0;
+    width: 78px;
+    animation: none !important;
+    z-index: 15;
+  }
+
+  html[data-template="detective"] .det-bulb-rig::before {
+    width: 190%;
+    height: 150%;
+    animation: none !important;
+    background: radial-gradient(circle, rgba(255, 206, 98, 0.34) 0%, transparent 66%);
+  }
+
+  html[data-template="detective"] .det-bulb-photo {
+    filter: none !important;
+    animation: none !important;
+  }
+
+  /* Keep lightweight STATIC red yarn ropes visible on mobile! */
+  html[data-template="detective"] .det-global-rope-svg,
+  html[data-template="detective"] .det-yarn-svg {
+    display: block !important;
+  }
+
+  /* Strip heavy full-container CSS filters that trigger black box tile flashes on scroll-up */
+  .det-board-sheet,
+  html[data-template="detective"] #projects .section-container,
+  html[data-template="detective"] #services .section-container,
+  html[data-template="detective"] #skills .section-container,
+  html[data-template="detective"] #stats .section-container,
+  .det-dossier-paper,
+  .det-tool-scrap,
+  html[data-template="detective"] .service-card,
+  html[data-template="detective"] .tech-card,
+  html[data-template="detective"] .stat-item {
+    filter: none !important;
+  }
+
   .det-board-sheet {
-    padding: 36px 24px 42px 24px;
+    padding: 36px 20px 42px 20px;
   }
 
   .det-dossier-paper {
@@ -8773,23 +8863,28 @@ html[data-template="detective"] .detective-case-closed {
 
   .det-tools-left,
   .det-tools-right {
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
-    gap: 8px;
+    gap: 12px 10px;
+    padding: 0 !important;
   }
 
-  .det-tool-scrap { font-size: 20px; padding: 8px 16px; }
+  .det-tool-scrap { font-size: 19px; padding: 8px 14px; }
   .det-tools-left .det-tool-scrap:nth-child(even),
   .det-tools-right .det-tool-scrap:nth-child(even) { margin: 0 !important; }
   html[data-template="detective"] #projects .section-container,
   html[data-template="detective"] #services .section-container,
   html[data-template="detective"] #skills .section-container,
   html[data-template="detective"] #stats .section-container {
-    padding: 36px 22px 44px 22px !important;
+    padding: 38px 20px 46px 20px !important;
   }
-  .det-polaroid-center { order: -1; max-width: 280px; margin: 0 auto; }
+  .det-polaroid-center { order: -1; max-width: 270px; margin: 0 auto; }
   html[data-template="detective"] .contact-form-box { padding: 40% 6% 8% 6% !important; }
   html[data-template="detective"] #projects .project-card { transform: none !important; }
+  .det-closed-folder { min-height: 360px; padding: 52px 24px 44px 24px; }
+  .det-closed-folder::before,
+  .det-closed-folder::after { display: none; }
 }

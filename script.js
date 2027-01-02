@@ -7104,7 +7104,7 @@
       return 'none';
     };
 
-    const buildShadowedRopePath = (x1, y1, x2, y2, sagY) => {
+    const buildShadowedRopePath = (x1, y1, x2, y2, sagY, isLite = false) => {
       const dx = x2 - x1;
       const dy = y2 - y1;
       const cx1 = x1 + dx * 0.28;
@@ -7112,6 +7112,9 @@
       const cx2 = x1 + dx * 0.72;
       const cy2 = y1 + dy * 0.68 + sagY * 0.85;
       const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      if (isLite) {
+        return `<path d="${d}" stroke="#dc2626" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.88"/>`;
+      }
       const sd = `M ${(x1 + 4).toFixed(1)} ${(y1 + 9).toFixed(1)} C ${(cx1 + 4).toFixed(1)} ${(cy1 + 9).toFixed(1)}, ${(cx2 + 4).toFixed(1)} ${(cy2 + 9).toFixed(1)}, ${(x2 + 4).toFixed(1)} ${(y2 + 9).toFixed(1)}`;
       return `<path d="${sd}" stroke="rgba(0,0,0,0.48)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#dc2626" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f87171" stroke-width="0.9" stroke-dasharray="5 7" fill="none" stroke-linecap="round" opacity="0.55"/>`;
     };
@@ -7119,7 +7122,8 @@
     const drawPinDot = (x, y) => `<circle cx="${(x + 2).toFixed(1)}" cy="${(y + 4).toFixed(1)}" r="7" fill="rgba(0,0,0,0.5)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="${(x - 2).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="2" fill="#fca5a5"/>`;
 
     const drawDetectiveYarnLines = (sagBoost = 0) => {
-      if (document.documentElement.getAttribute('data-template') !== 'detective' || window.innerWidth <= 768) return;
+      if (document.documentElement.getAttribute('data-template') !== 'detective') return;
+      const isLite = window.innerWidth <= 768 || isLowEnd;
       const board = document.querySelector('.det-board-sheet');
       const svg = document.getElementById('det-hero-yarn');
       const center = document.getElementById('det-center-anchor');
@@ -7127,15 +7131,15 @@
       const bRect = board.getBoundingClientRect();
       const cRect = center.getBoundingClientRect();
       const cx = (cRect.left - bRect.left) + (cRect.width / 2);
-      const cy = (cRect.top - bRect.top) + 4;
+      const cy = (cRect.top - bRect.top) + (isLite ? cRect.height - 6 : 4);
       const targets = board.querySelectorAll('.det-tool-scrap, .det-showreel-card, .det-main-cta');
       let lines = '';
       targets.forEach(t => {
         const tr = t.getBoundingClientRect();
         const tx = (tr.left - bRect.left) + (tr.width / 2);
-        const ty = (tr.top - bRect.top) + (t.classList.contains('det-tool-scrap') ? tr.height / 2 : 6);
-        const baseSag = 26 + Math.min(28, Math.abs(tx - cx) * 0.08) + sagBoost * 0.5;
-        lines += buildShadowedRopePath(cx, cy, tx, ty, baseSag);
+        const ty = (tr.top - bRect.top) + (isLite ? 4 : (t.classList.contains('det-tool-scrap') ? tr.height / 2 : 6));
+        const baseSag = (isLite ? 12 : 26) + Math.min(28, Math.abs(tx - cx) * 0.08) + (isLite ? 0 : sagBoost * 0.5);
+        lines += buildShadowedRopePath(cx, cy, tx, ty, baseSag, isLite);
       });
       svg.setAttribute('viewBox', `0 0 ${bRect.width.toFixed(0)} ${bRect.height.toFixed(0)}`);
       svg.innerHTML = lines;
@@ -7144,10 +7148,11 @@
     const drawDetectiveGlobalRopes = (sagBoost = 0) => {
       const svg = document.getElementById('det-global-rope-svg');
       const mainEl = document.getElementById('main-content');
-      if (!svg || !mainEl || document.documentElement.getAttribute('data-template') !== 'detective' || window.innerWidth <= 768) {
+      if (!svg || !mainEl || document.documentElement.getAttribute('data-template') !== 'detective') {
         if (svg) svg.innerHTML = '';
         return;
       }
+      const isLite = window.innerWidth <= 768 || isLowEnd;
       const mRect = mainEl.getBoundingClientRect();
       const mW = mainEl.scrollWidth || mRect.width;
       const mH = mainEl.scrollHeight || mRect.height;
@@ -7165,21 +7170,23 @@
 
       // Organic unpredictable detective-board yarn routing across the entire site (NOT repetitive left->right!)
       const links = [
-        [relPoint('#det-center-anchor', 0.62, 0.96), relPoint('#projects .section-container', 0.22, 0.04), 68],
-        [relPoint('#projects .section-container', 0.08, 0.90), relPoint('#services .section-container', 0.88, 0.06), 74],
-        [relPoint('#services .section-container', 0.46, 0.94), relPoint('#skills .section-container', 0.11, 0.06), 54],
-        [relPoint('#skills .section-container', 0.94, 0.52), relPoint('#stats .section-container', 0.68, 0.05), 48],
-        [relPoint('#stats .section-container', 0.14, 0.92), relPoint('.det-kraft-folder', 0.07, 0.05), 62],
-        [relPoint('.det-kraft-folder', 0.94, 0.52), relPoint('#contact .contact-form-box', 0.84, 0.06), 58],
-        [relPoint('#contact .contact-form-box', 0.20, 0.94), relPoint('.det-closed-folder', 0.82, 0.09), 52]
+        [relPoint('#det-center-anchor', 0.62, 0.96), relPoint('#projects .section-container', 0.22, 0.04), isLite ? 26 : 68],
+        [relPoint('#projects .section-container', 0.08, 0.90), relPoint('#services .section-container', 0.88, 0.06), isLite ? 32 : 74],
+        [relPoint('#services .section-container', 0.46, 0.94), relPoint('#skills .section-container', 0.11, 0.06), isLite ? 24 : 54],
+        [relPoint('#skills .section-container', 0.94, 0.52), relPoint('#stats .section-container', 0.68, 0.05), isLite ? 22 : 48],
+        [relPoint('#stats .section-container', 0.14, 0.92), relPoint('.det-kraft-folder', 0.07, 0.05), isLite ? 28 : 62],
+        [relPoint('.det-kraft-folder', 0.94, 0.52), relPoint('#contact .contact-form-box', 0.84, 0.06), isLite ? 26 : 58],
+        [relPoint('#contact .contact-form-box', 0.20, 0.94), relPoint('.det-closed-folder', 0.82, 0.09), isLite ? 24 : 52]
       ];
 
       let html = '';
       links.forEach(([a, b, baseSag]) => {
         if (!a || !b) return;
-        html += buildShadowedRopePath(a.x, a.y, b.x, b.y, baseSag + sagBoost);
-        html += drawPinDot(a.x, a.y);
-        html += drawPinDot(b.x, b.y);
+        html += buildShadowedRopePath(a.x, a.y, b.x, b.y, baseSag + (isLite ? 0 : sagBoost), isLite);
+        if (!isLite) {
+          html += drawPinDot(a.x, a.y);
+          html += drawPinDot(b.x, b.y);
+        }
       });
       svg.setAttribute('viewBox', `0 0 ${mW.toFixed(0)} ${mH.toFixed(0)}`);
       svg.style.height = `${mH.toFixed(0)}px`;
